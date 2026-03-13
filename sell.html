@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sell your car on UKAutoMarket – free for private sellers, reach thousands of buyers. List in minutes.">
+    <title>Sell Your Car · UKAutoMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root { --primary:#0a2540; --accent:#e63946; --accent2:#c62a35; --accent-light:rgba(230,57,70,0.09); --green:#22c55e; }
+        body { font-family:'Inter',system-ui,sans-serif; background:#f4f6fa; overflow-x:hidden; }
+        .logo-font { font-family:'Poppins',sans-serif; }
+
+        /* NAV */
+        .sticky-nav { backdrop-filter:blur(16px) saturate(180%); background:rgba(255,255,255,0.9); }
+        .nav-link { position:relative; }
+        .nav-link:after { content:''; position:absolute; width:0; height:2px; bottom:-2px; left:0; background:var(--accent); transition:width .25s; }
+        .nav-link:hover:after { width:100%; }
+        #mob-menu { display:none; }
+        #mob-menu.open { display:block; }
+
+        /* HERO – identical CSS to contact.html */
+        .hero-section {
+            background: linear-gradient(135deg,#0a2540 0%,#163a5e 50%,#1a4a7a 100%);
+            position:relative; overflow:hidden;
+        }
+        .hero-section::before {
+            content:''; position:absolute; inset:0;
+            background:
+                radial-gradient(ellipse 60% 60% at 70% 40%,rgba(230,57,70,.18) 0%,transparent 70%),
+                radial-gradient(ellipse 40% 50% at 10% 80%,rgba(255,255,255,.05) 0%,transparent 60%);
+            pointer-events:none;
+        }
+        .hero-grid {
+            position:absolute; inset:0;
+            background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+                             linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+            background-size:48px 48px; pointer-events:none;
+        }
+        .hero-badge {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(230,57,70,.15); border:1px solid rgba(230,57,70,.35);
+            color:#ff8a8f; border-radius:999px; padding:6px 18px;
+            font-size:.75rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+        }
+        .hero-title {
+            font-family:'Poppins',sans-serif; font-weight:700;
+            font-size:clamp(2.5rem,6vw,4.5rem); line-height:1.1; color:#fff;
+        }
+        .hero-title span { color:var(--accent); }
+        .hero-stat {
+            background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12);
+            border-radius:1.25rem; padding:1.25rem 1.75rem; backdrop-filter:blur(8px);
+            transition:all .35s;
+        }
+        .hero-stat:hover { background:rgba(255,255,255,.13); transform:translateY(-3px); }
+        .hero-stat .num { font-family:'Poppins',sans-serif; font-size:1.75rem; font-weight:700; color:#fff; }
+        .hero-stat .lbl { font-size:.75rem; color:rgba(255,255,255,.55); margin-top:2px; }
+
+        /* Orbs */
+        .orb { position:absolute; border-radius:50%; pointer-events:none; animation:floatOrb 8s ease-in-out infinite; }
+        .orb-1 { width:340px;height:340px;background:radial-gradient(circle,rgba(230,57,70,.13),transparent 70%);top:-80px;right:-60px;animation-duration:9s; }
+        .orb-2 { width:210px;height:210px;background:radial-gradient(circle,rgba(22,58,94,.45),transparent 70%);bottom:20px;left:-40px;animation-duration:11s;animation-delay:-3s; }
+        .orb-3 { width:140px;height:140px;background:radial-gradient(circle,rgba(230,57,70,.07),transparent 70%);top:42%;left:32%;animation-duration:7s;animation-delay:-5s; }
+        @keyframes floatOrb { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-28px) scale(1.07)} }
+
+        /* Pulse dot */
+        .pulse-dot { width:10px;height:10px;background:var(--green);border-radius:50%;position:relative;display:inline-block;flex-shrink:0; }
+        .pulse-dot::after { content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--green);animation:pulseRing 1.5s ease-out infinite; }
+        @keyframes pulseRing { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(2.2);opacity:0} }
+
+        /* Trust pills */
+        .trust-pill {
+            display:inline-flex; align-items:center; gap:6px;
+            background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+            border-radius:999px; padding:6px 14px; color:rgba(255,255,255,.72); font-size:.78rem;
+            transition:all .3s; cursor:default;
+        }
+        .trust-pill:hover { background:rgba(255,255,255,.14); color:#fff; }
+        .trust-pill i { color:#34d399; font-size:.68rem; }
+
+        /* Reveal */
+        .reveal { opacity:0; transform:translateY(30px); transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1); }
+        .reveal.vis { opacity:1; transform:translateY(0); }
+        .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+        /* HOW IT WORKS */
+        .hw-card {
+            background:#fff; border:1.5px solid #f0f4f8; border-radius:1.5rem;
+            padding:2rem 1.75rem; text-align:center;
+            transition:all .4s cubic-bezier(.34,1.56,.64,1); position:relative; overflow:hidden;
+        }
+        .hw-card::before { content:''; position:absolute; top:0;left:0;right:0; height:3px; background:linear-gradient(90deg,var(--accent),#ff8a8f); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
+        .hw-card:hover::before { transform:scaleX(1); }
+        .hw-card:hover { transform:translateY(-10px); box-shadow:0 28px 50px -12px rgba(10,37,64,.15); border-color:rgba(230,57,70,.15); }
+        .hw-num { width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-family:'Poppins',sans-serif;font-weight:700;font-size:1.1rem;color:#fff;box-shadow:0 6px 20px rgba(230,57,70,.35);transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+        .hw-card:hover .hw-num { transform:scale(1.18) rotate(-6deg); }
+
+        /* FORM WRAPPER */
+        .form-outer { background:#fff; border:1.5px solid #f0f4f8; border-radius:1.75rem; padding:2rem; box-shadow:0 20px 60px rgba(10,37,64,.07); }
+        @media(min-width:768px){.form-outer{padding:2.75rem;}}
+
+        /* PROGRESS BAR */
+        .prog-bar { display:flex; align-items:center; margin-bottom:2.25rem; }
+        .prog-step { display:flex; flex-direction:column; align-items:center; gap:5px; }
+        .prog-circle { width:38px;height:38px;border-radius:50%;border:2.5px solid #e2e8f0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;color:#94a3b8;transition:all .45s cubic-bezier(.34,1.56,.64,1);flex-shrink:0; }
+        .prog-step.cur .prog-circle { background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(230,57,70,.45);transform:scale(1.12); }
+        .prog-step.done .prog-circle { background:var(--green);border-color:var(--green);color:#fff; }
+        .prog-lbl { font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#94a3b8;white-space:nowrap; }
+        .prog-step.cur .prog-lbl { color:var(--accent); }
+        .prog-step.done .prog-lbl { color:var(--green); }
+        .prog-conn { flex:1;height:2px;background:#e2e8f0;min-width:12px;transition:background .4s; }
+        .prog-conn.done { background:var(--green); }
+
+        /* STEP PANELS */
+        .sp { display:none; animation:slideIn .38s cubic-bezier(.22,1,.36,1); }
+        .sp.on { display:block; }
+        @keyframes slideIn { from{opacity:0;transform:translateX(18px)} to{opacity:1;transform:translateX(0)} }
+
+        /* SECTION CARDS */
+        .sc { background:#f8fafc;border:1.5px solid #f0f4f8;border-radius:1.25rem;padding:1.5rem;margin-bottom:1.25rem;transition:border-color .25s; }
+        .sc:hover { border-color:rgba(230,57,70,.18); }
+        .sc-head { display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem; }
+        .sc-icon { width:36px;height:36px;border-radius:.75rem;background:var(--accent-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s; }
+        .sc-icon i { color:var(--accent);font-size:.82rem; }
+        .sc:hover .sc-icon { background:var(--accent);transform:scale(1.08) rotate(-4deg); }
+        .sc:hover .sc-icon i { color:#fff; }
+        .sc-title { font-weight:700;font-size:.95rem;color:var(--primary);font-family:'Poppins',sans-serif; }
+        .sc-sub { font-size:.7rem;color:#94a3b8;margin-top:1px; }
+
+        /* INPUTS */
+        .flbl { display:block;font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#64748b;margin-bottom:.4rem; }
+        .finp { width:100%;border:1.5px solid #e2e8f0;border-radius:.875rem;padding:.8rem 1rem;font-size:.9rem;color:#1e293b;background:#fff;outline:none;transition:all .25s;font-family:'Inter',sans-serif; }
+        .finp:focus { border-color:var(--accent);box-shadow:0 0 0 4px rgba(230,57,70,.09); }
+        .finp:hover:not(:focus) { border-color:#94a3b8; }
+        .finp.ok { border-color:var(--green);background:#f0fdf4; }
+        select.finp { cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");background-repeat:no-repeat;background-position:right .8rem center;background-size:1rem;padding-right:2.5rem; }
+        .fi { position:relative; }
+        .fi .ico { position:absolute;left:.9rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:.78rem;pointer-events:none;transition:color .25s; }
+        .fi .finp { padding-left:2.4rem; }
+        .fi .finp:focus ~ .ico, .fi .finp:focus + .ico { color:var(--accent); }
+
+        /* Price input */
+        .price-sym { position:absolute;left:1rem;top:50%;transform:translateY(-50%);font-size:1.35rem;font-weight:700;color:#94a3b8;pointer-events:none; }
+        .price-inp { padding-left:2.2rem !important;font-size:1.55rem;font-weight:700;color:var(--primary);font-family:'Poppins',sans-serif; }
+
+        /* Plan pickers */
+        .planp { border:1.5px solid #e2e8f0;border-radius:1rem;padding:1rem 1.1rem;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:.85rem; }
+        .planp:hover { border-color:#94a3b8; }
+        .planp.on { border-color:var(--accent);background:rgba(230,57,70,.03);box-shadow:0 0 0 3px rgba(230,57,70,.10); }
+        .pradio { width:18px;height:18px;border-radius:50%;border:2px solid #e2e8f0;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .25s; }
+        .planp.on .pradio { background:var(--accent);border-color:var(--accent); }
+        .planp.on .pradio::after { content:'';width:6px;height:6px;border-radius:50%;background:#fff;display:block; }
+
+        /* Feature chips */
+        .chip { display:inline-flex;align-items:center;gap:5px;border:1.5px solid #e2e8f0;border-radius:.625rem;padding:.3rem .7rem;font-size:.72rem;font-weight:600;color:#64748b;cursor:pointer;transition:all .2s;user-select:none; }
+        .chip:hover { border-color:#94a3b8;color:var(--primary); }
+        .chip.on { background:rgba(230,57,70,.08);border-color:var(--accent);color:var(--accent); }
+        .chip i { font-size:.6rem; }
+
+        /* VRM plate */
+        .vrm-plate { background:#fde047;border:3px solid #1c1917;border-radius:.5rem;padding:.4rem .85rem;font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:.08em;color:#000;display:inline-flex;align-items:center;gap:.35rem; }
+        .vrm-flag { font-size:.6rem;font-weight:900;color:#1e40af;line-height:1.2; }
+
+        /* Valuation card */
+        .val-card { background:linear-gradient(135deg,#0a2540,#163a5e);border-radius:1.25rem;padding:1.35rem;position:relative;overflow:hidden;margin-top:1rem; }
+        .val-card::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 85% 15%,rgba(230,57,70,.22),transparent 60%);pointer-events:none; }
+        .val-num { font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;color:#fff; }
+        .val-btn { background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:.625rem;padding:.38rem .85rem;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .25s; }
+        .val-btn:hover { background:rgba(255,255,255,.2); }
+
+        /* Upload zone */
+        .upzone { border:2px dashed #e2e8f0;border-radius:1.25rem;padding:1.75rem;text-align:center;cursor:pointer;transition:all .3s;background:#fff; }
+        .upzone:hover { border-color:var(--accent);background:rgba(230,57,70,.02); }
+        .upzone.over { border-color:var(--accent);background:rgba(230,57,70,.05);transform:scale(1.01); }
+        .upzone.filled { border-color:var(--green);background:#f0fdf4; }
+        .up-ring { width:52px;height:52px;border-radius:.875rem;background:var(--accent-light);margin:0 auto .85rem;display:flex;align-items:center;justify-content:center;transition:all .3s; }
+        .upzone:hover .up-ring,.upzone.over .up-ring { background:var(--accent); }
+        .upzone:hover .up-ring i,.upzone.over .up-ring i { color:#fff !important; }
+        .upzone.filled .up-ring { background:var(--green); }
+        .upzone.filled .up-ring i { color:#fff !important; }
+        .thumb { width:66px;height:66px;border-radius:.75rem;object-fit:cover;border:2px solid #f0f4f8;transition:all .25s;flex-shrink:0; }
+        .thumb:hover { transform:scale(1.08);border-color:var(--accent); }
+        .thumb-ph { width:66px;height:66px;border-radius:.75rem;border:1.5px dashed #e2e8f0;display:flex;align-items:center;justify-content:center;background:#f8fafc;color:#cbd5e1;flex-shrink:0; }
+        .thumb-add { width:66px;height:66px;border-radius:.75rem;border:1.5px dashed #e2e8f0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f8fafc;color:#94a3b8;cursor:pointer;transition:all .25s;flex-shrink:0;font-size:.58rem;font-weight:600;gap:3px; }
+        .thumb-add:hover { border-color:var(--accent);background:rgba(230,57,70,.05);color:var(--accent); }
+
+        /* Nav buttons */
+        .nbtn { flex:1;padding:.85rem 1.4rem;border-radius:.875rem;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem;border:none; }
+        .nbtn-back { background:#fff;border:1.5px solid #e2e8f0;color:#64748b; }
+        .nbtn-back:hover { border-color:#94a3b8;color:var(--primary); }
+        .nbtn-next { background:linear-gradient(135deg,var(--primary),#163a5e);color:#fff; }
+        .nbtn-next:hover { background:linear-gradient(135deg,var(--accent),var(--accent2));transform:translateY(-2px);box-shadow:0 8px 24px rgba(230,57,70,.3); }
+        .nbtn-sub { background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;width:100%;font-size:1rem;padding:1rem; }
+        .nbtn-sub:hover { transform:translateY(-2px);box-shadow:0 12px 32px rgba(230,57,70,.4); }
+
+        /* Custom checkbox */
+        .cchk { display:flex;align-items:flex-start;gap:.7rem;cursor:pointer; }
+        .cchk input { display:none; }
+        .cbox { width:20px;height:20px;border-radius:6px;border:2px solid #e2e8f0;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .25s; }
+        .cchk input:checked ~ .cbox { background:var(--accent);border-color:var(--accent); }
+        .cchk input:checked ~ .cbox::after { content:'\f00c';font-family:'Font Awesome 6 Free';font-weight:900;color:#fff;font-size:.58rem; }
+
+        /* Review grid */
+        .rv-grid { display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#f1f5f9;border-radius:1rem;overflow:hidden; }
+        @media(max-width:480px){.rv-grid{grid-template-columns:1fr;}}
+        .rv-cell { background:#fff;display:flex;align-items:center;gap:.75rem;padding:.85rem 1rem; }
+        .rv-ico { width:32px;height:32px;border-radius:.6rem;background:rgba(230,57,70,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0; }
+        .rv-ico i { color:var(--accent);font-size:.72rem; }
+
+        /* Success */
+        .suc-wrap { display:none;flex-direction:column;align-items:center;text-align:center;padding:2.5rem 1rem; }
+        .suc-ring { width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;animation:popIn .55s cubic-bezier(.34,1.56,.64,1);position:relative; }
+        @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
+        .conf-dot { position:absolute;width:8px;height:8px;border-radius:50%;animation:confFly .9s ease-out forwards; }
+        @keyframes confFly { 0%{transform:translate(0,0) rotate(0);opacity:1} 100%{transform:translate(var(--tx),var(--ty)) rotate(360deg);opacity:0} }
+
+        /* SIDEBAR */
+        @media(min-width:1024px){.sb-sticky{position:sticky;top:80px;}}
+        .feat-row { display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 0;border-bottom:1px solid #f1f5f9; }
+        .feat-row:last-child { border-bottom:none; }
+        .feat-ico { width:34px;height:34px;border-radius:.7rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s; }
+        .feat-row:hover .feat-ico { transform:scale(1.1) rotate(-5deg); }
+        .feat-ico i { font-size:.82rem; }
+        .sold-row { display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid #f8fafc; }
+        .sold-row:last-child { border-bottom:none; }
+        .tip-card { background:linear-gradient(135deg,#0a2540,#163a5e);border-radius:1.25rem;padding:1.35rem;position:relative;overflow:hidden; }
+        .tip-card::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(230,57,70,.2),transparent 60%);pointer-events:none; }
+
+        /* Testimonial cards */
+        .t-card { background:#fff;border:1.5px solid #f0f4f8;border-radius:1.5rem;padding:1.5rem;transition:all .4s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden; }
+        .t-card::before { content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),#ff8a8f);transform:scaleX(0);transform-origin:left;transition:transform .4s; }
+        .t-card:hover::before { transform:scaleX(1); }
+        .t-card:hover { transform:translateY(-8px);box-shadow:0 24px 48px rgba(10,37,64,.12); }
+
+        /* CTA */
+        .cta-sec { background:linear-gradient(135deg,#0a2540,#163a5e);position:relative;overflow:hidden; }
+        .cta-sec::before { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 80% 50%,rgba(230,57,70,.2),transparent 65%);pointer-events:none; }
+        .cta-dots { position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 24px;pointer-events:none; }
+
+        /* Modal */
+        .modal-anim { animation:mPop .3s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes mPop { from{opacity:0;transform:scale(.92) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+        /* Char counter */
+        .cc { font-size:.68rem;color:#94a3b8;text-align:right;margin-top:3px; }
+        .cc.warn { color:#f59e0b; }
+        .cc.over { color:var(--accent); }
+    </style>
+</head>
+<body class="antialiased text-gray-900">
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="sticky top-0 z-50 sticky-nav border-b border-gray-200/60 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <a href="index.html" class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-[#0a2540] rounded-xl flex items-center justify-center text-white text-sm font-bold logo-font">UK</div>
+                <span class="logo-font text-xl sm:text-2xl font-bold text-[#0a2540]">UKAutoMarket</span>
+            </a>
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="index.html"   class="nav-link text-gray-600 hover:text-[#0a2540]">Home</a>
+                <a href="borrow.html"  class="nav-link text-gray-600 hover:text-[#0a2540]">Browse Cars</a>
+                <a href="sell.html"    class="nav-link text-[#0a2540] font-semibold" style="border-bottom:2px solid #e63946;padding-bottom:2px;">Sell Your Car</a>
+                <a href="dealer.html"  class="nav-link text-gray-600 hover:text-[#0a2540]">For Dealers</a>
+                <a href="about.html"   class="nav-link text-gray-600 hover:text-[#0a2540]">About</a>
+                <a href="contact.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="showLogin()" class="hidden sm:block px-4 py-2 text-sm font-medium text-gray-600 hover:text-[#0a2540] transition">Login</button>
+                <button class="px-5 py-2.5 bg-[#0a2540] text-white text-sm font-semibold rounded-xl hover:bg-[#163a5e] transition shadow-sm">Register</button>
+                <button onclick="toggleMob()" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded-lg hover:bg-gray-100 transition">
+                    <span class="w-5 h-0.5 bg-gray-700"></span><span class="w-5 h-0.5 bg-gray-700"></span><span class="w-5 h-0.5 bg-gray-700"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mob-menu" class="md:hidden border-t border-gray-100 bg-white/96 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-2">
+            <a href="index.html"   class="py-2.5 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Home</a>
+            <a href="borrow.html"  class="py-2.5 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Browse Cars</a>
+            <a href="sell.html"    class="py-2.5 px-3 text-[#e63946] font-semibold rounded-xl bg-red-50">Sell Your Car</a>
+            <a href="dealer.html"  class="py-2.5 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">For Dealers</a>
+            <a href="about.html"   class="py-2.5 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">About</a>
+            <a href="contact.html" class="py-2.5 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- ══════════ HERO (exact match to contact.html) ══════════ -->
+<section class="hero-section">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 relative z-10">
+        <div class="max-w-3xl">
+            <div class="hero-badge reveal mb-6">
+                <span class="pulse-dot"></span>
+                <span>Free to list &middot; 250,000+ buyers ready</span>
+            </div>
+            <h1 class="hero-title reveal d1 mb-6">
+                Sell your car <span>fast</span><br>and completely <span>free</span>
+            </h1>
+            <p class="reveal d2 text-lg leading-relaxed mb-8" style="color:rgba(255,255,255,.65);max-width:520px;">
+                Join 50,000+ private sellers who found buyers on UKAutoMarket. No listing fees, no commission &mdash; you keep every penny.
+            </p>
+            <div class="flex flex-wrap gap-3 reveal d2 mb-10">
+                <span class="trust-pill"><i class="fa-solid fa-circle-check"></i> 100% free for private sellers</span>
+                <span class="trust-pill"><i class="fa-solid fa-bolt"></i> Live in under 5 minutes</span>
+                <span class="trust-pill"><i class="fa-solid fa-shield-halved"></i> Verified buyers only</span>
+                <span class="trust-pill"><i class="fa-solid fa-sterling-sign"></i> You keep 100%</span>
+            </div>
+            <div class="flex flex-wrap gap-4 reveal d3 mb-10">
+                <div class="hero-stat"><div class="num">250k+</div><div class="lbl">Monthly buyers</div></div>
+                <div class="hero-stat"><div class="num">80%</div><div class="lbl">Sell within 3 days</div></div>
+                <div class="hero-stat"><div class="num">&pound;0</div><div class="lbl">Listing fee</div></div>
+                <div class="hero-stat"><div class="num">4.8 &#9733;</div><div class="lbl">Trustpilot rating</div></div>
+            </div>
+            <div class="reveal d4">
+                <button onclick="document.getElementById('form-anchor').scrollIntoView({behavior:'smooth'})"
+                    class="inline-flex items-center gap-3 bg-[#e63946] hover:bg-[#c62a35] text-white font-bold px-8 py-4 rounded-2xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 text-base">
+                    <i class="fa-solid fa-rocket text-sm"></i> List my car for free
+                </button>
+                <span class="ml-4 text-sm" style="color:rgba(255,255,255,.45);">No credit card needed</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="text-xs uppercase tracking-widest font-semibold text-[#e63946]">Simple &amp; fast</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#0a2540] mt-3 mb-3" style="font-family:'Poppins',sans-serif;">Selling in three easy steps</h2>
+            <p class="text-gray-500 max-w-md mx-auto text-sm">From listing to payment &mdash; completely free, completely simple.</p>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6 relative">
+            <!-- Connector line desktop -->
+            <div class="hidden sm:block absolute top-8 left-[calc(16.7%+26px)] right-[calc(16.7%+26px)] h-px" style="background:linear-gradient(90deg,transparent,rgba(230,57,70,.3),transparent)"></div>
+            <div class="hw-card reveal">
+                <div class="hw-num">1</div>
+                <div class="w-14 h-14 bg-red-50 rounded-2xl flex items-center justify-center mx-auto mb-3 transition-transform group-hover:scale-110">
+                    <i class="fa-solid fa-file-pen text-[#e63946] text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2 logo-font">List for free</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Fill in your car details, add photos and set your price. Takes less than 5 minutes.</p>
+            </div>
+            <div class="hw-card reveal d1">
+                <div class="hw-num">2</div>
+                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-comment-dots text-blue-500 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2 logo-font">Receive offers</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Verified buyers contact you directly. You're always in control &mdash; accept or decline.</p>
+            </div>
+            <div class="hw-card reveal d2">
+                <div class="hw-num">3</div>
+                <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-sack-dollar text-emerald-600 text-2xl"></i>
+                </div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2 logo-font">Get paid</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Secure payment or cash on collection. UKAutoMarket charges nothing from private sellers.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FORM + SIDEBAR ══════════ -->
+<section id="form-anchor" class="py-16 scroll-mt-20" style="background:#f4f6fa;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="text-xs uppercase tracking-widest font-semibold text-[#e63946]">Your listing</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#0a2540] mt-3" style="font-family:'Poppins',sans-serif;">List your car &mdash; it's free</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 items-start">
+
+            <!-- FORM (2 cols) -->
+            <div class="lg:col-span-2 reveal">
+                <div class="form-outer">
+
+                    <!-- Progress Bar -->
+                    <div class="prog-bar" id="progBar">
+                        <div class="prog-step cur" id="ps1">
+                            <div class="prog-circle"><i class="fa-solid fa-user text-xs"></i></div>
+                            <span class="prog-lbl">You</span>
+                        </div>
+                        <div class="prog-conn" id="pc1"></div>
+                        <div class="prog-step" id="ps2">
+                            <div class="prog-circle">2</div>
+                            <span class="prog-lbl">Vehicle</span>
+                        </div>
+                        <div class="prog-conn" id="pc2"></div>
+                        <div class="prog-step" id="ps3">
+                            <div class="prog-circle">3</div>
+                            <span class="prog-lbl">Price</span>
+                        </div>
+                        <div class="prog-conn" id="pc3"></div>
+                        <div class="prog-step" id="ps4">
+                            <div class="prog-circle">4</div>
+                            <span class="prog-lbl">Photos</span>
+                        </div>
+                        <div class="prog-conn" id="pc4"></div>
+                        <div class="prog-step" id="ps5">
+                            <div class="prog-circle">5</div>
+                            <span class="prog-lbl">Review</span>
+                        </div>
+                    </div>
+
+                    <form id="sellForm" novalidate>
+
+                        <!-- ═ STEP 1: You ═ -->
+                        <div class="sp on" id="sp1">
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-user"></i></div>
+                                    <div><div class="sc-title">About you</div><div class="sc-sub">Your contact details for interested buyers</div></div>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="flbl">First name <span class="text-red-500">*</span></label>
+                                        <div class="fi"><input id="f-fn" type="text" class="finp" placeholder="James" value="James"><i class="fa-solid fa-user ico"></i></div>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Last name <span class="text-red-500">*</span></label>
+                                        <div class="fi"><input id="f-ln" type="text" class="finp" placeholder="Wilson" value="Wilson"><i class="fa-solid fa-user ico"></i></div>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Email address <span class="text-red-500">*</span></label>
+                                        <div class="fi"><input id="f-em" type="email" class="finp" placeholder="james@example.co.uk" value="james.wilson@example.co.uk"><i class="fa-solid fa-envelope ico"></i></div>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Phone number <span class="text-red-500">*</span></label>
+                                        <div class="fi"><input id="f-ph" type="tel" class="finp" placeholder="+44 7700 900123" value="+44 7700 900123"><i class="fa-solid fa-phone ico"></i></div>
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <label class="flbl">Location (city / postcode) <span class="text-red-500">*</span></label>
+                                        <div class="fi"><input id="f-loc" type="text" class="finp" placeholder="Manchester, M1" value="Manchester, M1"><i class="fa-solid fa-location-dot ico"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-tag"></i></div>
+                                    <div><div class="sc-title">Seller type</div></div>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div class="planp on" id="stp-priv" onclick="setSType('priv')">
+                                        <div class="pradio"></div>
+                                        <div>
+                                            <div class="font-bold text-sm text-[#0a2540]">Private seller</div>
+                                            <div class="text-xs text-gray-400 mt-0.5">100% free &mdash; no fees ever</div>
+                                        </div>
+                                        <span class="ml-auto text-xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">FREE</span>
+                                    </div>
+                                    <div class="planp" id="stp-trade" onclick="setSType('trade')">
+                                        <div class="pradio"></div>
+                                        <div>
+                                            <div class="font-bold text-sm text-[#0a2540]">Trade / Dealer</div>
+                                            <div class="text-xs text-gray-400 mt-0.5">From &pound;99/mo &middot; Unlimited listings</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 mt-4">
+                                <button type="button" onclick="nextStep()" class="nbtn nbtn-next">Next: Vehicle details <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- ═ STEP 2: Vehicle ═ -->
+                        <div class="sp" id="sp2">
+                            <!-- VRM Lookup -->
+                            <div class="sc" style="background:linear-gradient(135deg,#fffbeb,#fff);">
+                                <div class="sc-head">
+                                    <div class="sc-icon" style="background:#fef3c7;"><i class="fa-solid fa-magnifying-glass" style="color:#d97706;"></i></div>
+                                    <div><div class="sc-title">Instant plate lookup</div><div class="sc-sub">Auto-fill your car details by registration number</div></div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <div class="vrm-plate">
+                                        <span class="vrm-flag">&#127468;&#127463;<br>GB</span>
+                                        <input id="vrm-inp" type="text" placeholder="AB12 CDE" maxlength="8"
+                                            style="background:transparent;border:none;outline:none;font-family:'Poppins',sans-serif;font-weight:700;font-size:.95rem;letter-spacing:.1em;color:#000;width:90px;text-transform:uppercase;">
+                                    </div>
+                                    <button type="button" onclick="doVRM()"
+                                        class="inline-flex items-center gap-2 bg-[#0a2540] hover:bg-[#163a5e] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition">
+                                        <i class="fa-solid fa-search text-xs"></i> Look up
+                                    </button>
+                                    <span class="text-xs text-gray-400">Try: AB12CDE · BC23DEF · XY99ZZZ</span>
+                                </div>
+                                <div id="vrm-msg" class="hidden mt-3 rounded-xl px-4 py-2.5 text-sm font-medium flex items-center gap-2"></div>
+                            </div>
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-car-side"></i></div>
+                                    <div><div class="sc-title">Vehicle details</div></div>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                                    <div class="col-span-2 sm:col-span-1">
+                                        <label class="flbl">Make <span class="text-red-500">*</span></label>
+                                        <select id="f-mk" class="finp">
+                                            <option value="">Select</option>
+                                            <option>BMW</option><option>Audi</option><option>Mercedes</option>
+                                            <option>Ford</option><option>Toyota</option><option selected>Volkswagen</option>
+                                            <option>Honda</option><option>Nissan</option><option>Hyundai</option><option>Kia</option><option>Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-span-2 sm:col-span-1">
+                                        <label class="flbl">Model <span class="text-red-500">*</span></label>
+                                        <div class="fi"><input id="f-md" type="text" class="finp" placeholder="Golf GTI" value="Golf GTI"><i class="fa-solid fa-pen ico"></i></div>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Year <span class="text-red-500">*</span></label>
+                                        <select id="f-yr" class="finp">
+                                            <option>2025</option><option>2024</option><option selected>2023</option>
+                                            <option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Mileage <span class="text-red-500">*</span></label>
+                                        <div class="fi"><input id="f-mi" type="number" class="finp" placeholder="18,200" value="18200"><i class="fa-solid fa-gauge ico"></i></div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
+                                    <div>
+                                        <label class="flbl">Fuel</label>
+                                        <select id="f-fu" class="finp"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Gearbox</label>
+                                        <select id="f-tr" class="finp"><option>Manual</option><option>Automatic</option></select>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Body type</label>
+                                        <select id="f-bd" class="finp"><option>Hatchback</option><option>Saloon</option><option>SUV / 4x4</option><option>Coupe</option><option>Estate</option><option>Convertible</option><option>MPV</option></select>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Colour</label>
+                                        <select id="f-col" class="finp"><option>Black</option><option>White</option><option>Silver</option><option>Grey</option><option>Blue</option><option>Red</option><option>Green</option><option>Other</option></select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-4">
+                                    <div>
+                                        <label class="flbl">Engine (L)</label>
+                                        <input id="f-eng" type="text" class="finp" placeholder="2.0">
+                                    </div>
+                                    <div>
+                                        <label class="flbl">Doors</label>
+                                        <select id="f-dr" class="finp"><option>2</option><option>3</option><option selected>5</option><option>7</option></select>
+                                    </div>
+                                    <div>
+                                        <label class="flbl">MOT expiry</label>
+                                        <div class="fi"><input id="f-mot" type="date" class="finp"><i class="fa-solid fa-calendar ico"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Feature chips -->
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-star"></i></div>
+                                    <div><div class="sc-title">Key features</div><div class="sc-sub">Select all that apply</div></div>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-wind"></i> Air con</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-satellite-dish"></i> Sat-nav</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-square-parking"></i> Parking sensors</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-camera"></i> Reversing cam</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-brands fa-bluetooth"></i> Bluetooth</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-gauge-high"></i> Cruise control</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-couch"></i> Leather seats</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-regular fa-sun"></i> Sunroof</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-charging-station"></i> EV charging</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-headphones"></i> Premium audio</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-clipboard-check"></i> Full service history</span>
+                                    <span class="chip" onclick="togChip(this)"><i class="fa-solid fa-key"></i> 2 keys</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 mt-4">
+                                <button type="button" onclick="prevStep()" class="nbtn nbtn-back" style="max-width:110px;"><i class="fa-solid fa-arrow-left text-xs"></i> Back</button>
+                                <button type="button" onclick="nextStep()" class="nbtn nbtn-next">Next: Set price <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- ═ STEP 3: Price ═ -->
+                        <div class="sp" id="sp3">
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-sterling-sign"></i></div>
+                                    <div><div class="sc-title">Your asking price</div><div class="sc-sub">Set a competitive price to attract more buyers</div></div>
+                                </div>
+                                <div class="relative mt-1">
+                                    <span class="price-sym">&pound;</span>
+                                    <input id="f-pr" type="number" class="finp price-inp" placeholder="24,950" value="24950" oninput="updVal()">
+                                </div>
+                                <p class="text-xs text-gray-400 mt-2 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-info text-[#e63946]"></i> You can always negotiate &mdash; this is your opening price.
+                                </p>
+                                <!-- Live valuation card -->
+                                <div class="val-card">
+                                    <div class="relative z-10">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="text-xs font-bold uppercase tracking-wider" style="color:rgba(255,255,255,.55);">Live market estimate</span>
+                                            <button type="button" onclick="refreshVal()" class="val-btn"><i class="fa-solid fa-rotate-right text-xs mr-1"></i>Refresh</button>
+                                        </div>
+                                        <div class="flex items-end gap-4 flex-wrap">
+                                            <div>
+                                                <div class="val-num" id="val-est">&pound;24,200</div>
+                                                <div class="text-xs mt-0.5" style="color:rgba(255,255,255,.5);">Estimated market value</div>
+                                            </div>
+                                            <div class="ml-auto text-right">
+                                                <div class="text-xs mb-1" style="color:rgba(255,255,255,.45);">Price range</div>
+                                                <div class="font-bold text-white text-sm" id="val-range">&pound;22,500 &ndash; &pound;26,800</div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 flex items-center gap-3">
+                                            <div class="flex-1 h-2 rounded-full overflow-hidden" style="background:rgba(255,255,255,.18);">
+                                                <div id="val-bar" class="h-full rounded-full transition-all duration-500" style="width:72%;background:linear-gradient(90deg,#34d399,#22c55e);"></div>
+                                            </div>
+                                            <span id="val-lbl" class="text-xs font-bold whitespace-nowrap text-emerald-300">Good price</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-list-check"></i></div>
+                                    <div><div class="sc-title">Listing type</div></div>
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-3">
+                                    <div class="planp on" id="lt-fix" onclick="setLType('fix')">
+                                        <div class="pradio"></div>
+                                        <div><div class="font-bold text-sm text-[#0a2540]"><i class="fa-solid fa-sterling-sign text-xs text-[#e63946] mr-1"></i>Fixed price</div><div class="text-xs text-gray-400 mt-0.5">Buyers pay your asking price</div></div>
+                                    </div>
+                                    <div class="planp" id="lt-off" onclick="setLType('off')">
+                                        <div class="pradio"></div>
+                                        <div><div class="font-bold text-sm text-[#0a2540]"><i class="fa-solid fa-handshake text-xs text-blue-500 mr-1"></i>Open to offers</div><div class="text-xs text-gray-400 mt-0.5">Negotiate with buyers</div></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-3 mt-4">
+                                <button type="button" onclick="prevStep()" class="nbtn nbtn-back" style="max-width:110px;"><i class="fa-solid fa-arrow-left text-xs"></i> Back</button>
+                                <button type="button" onclick="nextStep()" class="nbtn nbtn-next">Next: Add photos <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- ═ STEP 4: Photos ═ -->
+                        <div class="sp" id="sp4">
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-camera"></i></div>
+                                    <div><div class="sc-title">Upload photos</div><div class="sc-sub">Listings with 6+ photos get 3&times; more enquiries</div></div>
+                                </div>
+                                <div id="upzone" class="upzone"
+                                    onclick="document.getElementById('fileInp').click()"
+                                    ondragover="onDragOver(event)" ondragleave="onDragLeave()" ondrop="onDrop(event)">
+                                    <div class="up-ring"><i class="fa-solid fa-cloud-arrow-up text-[#e63946] text-xl"></i></div>
+                                    <p class="font-semibold text-[#0a2540] text-sm">Drag &amp; drop or <span class="text-[#e63946]">browse files</span></p>
+                                    <p class="text-xs text-gray-400 mt-1">JPG or PNG &middot; Up to 50 photos &middot; Max 10MB each</p>
+                                    <input type="file" id="fileInp" multiple accept="image/*" class="hidden" onchange="handleFiles(this.files)">
+                                </div>
+                                <div id="thumb-row" class="flex gap-3 flex-wrap mt-4">
+                                    <div class="thumb-ph"><i class="fa-regular fa-image text-xl"></i></div>
+                                    <div class="thumb-ph"><i class="fa-regular fa-image text-xl"></i></div>
+                                    <div class="thumb-ph"><i class="fa-regular fa-image text-xl"></i></div>
+                                    <div class="thumb-add" onclick="document.getElementById('fileInp').click()"><i class="fa-solid fa-plus text-xs"></i><span>Add</span></div>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-2"><i class="fa-solid fa-circle-info text-[#e63946] mr-1"></i>First photo becomes your cover image</p>
+                            </div>
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon"><i class="fa-solid fa-align-left"></i></div>
+                                    <div><div class="sc-title">Description</div><div class="sc-sub">Optional &mdash; listings with descriptions sell 40% faster</div></div>
+                                </div>
+                                <textarea id="f-desc" class="finp" rows="5" placeholder="Highlight service history, special features, reason for selling..." oninput="updCC()" style="resize:vertical;"></textarea>
+                                <div class="cc" id="charCnt">0 / 2000 characters</div>
+                            </div>
+                            <div class="flex gap-3 mt-4">
+                                <button type="button" onclick="prevStep()" class="nbtn nbtn-back" style="max-width:110px;"><i class="fa-solid fa-arrow-left text-xs"></i> Back</button>
+                                <button type="button" onclick="nextStep()" class="nbtn nbtn-next">Review listing <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- ═ STEP 5: Review ═ -->
+                        <div class="sp" id="sp5">
+                            <div class="sc">
+                                <div class="sc-head">
+                                    <div class="sc-icon" style="background:#f0fdf4;"><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i></div>
+                                    <div><div class="sc-title">Review your listing</div><div class="sc-sub">Double-check everything before going live</div></div>
+                                </div>
+                                <div class="rv-grid" id="rv-grid"></div>
+                            </div>
+                            <div class="mt-4 bg-gray-50 border border-gray-100 rounded-xl p-4">
+                                <label class="cchk">
+                                    <input type="checkbox" id="f-terms" checked>
+                                    <div class="cbox"></div>
+                                    <span class="text-sm text-gray-600 leading-relaxed">I confirm the information is accurate and agree to the <a href="#" class="text-[#0a2540] font-semibold underline hover:text-[#e63946] transition">terms of listing</a>. UKAutoMarket does not charge private sellers any fee.</span>
+                                </label>
+                            </div>
+                            <div class="flex gap-3 mt-4">
+                                <button type="button" onclick="prevStep()" class="nbtn nbtn-back" style="max-width:110px;"><i class="fa-solid fa-arrow-left text-xs"></i> Back</button>
+                                <button type="button" onclick="doSubmit()" class="nbtn nbtn-sub flex items-center gap-2.5"><i class="fa-solid fa-rocket text-sm"></i> List my car for free</button>
+                            </div>
+                        </div>
+
+                    </form>
+
+                    <!-- SUCCESS STATE -->
+                    <div class="suc-wrap" id="sucWrap">
+                        <div class="relative">
+                            <div class="suc-ring"><i class="fa-solid fa-check text-white text-3xl"></i></div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-[#0a2540] logo-font mt-1">Your car is live!</h3>
+                        <p class="text-gray-500 text-sm max-w-xs mt-2 leading-relaxed">Visible to 250,000+ monthly buyers. You'll be notified the moment someone shows interest.</p>
+                        <div class="flex flex-wrap gap-3 mt-5 justify-center">
+                            <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-100 rounded-xl px-4 py-2.5 text-sm text-emerald-800 font-semibold">
+                                <i class="fa-solid fa-eye text-emerald-600"></i> Live on marketplace
+                            </div>
+                            <div class="flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-xl px-4 py-2.5 text-sm text-blue-800 font-semibold">
+                                <i class="fa-solid fa-envelope text-blue-600"></i> Confirmation sent
+                            </div>
+                        </div>
+                        <button onclick="resetForm()" class="mt-6 inline-flex items-center gap-2 bg-[#0a2540] text-white font-bold px-8 py-3.5 rounded-xl hover:bg-[#163a5e] transition">
+                            <i class="fa-solid fa-plus text-xs"></i> List another car
+                        </button>
+                    </div>
+
+                    <!-- Trust row -->
+                    <div class="flex flex-wrap justify-center gap-5 mt-8 pt-6 border-t border-gray-100 text-xs text-gray-400">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-clock text-[#e63946]"></i> 80% sell within 3 days</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-handshake text-[#e63946]"></i> Verified buyers</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-message text-[#e63946]"></i> Chat directly</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-lock text-[#e63946]"></i> Secure platform</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDEBAR -->
+            <div class="lg:col-span-1 reveal d1">
+                <div class="sb-sticky space-y-5">
+
+                    <!-- Why sell here -->
+                    <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                        <h4 class="font-bold text-[#0a2540] logo-font mb-4 flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-circle-check text-emerald-500"></i> Why sell with us
+                        </h4>
+                        <div class="feat-row">
+                            <div class="feat-ico bg-red-50"><i class="fa-solid fa-circle-check text-[#e63946]"></i></div>
+                            <div><div class="font-semibold text-sm text-[#0a2540]">Completely free</div><div class="text-xs text-gray-400 mt-0.5">No listing fees or commission, ever</div></div>
+                        </div>
+                        <div class="feat-row">
+                            <div class="feat-ico bg-blue-50"><i class="fa-solid fa-bolt text-blue-500"></i></div>
+                            <div><div class="font-semibold text-sm text-[#0a2540]">List in 5 minutes</div><div class="text-xs text-gray-400 mt-0.5">Goes live instantly after review</div></div>
+                        </div>
+                        <div class="feat-row">
+                            <div class="feat-ico bg-purple-50"><i class="fa-solid fa-users text-purple-500"></i></div>
+                            <div><div class="font-semibold text-sm text-[#0a2540]">250k+ monthly buyers</div><div class="text-xs text-gray-400 mt-0.5">UK's fastest growing marketplace</div></div>
+                        </div>
+                        <div class="feat-row">
+                            <div class="feat-ico bg-emerald-50"><i class="fa-solid fa-shield-halved text-emerald-500"></i></div>
+                            <div><div class="font-semibold text-sm text-[#0a2540]">Verified buyers only</div><div class="text-xs text-gray-400 mt-0.5">Identity-checked before contact</div></div>
+                        </div>
+                        <div class="feat-row">
+                            <div class="feat-ico bg-amber-50"><i class="fa-solid fa-star text-amber-500"></i></div>
+                            <div><div class="font-semibold text-sm text-[#0a2540]">4.8 Trustpilot</div><div class="text-xs text-gray-400 mt-0.5">Over 18,000 verified reviews</div></div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial -->
+                    <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                        <div class="flex items-center gap-3 mb-3">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&q=80&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover border-2 border-white shadow" alt="Liam">
+                            <div>
+                                <div class="font-bold text-sm text-[#0a2540]">Liam Patel</div>
+                                <div class="text-xs text-gray-400">Sold his BMW 3 Series</div>
+                            </div>
+                            <div class="ml-auto text-amber-400 text-sm">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                        </div>
+                        <p class="text-sm text-gray-500 italic leading-relaxed">"Listed Monday, had 3 serious offers by Tuesday. Sold for full asking price. Can't believe it's free."</p>
+                    </div>
+
+                    <!-- Sold recently -->
+                    <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                        <h4 class="font-bold text-[#0a2540] logo-font mb-3 flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-fire text-[#e63946]"></i> Sold recently near you
+                        </h4>
+                        <div id="sold-feed"></div>
+                    </div>
+
+                    <!-- Tip card -->
+                    <div class="tip-card">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-2 mb-3">
+                                <div style="width:30px;height:30px;background:rgba(230,57,70,.25);border-radius:.6rem;display:flex;align-items:center;justify-content:center;">
+                                    <i class="fa-solid fa-lightbulb text-sm" style="color:#ff8a8f;"></i>
+                                </div>
+                                <span class="text-white font-bold text-sm logo-font">Seller tip</span>
+                            </div>
+                            <p id="tip-txt" class="text-xs leading-relaxed" style="color:rgba(255,255,255,.72);">
+                                Listings with 10+ high-quality photos receive <strong class="text-white">3&times; more enquiries</strong> than those with fewer than 5.
+                            </p>
+                            <button onclick="nextTip()" class="val-btn mt-3 text-xs"><i class="fa-solid fa-rotate-right text-xs mr-1"></i>Next tip</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="text-xs uppercase tracking-widest font-semibold text-[#e63946]">Success stories</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#0a2540] mt-3" style="font-family:'Poppins',sans-serif;">Sellers love UKAutoMarket</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="t-card reveal">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover shadow" alt="Liam">
+                    <div><div class="font-bold text-sm text-[#0a2540]">Liam Patel</div><div class="text-xs text-gray-400">Manchester</div></div>
+                    <div class="ml-auto text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+                <p class="text-gray-500 text-sm italic leading-relaxed">"Listed Monday, sold Tuesday for full asking price. Free, fast, zero hassle. Won't use anything else."</p>
+            </div>
+            <div class="t-card reveal d1">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&q=80&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover shadow" alt="Sarah">
+                    <div><div class="font-bold text-sm text-[#0a2540]">Sarah O'Brien</div><div class="text-xs text-gray-400">London</div></div>
+                    <div class="ml-auto text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+                <p class="text-gray-500 text-sm italic leading-relaxed">"8 interested buyers within 24 hours. Felt safe — all buyers were verified. The process was brilliant."</p>
+            </div>
+            <div class="t-card reveal d2">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80&fit=crop&crop=face" class="w-11 h-11 rounded-full object-cover shadow" alt="Daniel">
+                    <div><div class="font-bold text-sm text-[#0a2540]">Daniel Forbes</div><div class="text-xs text-gray-400">Glasgow</div></div>
+                    <div class="ml-auto text-amber-400">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                </div>
+                <p class="text-gray-500 text-sm italic leading-relaxed">"Got £2,000 more than the dealer part-ex offer. The market valuation tool showed me exactly what my car was worth."</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-sec py-20">
+    <div class="cta-dots"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+        <span class="inline-block bg-[#e63946]/20 border border-[#e63946]/30 text-[#ff8a8f] text-xs font-bold tracking-widest uppercase px-5 py-2 rounded-full mb-6">Ready to sell?</span>
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-5" style="font-family:'Poppins',sans-serif;line-height:1.15;">
+            List your car today.<br>It takes just 5 minutes.
+        </h2>
+        <p class="text-white/55 mb-10 text-lg max-w-lg mx-auto">Join 50,000+ private sellers &mdash; 100% free, forever.</p>
+        <button onclick="document.getElementById('form-anchor').scrollIntoView({behavior:'smooth'})"
+            class="inline-flex items-center gap-3 bg-[#e63946] hover:bg-[#c62a35] text-white font-bold px-10 py-5 rounded-2xl transition-all shadow-xl hover:-translate-y-1 text-lg">
+            <i class="fa-solid fa-rocket"></i> List my car for free
+        </button>
+    </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <!-- Modern logo – matches navbar style (red UK + white AutoMarket) -->
+<a href="./index.html" style="text-decoration:none;">
+    <img src="logo.jpg" 
+         alt="UKAutoMarket" 
+         style="height:54px; width:auto; margin-bottom:16px;">
+</a>          
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <span style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.5rem; color:var(--red); letter-spacing:-0.5px; line-height:1;">UK</span>
+                        <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.35rem; color:white; letter-spacing:-0.4px; line-height:1;">AutoMarket</span>
+                    </div>
+                </a>
+                
+                <p style="color:rgba(255,255,255,0.75); margin:0 0 20px 0; font-size:0.95rem; line-height:1.6;">
+                    Britain's most trusted car marketplace.<br>Connecting buyers and sellers with confidence since 2018.
+                </p>
+
+                <div class="footer-social">
+                    <a class="social-btn" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="borrow.html">Browse Cars</a></li>
+                    <li><a href="sell.html">Sell Your Car</a></li>
+                    <li><a href="dealer.html">For Dealers</a></li>
+                    <li><a href="#">Finance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="borrow.html">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Support</div>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Help Centre</a></li>
+                    <li><a href="contact.html">Safety Tips</a></li>
+                    <li><a href="contact.html">Report a Listing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Location</div>
+                <ul class="footer-links">
+                    <li><a href="#">England</a></li>
+                    <li><a href="#">Scotland</a></li>
+                    <li><a href="#">Wales</a></li>
+                    <li><a href="#">N. Ireland</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="footer-bottom-left">© 2026 UKAutoMarket Ltd. All rights reserved. Registered in England & Wales.</span>
+            <div class="footer-bottom-right">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Modern Slavery</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- ══════════ LOGIN MODAL ══════════ -->
+<div id="loginModal" class="hidden fixed inset-0 bg-black/65 backdrop-blur-sm z-[9999] items-center justify-center p-4"
+    onclick="if(event.target===this)hideLogin()">
+    <div class="modal-anim bg-white w-full max-w-md rounded-2xl p-8 shadow-2xl">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold text-[#0a2540] logo-font">Welcome back</h3>
+            <button onclick="hideLogin()" class="w-9 h-9 bg-gray-100 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="space-y-4">
+            <div class="relative"><input type="email" id="l-em" placeholder="Email address" class="w-full border border-gray-200 rounded-xl px-4 py-3.5 pl-11 text-sm outline-none focus:border-[#e63946] focus:ring-4 focus:ring-red-50 bg-gray-50 transition"><i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i></div>
+            <div class="relative"><input type="password" id="l-pw" placeholder="Password" class="w-full border border-gray-200 rounded-xl px-4 py-3.5 pl-11 text-sm outline-none focus:border-[#e63946] focus:ring-4 focus:ring-red-50 bg-gray-50 transition"><i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i></div>
+        </div>
+        <div class="flex justify-between text-xs mt-4 mb-6">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-[#e63946]"> Remember me</label>
+            <a href="#" class="text-[#e63946] font-semibold hover:underline">Forgot password?</a>
+        </div>
+        <button onclick="fakeLogin()" class="w-full py-4 bg-[#0a2540] hover:bg-[#163a5e] text-white rounded-xl font-bold transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-solid fa-right-to-bracket"></i> Log in
+        </button>
+    </div>
+</div>
+<!-- Go to Top Button -->
+<button id="go-to-top" title="Back to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+// ── STEP WIZARD ──
+let cur = 1;
+const TOTAL = 5;
+function nextStep(){ if(cur<TOTAL) go(cur+1); }
+function prevStep(){ if(cur>1) go(cur-1); }
+function go(n){
+    document.getElementById('sp'+cur).classList.remove('on');
+    cur = n;
+    document.getElementById('sp'+cur).classList.add('on');
+    updProg();
+    document.getElementById('form-anchor').scrollIntoView({behavior:'smooth',block:'start'});
+    if(cur===5) buildReview();
+}
+function updProg(){
+    for(let i=1;i<=TOTAL;i++){
+        const ps=document.getElementById('ps'+i);
+        ps.classList.remove('cur','done');
+        if(i<cur)  ps.classList.add('done');
+        if(i===cur) ps.classList.add('cur');
+        const c=ps.querySelector('.prog-circle');
+        if(i<cur)         c.innerHTML='<i class="fa-solid fa-check text-xs"></i>';
+        else if(i===1&&i===cur) c.innerHTML='<i class="fa-solid fa-user text-xs"></i>';
+        else c.textContent=i;
+        if(i<=4) document.getElementById('pc'+i).classList.toggle('done',i<cur);
+    }
+}
+
+// ── REVIEW ──
+function gv(id){ const e=document.getElementById(id); return e?e.value:''; }
+function buildReview(){
+    const data=[
+        ['Seller',   gv('f-fn')+' '+gv('f-ln'), 'fa-user'],
+        ['Email',    gv('f-em'), 'fa-envelope'],
+        ['Phone',    gv('f-ph'), 'fa-phone'],
+        ['Location', gv('f-loc'), 'fa-location-dot'],
+        ['Make & Model', gv('f-mk')+' '+gv('f-md'), 'fa-car-side'],
+        ['Year',     gv('f-yr'), 'fa-calendar'],
+        ['Mileage',  (gv('f-mi')||'—')+' mi', 'fa-gauge'],
+        ['Fuel',     gv('f-fu'), 'fa-gas-pump'],
+        ['Gearbox',  gv('f-tr'), 'fa-gears'],
+        ['Body',     gv('f-bd'), 'fa-car'],
+        ['Price',    '£'+(gv('f-pr')||'—'), 'fa-sterling-sign'],
+        ['Colour',   gv('f-col'), 'fa-palette'],
+    ];
+    document.getElementById('rv-grid').innerHTML = data.map(([l,v,ic])=>`
+        <div class="rv-cell">
+            <div class="rv-ico"><i class="fa-solid ${ic}"></i></div>
+            <div><div class="text-xs text-gray-400">${l}</div><div class="font-semibold text-sm text-[#0a2540] truncate">${v||'—'}</div></div>
+        </div>`).join('');
+}
+
+// ── SUBMIT ──
+function doSubmit(){
+    if(!document.getElementById('f-terms').checked){alert('Please agree to the listing terms.');return;}
+    document.getElementById('sellForm').style.display='none';
+    document.getElementById('progBar').style.display='none';
+    const sw=document.getElementById('sucWrap');
+    sw.style.display='flex';
+    launchConfetti();
+}
+function resetForm(){
+    document.getElementById('sellForm').style.display='block';
+    document.getElementById('progBar').style.display='flex';
+    document.getElementById('sucWrap').style.display='none';
+    cur=1;
+    document.querySelectorAll('.sp').forEach(p=>p.classList.remove('on'));
+    document.getElementById('sp1').classList.add('on');
+    updProg();
+}
+function launchConfetti(){
+    const ring=document.querySelector('.suc-ring');
+    ['#e63946','#22c55e','#3b82f6','#f59e0b','#8b5cf6','#ec4899','#14b8a6'].forEach((col,i)=>{
+        const d=document.createElement('div'); d.className='conf-dot';
+        const a=i*(360/7), dist=55+Math.random()*50;
+        d.style.cssText=`background:${col};--tx:${Math.cos(a*Math.PI/180)*dist}px;--ty:${Math.sin(a*Math.PI/180)*dist}px;animation-duration:${.7+Math.random()*.4}s;left:50%;top:50%;`;
+        ring.parentElement.appendChild(d);
+        setTimeout(()=>d.remove(),1200);
+    });
+}
+
+// ── SELLER/LISTING TYPE ──
+function setSType(t){
+    ['priv','trade'].forEach(s=>{
+        const el=document.getElementById('stp-'+s);
+        el.classList.toggle('on',s===t);
+        el.querySelector('.pradio').innerHTML=s===t?'<div style="width:6px;height:6px;border-radius:50%;background:#fff;display:block;"></div>':'';
+    });
+}
+function setLType(t){
+    ['fix','off'].forEach(s=>{
+        const el=document.getElementById('lt-'+s);
+        el.classList.toggle('on',s===t);
+        el.querySelector('.pradio').innerHTML=s===t?'<div style="width:6px;height:6px;border-radius:50%;background:#fff;display:block;"></div>':'';
+    });
+}
+
+// ── VRM LOOKUP ──
+const VRM_DB={
+    'AB12CDE':{mk:'Volkswagen',md:'Golf GTI',    yr:'2023',fu:'Petrol', tr:'Manual'},
+    'BC23DEF':{mk:'BMW',       md:'320i M Sport',yr:'2022',fu:'Petrol', tr:'Automatic'},
+    'XY99ZZZ':{mk:'Toyota',    md:'Yaris Hybrid',yr:'2024',fu:'Hybrid', tr:'Automatic'},
+};
+function doVRM(){
+    const v=document.getElementById('vrm-inp').value.replace(/\s/g,'').toUpperCase();
+    const msg=document.getElementById('vrm-msg');
+    const d=VRM_DB[v];
+    if(d){
+        document.getElementById('f-mk').value=d.mk;
+        document.getElementById('f-md').value=d.md;
+        document.getElementById('f-yr').value=d.yr;
+        document.getElementById('f-fu').value=d.fu;
+        document.getElementById('f-tr').value=d.tr;
+        msg.className='mt-3 rounded-xl px-4 py-2.5 text-sm font-medium flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800';
+        msg.innerHTML=`<i class="fa-solid fa-circle-check text-emerald-600"></i> Found: ${d.yr} ${d.mk} ${d.md} · ${d.fu} · ${d.tr}`;
+    } else {
+        msg.className='mt-3 rounded-xl px-4 py-2.5 text-sm font-medium flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800';
+        msg.innerHTML='<i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Plate not found. Try: AB12CDE, BC23DEF, or XY99ZZZ.';
+    }
+    msg.classList.remove('hidden');
+}
+
+// ── VALUATION ──
+function updVal(){
+    const p=parseInt(document.getElementById('f-pr').value)||24950;
+    const est=Math.round(p*.97/100)*100;
+    const lo=Math.round(est*.93/100)*100;
+    const hi=Math.round(est*1.08/100)*100;
+    document.getElementById('val-est').textContent='£'+est.toLocaleString();
+    document.getElementById('val-range').textContent='£'+lo.toLocaleString()+' – £'+hi.toLocaleString();
+    const pct=Math.min(100,Math.max(10,100-((p-est)/est)*200));
+    document.getElementById('val-bar').style.width=pct+'%';
+    let lbl='Good price',bar='linear-gradient(90deg,#34d399,#22c55e)',lblcl='text-emerald-300';
+    if(pct<40){lbl='Above market';bar='linear-gradient(90deg,#f87171,#ef4444)';lblcl='text-red-300';}
+    else if(pct<65){lbl='Fair price';bar='linear-gradient(90deg,#fbbf24,#f59e0b)';lblcl='text-amber-300';}
+    else if(pct>85){lbl='Great price!';}
+    document.getElementById('val-bar').style.background=bar;
+    const ll=document.getElementById('val-lbl');
+    ll.textContent=lbl; ll.className='text-xs font-bold whitespace-nowrap '+lblcl;
+}
+function refreshVal(){ document.getElementById('val-bar').style.width='0%'; setTimeout(updVal,300); }
+
+// ── FILE UPLOAD ──
+function onDragOver(e){e.preventDefault();document.getElementById('upzone').classList.add('over');}
+function onDragLeave(){document.getElementById('upzone').classList.remove('over');}
+function onDrop(e){e.preventDefault();onDragLeave();handleFiles(e.dataTransfer.files);}
+function handleFiles(files){
+    const z=document.getElementById('upzone');
+    z.classList.add('filled');z.classList.remove('over');
+    z.querySelector('p:first-of-type').textContent=files.length+' photo'+(files.length===1?'':'s')+' selected ✓';
+    const row=document.getElementById('thumb-row'); row.innerHTML='';
+    Array.from(files).slice(0,10).forEach((f,i)=>{
+        const r=new FileReader();
+        r.onload=e=>{
+            if(i===0){
+                const w=document.createElement('div'); w.style='position:relative;flex-shrink:0;';
+                const img=document.createElement('img'); img.src=e.target.result; img.className='thumb';
+                const b=document.createElement('span'); b.textContent='Cover';
+                b.style='position:absolute;top:4px;left:4px;background:#e63946;color:#fff;font-size:.58rem;font-weight:700;padding:2px 5px;border-radius:4px;';
+                w.appendChild(img);w.appendChild(b);row.appendChild(w);
+            } else {
+                const img=document.createElement('img'); img.src=e.target.result; img.className='thumb'; row.appendChild(img);
+            }
+        };
+        r.readAsDataURL(f);
+    });
+    if(files.length>10){const m=document.createElement('div');m.className='thumb-ph';m.innerHTML='<span style="font-size:.7rem;font-weight:700;color:#64748b">+' +(files.length-10)+'</span>';row.appendChild(m);}
+    const a=document.createElement('div');a.className='thumb-add';a.innerHTML='<i class="fa-solid fa-plus text-xs"></i><span>Add</span>';a.onclick=()=>document.getElementById('fileInp').click();row.appendChild(a);
+}
+
+// ── CHAR COUNT ──
+function updCC(){
+    const n=document.getElementById('f-desc').value.length;
+    const el=document.getElementById('charCnt');
+    el.textContent=n+' / 2000 characters';
+    el.className='cc'+(n>2000?' over':n>1800?' warn':'');
+}
+
+// ── CHIPS ──
+function togChip(el){ el.classList.toggle('on'); }
+
+// ── SOLD FEED ──
+const SOLD=[
+    {mk:'Ford',  mo:'Fiesta ST',    p:'£15,200',ago:'2h ago',   loc:'Manchester'},
+    {mk:'Audi',  mo:'A3 TFSI',      p:'£22,900',ago:'4h ago',   loc:'London'},
+    {mk:'Toyota',mo:'Yaris Hybrid', p:'£18,500',ago:'6h ago',   loc:'Birmingham'},
+    {mk:'BMW',   mo:'1 Series',     p:'£19,750',ago:'Yesterday',loc:'Leeds'},
+    {mk:'VW',    mo:'Polo GTI',     p:'£21,400',ago:'Yesterday',loc:'Bristol'},
+];
+let soldIdx=0;
+function renderSold(){
+    const feed=document.getElementById('sold-feed'); feed.innerHTML='';
+    for(let i=0;i<4;i++){
+        const s=SOLD[(soldIdx+i)%SOLD.length];
+        feed.innerHTML+=`<div class="sold-row">
+            <div style="width:28px;height:28px;border-radius:.55rem;background:#f0fdf4;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i class="fa-solid fa-check text-emerald-600" style="font-size:.6rem;"></i>
+            </div>
+            <div style="flex:1;min-width:0;">
+                <div class="font-semibold text-xs text-[#0a2540] truncate">${s.mk} ${s.mo} · ${s.loc}</div>
+                <div class="text-xs text-gray-400">${s.ago}</div>
+            </div>
+            <div class="font-bold text-sm text-[#e63946] shrink-0">${s.p}</div>
+        </div>`;
+    }
+}
+renderSold();
+setInterval(()=>{soldIdx=(soldIdx+1)%SOLD.length;renderSold();},3500);
+
+// ── TIPS ──
+const TIPS=[
+    'Listings with 10+ high-quality photos receive <strong class="text-white">3&times; more enquiries</strong> than those with fewer than 5.',
+    'Set your price <strong class="text-white">5–10% above your minimum</strong> to leave room for negotiation.',
+    'Cars with a <strong class="text-white">full service history</strong> sell for an average of 12% more.',
+    'Listing on <strong class="text-white">Monday–Wednesday mornings</strong> gets the most buyer views.',
+    'Include your <strong class="text-white">MOT expiry date</strong> — buyers trust transparent listings.',
+];
+let tipIdx=0;
+function nextTip(){ tipIdx=(tipIdx+1)%TIPS.length; document.getElementById('tip-txt').innerHTML=TIPS[tipIdx]; }
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target);} });
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Hero fires immediately with stagger
+document.querySelectorAll('.hero-section .reveal').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('vis'),80+i*110);
+});
+
+// ── INPUT VALIDATION ──
+document.querySelectorAll('.finp:not(select):not(textarea)').forEach(inp=>{
+    inp.addEventListener('blur',function(){
+        if(this.value.trim()&&this.checkValidity()) this.classList.add('ok');
+        else this.classList.remove('ok');
+    });
+    inp.addEventListener('focus',function(){ this.classList.remove('ok'); });
+});
+
+// ── NAV / MODAL ──
+function toggleMob(){ document.getElementById('mob-menu').classList.toggle('open'); }
+function showLogin(){ const m=document.getElementById('loginModal');m.classList.remove('hidden');m.classList.add('flex'); }
+function hideLogin(){ const m=document.getElementById('loginModal');m.classList.add('hidden');m.classList.remove('flex'); }
+function fakeLogin(){ const e=document.getElementById('l-em').value; if(e){alert('✅ Logged in as '+e+'\n\nWelcome back!');hideLogin();}else alert('Please enter your email (demo)'); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') hideLogin(); });
+
+// ── INIT ──
+setSType('priv');
+setLType('fix');
+    // Go to Top Button
+const goToTopBtn = document.getElementById('go-to-top');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {  // Show after scrolling 400px
+        goToTopBtn.classList.add('visible');
+    } else {
+        goToTopBtn.classList.remove('visible');
+    }
+}, { passive: true });
+
+goToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+</script>
+</body>
+</html>

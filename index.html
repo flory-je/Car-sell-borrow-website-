@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UKAutoMarket – The most trusted place to buy & sell cars in the UK. 250k+ vehicles, dealer verified, 14-day money back.">
+    <title>UKAutoMarket • Premium Car Marketplace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar" class="transparent">
+    <div class="nav-inner">
+<a class="nav-logo" href="./index.html">
+    <img src="logo.jpg" 
+         alt="UKAutoMarket" 
+         style="height: 75px; width: 70px; filter: brightness(1.1) contrast(1.05);">
+</a>
+        <ul class="nav-links">
+            <li><a href="./index.html" class="active">Home</a></li>
+            <li><a href="./borrow.html">Browse Cars</a></li>
+            <li><a href="./sell.html">Sell Your Car</a></li>
+            <li><a href="./dealer.html">For Dealers</a></li>
+            <li><a href="./about.html">About</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-ghost" onclick="showLoginModal()">Login</button>
+            <button class="btn-primary">Register</button>
+            <button class="hamburger" onclick="toggleMenu()" id="hamburger">
+                <i class="fa-solid fa-bars" id="ham-icon"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+    <a href="./index.html">Home</a>
+    <a href="./borrow.html">Browse Cars</a>
+    <a href="./sell.html">Sell Your Car</a>
+    <a href="./dealer.html">For Dealers</a>
+    <a href="./about.html">About</a>
+    <a href="./contact.html">Contact</a>
+    <div class="mobile-menu-btns">
+        <button class="mobile-btn-ghost" onclick="showLoginModal()">Login</button>
+        <button class="mobile-btn-primary">Register</button>
+    </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="hero">
+    <div class="hero-bg-img" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            250,000+ Vehicles Live Now
+        </div>
+        <h1 class="hero-headline">Buy & Sell<br>Cars Across<br>the <span class="accent">UK</span></h1>
+        <p class="hero-sub">Britain's most trusted car marketplace. Find your perfect car or sell yours fast.</p>
+        <div class="hero-search-box">
+            <select class="search-field" id="hero-make">
+                <option value="">Any Make</option>
+                <option>BMW</option>
+                <option>Audi</option>
+                <option>Mercedes</option>
+                <option>Ford</option>
+                <option>Toyota</option>
+                <option>Volkswagen</option>
+                <option>Land Rover</option>
+                <option>Jaguar</option>
+            </select>
+            <select class="search-field">
+                <option>Any Model</option>
+            </select>
+            <input type="text" class="search-field" placeholder="Max Price £" id="hero-price">
+            <button class="search-btn" onclick="showToast('Searching…')">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+        </div>
+        <div class="hero-trust">
+            <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Free for private sellers</div>
+            <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Verified dealers</div>
+            <div class="trust-item"><i class="fa-solid fa-circle-check"></i> 14-day money back</div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</header>
+
+<!-- ===== STATS ===== -->
+<div class="stats-strip">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <span class="stat-number"><span class="stat-num" data-target="250000">0</span><span class="stat-accent"> +</span></span>
+            <span class="stat-label">Vehicles Listed</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number"><span class="stat-num" data-target="15000">0</span><span class="stat-accent"> +</span></span>
+            <span class="stat-label">5-Star Reviews</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number"><span class="stat-num" data-target="2400">0</span><span class="stat-accent"> +</span></span>
+            <span class="stat-label">Verified Dealers</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number"><span class="stat-num" data-target="48">0</span><span class="stat-accent"> hr</span></span>
+            <span class="stat-label">Average Sale Time</span>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FEATURED CARS ===== -->
+<section style="background: var(--white);">
+    <div class="section-inner">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">New This Week</span>
+                <h2 class="section-title">Featured Cars</h2>
+            </div>
+            <button class="view-all">View all <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="cars-grid" id="featured-grid"></div>
+    </div>
+</section>
+
+<!-- ===== LATEST CARS ===== -->
+<section style="background: var(--off-white);">
+    <div class="section-inner">
+        <div class="section-header">
+            <div>
+                <span class="section-tag">Just Added</span>
+                <h2 class="section-title">Latest Cars Added</h2>
+            </div>
+            <button class="view-all">Browse all <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="cars-grid" id="latest-grid"></div>
+    </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="why-section">
+    <div class="section-inner">
+        <div style="text-align:center;max-width:560px;margin:0 auto 0.5rem;">
+            <span class="section-tag" style="justify-content:center;">Why UKAutoMarket</span>
+            <h2 class="section-title" style="text-align:center;">Trusted by thousands<br>across the UK</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card" style="animation-delay:0s">
+                <span class="why-num">01</span>
+                <div class="why-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                </div>
+                <h3 class="why-title">250,000+ Cars</h3>
+                <p class="why-desc">Britain's largest digital showroom — from classic Minis to the latest electric SUVs from every corner of the UK.</p>
+            </div>
+            <div class="why-card" style="animation-delay:0.1s">
+                <span class="why-num">02</span>
+                <div class="why-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <h3 class="why-title">Secure & Safe</h3>
+                <p class="why-desc">Every listing manually verified by our team. 14-day money-back guarantee included on every vehicle.</p>
+            </div>
+            <div class="why-card" style="animation-delay:0.2s">
+                <span class="why-num">03</span>
+                <div class="why-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </div>
+                <h3 class="why-title">Nationwide Delivery</h3>
+                <p class="why-desc">From Land's End to John o' Groats — we'll bring your next car right to your front door, fully insured.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section">
+    <div class="section-inner">
+        <div style="text-align:center;max-width:500px;margin:0 auto 0.5rem;">
+            <span class="section-tag" style="justify-content:center;">Simple Process</span>
+            <h2 class="section-title" style="text-align:center;">How UKAutoMarket Works</h2>
+        </div>
+        <div class="how-grid">
+            <div class="how-card">
+                <div class="how-step">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                </div>
+                <h3 class="how-title">Search & Filter</h3>
+                <p class="how-desc">Use our advanced filters to find your perfect car by make, model, budget, location, and more.</p>
+            </div>
+            <div class="how-card" style="animation-delay:0.1s">
+                <div class="how-step">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <h3 class="how-title">Connect Securely</h3>
+                <p class="how-desc">Message sellers directly, arrange viewings or get a full vehicle history check with confidence.</p>
+            </div>
+            <div class="how-card" style="animation-delay:0.2s">
+                <div class="how-step">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 4 12 14.01 9 11.01"/><path d="M20 11A8.1 8.1 0 0 0 4 15.3 8 8 0 0 0 12 20a8.1 8.1 0 0 0 8-9z"/>
+                    </svg>
+                </div>
+                <h3 class="how-title">Drive Away Happy</h3>
+                <p class="how-desc">Complete the sale securely — online payment, finance options, or good old-fashioned cash on collection.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FINANCE ===== -->
+<section class="finance-section">
+    <div class="finance-inner section-inner" style="max-width:1280px;">
+        <div>
+            <span class="finance-tag">Smart Finance</span>
+            <h2 class="finance-title">Estimate your<br>monthly payment</h2>
+            <p class="finance-sub">Powered by UK's leading lenders. Get a decision in seconds — no impact on your credit score.</p>
+            <div class="finance-pills">
+                <div class="finance-pill">
+                    <div class="finance-pill-label">Typical APR</div>
+                    <div class="finance-pill-val">6.9%</div>
+                </div>
+                <div class="finance-pill">
+                    <div class="finance-pill-label">From</div>
+                    <div class="finance-pill-val">£359<span style="font-size:1rem;font-weight:400;opacity:0.5;">/mo</span></div>
+                </div>
+            </div>
+            <button class="btn-finance" onclick="showToast('Finance calculator opening…')">
+                Get a Quote <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="finance-card">
+            <div class="finance-card-title">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e63946" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+                Example Finance Calculation
+            </div>
+            <div class="finance-row">
+                <span class="finance-row-label">Car Value</span>
+                <span class="finance-row-val">£22,500</span>
+            </div>
+            <div class="finance-row">
+                <span class="finance-row-label">Deposit (20%)</span>
+                <span class="finance-row-val">£4,500</span>
+            </div>
+            <div class="finance-row">
+                <span class="finance-row-label">Loan Amount</span>
+                <span class="finance-row-val">£18,000</span>
+            </div>
+            <div class="finance-row">
+                <span class="finance-row-label">Term</span>
+                <span class="finance-row-val">48 months</span>
+            </div>
+            <div class="finance-row">
+                <span class="finance-row-label">APR</span>
+                <span class="finance-row-val">6.9%</span>
+            </div>
+            <div class="finance-row finance-total-row" style="border-bottom:none;">
+                <span class="finance-total-label">Monthly from</span>
+                <span class="finance-total-val">£359</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section class="reviews-section">
+    <div class="section-inner">
+        <div style="text-align:center;max-width:480px;margin:0 auto 0.5rem;">
+            <span class="section-tag" style="justify-content:center;">Customer Love</span>
+            <h2 class="section-title" style="text-align:center;">Trusted by thousands</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">Sold my old Golf in 48 hours. Best price I could have got anywhere — couldn't recommend more!</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">ST</div>
+                    <div>
+                        <div class="reviewer-name">Sarah Thompson</div>
+                        <div class="reviewer-meta">Manchester • 2025 ⭐ Verified</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card" style="animation-delay:0.1s">
+                <div class="review-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">Bought my dream BMW from a private seller in London. Delivery was flawless and the car was exactly as described.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">JP</div>
+                    <div>
+                        <div class="reviewer-name">James Patel</div>
+                        <div class="reviewer-meta">Birmingham • 2025 ⭐ Verified</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card" style="animation-delay:0.2s">
+                <div class="review-stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="review-text">As a dealer, the platform has absolutely doubled my monthly sales. Brilliant service, fantastic leads.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">MR</div>
+                    <div>
+                        <div class="reviewer-name">Mark Reynolds</div>
+                        <div class="reviewer-meta">Glasgow Dealer • 2025 ⭐ Verified</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="trust-badges">
+            <div class="trust-badge"><i class="fa-solid fa-circle-check"></i> Feefo Platinum 2025</div>
+            <div class="trust-badge"><i class="fa-solid fa-circle-check"></i> 15,000+ 5-Star Reviews</div>
+            <div class="trust-badge"><i class="fa-solid fa-circle-check"></i> Trustpilot 4.8 / 5</div>
+            <div class="trust-badge"><i class="fa-solid fa-circle-check"></i> FCA Authorised</div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SELL CTA ===== -->
+<section class="sell-cta">
+    <div class="section-inner">
+        <div class="sell-cta-inner">
+            <span class="sell-badge">List for Free</span>
+            <h2 class="sell-title">Sell your car<br>in 24 hours</h2>
+            <p class="sell-sub">Over 10,000 private sellers choose us every week. No fees, no hassle, no stress.</p>
+            <button class="btn-sell" onclick="showToast('Taking you to the sell page…')">
+                Start Selling <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <div class="sell-perks">
+                <span class="sell-perk"><i class="fa-solid fa-check"></i> Free Valuation</span>
+                <span class="sell-perk"><i class="fa-solid fa-check"></i> 50+ Photos</span>
+                <span class="sell-perk"><i class="fa-solid fa-check"></i> Instant Messaging</span>
+                <span class="sell-perk"><i class="fa-solid fa-check"></i> 4.8M Monthly Buyers</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <!-- Modern logo – matches navbar style (red UK + white AutoMarket) -->
+<a href="./index.html" style="text-decoration:none;">
+    <img src="logo.jpg" 
+         alt="UKAutoMarket" 
+         style="height:54px; width:auto; margin-bottom:16px;">
+</a>          
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <span style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.5rem; color:var(--red); letter-spacing:-0.5px; line-height:1;">UK</span>
+                        <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.35rem; color:white; letter-spacing:-0.4px; line-height:1;">AutoMarket</span>
+                    </div>
+                </a>
+                
+                <p style="color:rgba(255,255,255,0.75); margin:0 0 20px 0; font-size:0.95rem; line-height:1.6;">
+                    Britain's most trusted car marketplace.<br>Connecting buyers and sellers with confidence since 2018.
+                </p>
+
+                <div class="footer-social">
+                    <a class="social-btn" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="borrow.html">Browse Cars</a></li>
+                    <li><a href="sell.html">Sell Your Car</a></li>
+                    <li><a href="dealer.html">For Dealers</a></li>
+                    <li><a href="#">Finance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="borrow.html">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Support</div>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Help Centre</a></li>
+                    <li><a href="contact.html">Safety Tips</a></li>
+                    <li><a href="contact.html">Report a Listing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Location</div>
+                <ul class="footer-links">
+                    <li><a href="#">England</a></li>
+                    <li><a href="#">Scotland</a></li>
+                    <li><a href="#">Wales</a></li>
+                    <li><a href="#">N. Ireland</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="footer-bottom-left">© 2026 UKAutoMarket Ltd. All rights reserved. Registered in England & Wales.</span>
+            <div class="footer-bottom-right">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Modern Slavery</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ===== CAR DETAIL MODAL ===== -->
+<div class="modal-backdrop" id="car-modal" onclick="closeCarModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-img" style="position:relative;">
+            <img id="modal-img" class="modal-img-inner" src="" alt="">
+            <button class="modal-close" onclick="closeCarModalDirect()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div id="modal-title" class="modal-title"></div>
+            <div id="modal-price" class="modal-price"></div>
+            <div class="modal-specs">
+                <div><div class="modal-spec-label">Mileage</div><div class="modal-spec-val" id="modal-mileage"></div></div>
+                <div><div class="modal-spec-label">Fuel</div><div class="modal-spec-val" id="modal-fuel"></div></div>
+                <div><div class="modal-spec-label">Gearbox</div><div class="modal-spec-val" id="modal-trans"></div></div>
+                <div><div class="modal-spec-label">Location</div><div class="modal-spec-val" id="modal-loc"></div></div>
+            </div>
+            <div class="modal-divider"></div>
+            <p style="font-size:0.9rem;color:var(--gray);line-height:1.7;">Beautifully maintained example in excellent condition. Full service history, HPI clear, two careful owners. Ready to drive away today.</p>
+            <button class="btn-contact" onclick="showToast('✓ Message sent to seller!')">
+                <i class="fa-solid fa-comment-dots" style="margin-right:8px;"></i> Contact Seller
+            </button>
+            <button class="btn-wishlist" onclick="saveToWishlist()">
+                <i class="fa-regular fa-heart"></i> Save to Wishlist
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="login-backdrop" id="login-modal" onclick="closeLoginModal(event)">
+    <div class="login-box" onclick="event.stopPropagation()">
+        <h2 class="login-title">Welcome back</h2>
+        <p class="login-sub">Log in to manage your listings and saved cars.</p>
+        <input type="email" class="login-field" id="login-email" placeholder="Email address">
+        <input type="password" class="login-field" placeholder="Password">
+        <div class="login-footer">
+            <label><input type="checkbox" style="accent-color:var(--red)"> Remember me</label>
+            <a href="#">Forgot password?</a>
+        </div>
+        <button class="btn-login" onclick="fakeLogin()">Log in</button>
+        <div class="login-close-link" onclick="closeLoginDirect()">Close</div>
+    </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-msg">Done!</span>
+</div>
+<!-- Go to Top Button -->
+<button id="go-to-top" title="Back to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+    // ===== DATA =====
+    const cars = [
+        { id:1, make:"BMW", model:"320i M Sport", year:2023, price:28950, mileage:12400, fuel:"Petrol", trans:"Automatic", location:"London", image:"https://www.bmw-special-sales.com/content/dam/bmw/marketBMWCOM/bmw-special-sales_com/common/protection/7-protection/bmw-css-7-series-protection-ms-new-standard.jpg", body:"Saloon" },
+        { id:2, make:"Audi", model:"A4 40 TFSI", year:2022, price:26500, mileage:18300, fuel:"Petrol", trans:"Automatic", location:"Manchester", image:"https://www.europeanprestige.co.uk/blobs/stock/331/images/ed9cf631-4310-4a47-a279-c1b94a855a63/hi4a0613.jpg?width=2000&height=1333", body:"Saloon" },
+        { id:3, make:"Mercedes", model:"C200 AMG Line", year:2024, price:34990, mileage:3200, fuel:"Petrol", trans:"Automatic", location:"Birmingham", image:"https://paultan.org/image/2025/09/Mercedes-Benz-C200-AMG-Line-Malaysia-W206-official-Sep-2025-1-e1757487647284.jpg", body:"Saloon" },
+        { id:4, make:"Ford", model:"Mustang 5.0 V8", year:2021, price:42950, mileage:9800, fuel:"Petrol", trans:"Manual", location:"Leeds", image:"https://iris.carsalesportal.co.za/cdn/lazarus-motor-group/posts/202411/New-Ford-Mustang-GT-Redefines-Driving-Freedom-with-Immersive-Digital-Cockpit-Advanced-5-0L-V8-Engine-and-Bold-Style-1.jpg", body:"Coupe" },
+        { id:5, make:"Toyota", model:"Yaris Hybrid", year:2023, price:18950, mileage:6700, fuel:"Hybrid", trans:"Automatic", location:"Bristol", image:"https://global.toyota/pages/news/images/2020/08/31/0001/001.jpg", body:"Hatchback" },
+        { id:6, make:"Volkswagen", model:"Golf GTI", year:2022, price:24950, mileage:15600, fuel:"Petrol", trans:"Manual", location:"Glasgow", image:"https://images.hgmsites.net/lrg/2025-volkswagen-jetta-autobahn-manual-angular-front-exterior-view_100959788_l.webp", body:"Hatchback" },
+        { id:7, make:"BMW", model:"X5 xDrive40i", year:2024, price:68900, mileage:4500, fuel:"Petrol", trans:"Automatic", location:"Edinburgh", image:"https://cdn.motor1.com/images/mgl/vXen4/s1/2019-bmw-x5-xdrive40i.webp", body:"SUV" },
+        { id:8, make:"Land Rover", model:"Defender 110 D250", year:2023, price:56900, mileage:8200, fuel:"Diesel", trans:"Automatic", location:"Oxford", image:"https://paultan.org/image/2025/09/Mercedes-Benz-C200-AMG-Line-Malaysia-W206-official-Sep-2025-1-e1757487647284.jpg", body:"SUV" },
+    ];
+
+    let wishlist = [];
+    let currentCar = null;
+
+    function fuelClass(fuel) {
+        if (fuel === 'Hybrid') return 'fuel-hybrid';
+        if (fuel === 'Electric') return 'fuel-electric';
+        return 'fuel-petrol';
+    }
+
+    function renderCards(containerId, list) {
+        const c = document.getElementById(containerId);
+        if (!c) return;
+        c.innerHTML = '';
+        list.forEach((car, i) => {
+            const saved = wishlist.includes(car.id);
+            c.innerHTML += `
+            <div class="car-card" style="animation-delay:${i * 0.07}s" onclick="openCarModal(${car.id})">
+                <div class="car-img-wrap">
+                    <img src="${car.image}" alt="${car.make} ${car.model}" loading="lazy">
+                    <div class="car-badge">${car.year}</div>
+                    <div class="car-fuel-badge ${fuelClass(car.fuel)}">${car.fuel}</div>
+                    <div class="car-wishlist ${saved ? 'saved' : ''}" onclick="event.stopPropagation();toggleWishlist(${car.id}, this)">
+                        <i class="fa-${saved ? 'solid' : 'regular'} fa-heart"></i>
+                    </div>
+                </div>
+                <div class="car-body">
+                    <div class="car-title">${car.make} ${car.model}</div>
+                    <div class="car-location"><i class="fa-solid fa-location-dot"></i> ${car.location}</div>
+                    <div class="car-price">£${car.price.toLocaleString()}<span class="monthly">from £${Math.round(car.price/48 * 1.07)}/mo</span></div>
+                    <div class="car-specs">
+                        <span class="spec-pill"><i class="fa-solid fa-gauge-high"></i> ${car.mileage.toLocaleString()} mi</span>
+                        <span class="spec-pill"><i class="fa-solid fa-gear"></i> ${car.trans.substring(0,4)}</span>
+                        <span class="spec-pill"><i class="fa-solid fa-car"></i> ${car.body}</span>
+                    </div>
+                </div>
+            </div>`;
+        });
+        // Trigger animation after DOM update
+        setTimeout(() => {
+            c.querySelectorAll('.car-card').forEach((card, i) => {
+                setTimeout(() => card.classList.add('visible'), i * 70);
+            });
+        }, 50);
+    }
+
+    function toggleWishlist(id, el) {
+        if (wishlist.includes(id)) {
+            wishlist = wishlist.filter(w => w !== id);
+            el.classList.remove('saved');
+            el.querySelector('i').className = 'fa-regular fa-heart';
+            showToast('Removed from wishlist');
+        } else {
+            wishlist.push(id);
+            el.classList.add('saved');
+            el.querySelector('i').className = 'fa-solid fa-heart';
+            showToast('Saved to wishlist!');
+        }
+    }
+
+    function openCarModal(id) {
+        currentCar = cars.find(c => c.id === id);
+        if (!currentCar) return;
+        document.getElementById('modal-img').src = currentCar.image;
+        document.getElementById('modal-title').textContent = `${currentCar.year} ${currentCar.make} ${currentCar.model}`;
+        document.getElementById('modal-price').textContent = `£${currentCar.price.toLocaleString()}`;
+        document.getElementById('modal-mileage').textContent = `${currentCar.mileage.toLocaleString()} mi`;
+        document.getElementById('modal-fuel').textContent = currentCar.fuel;
+        document.getElementById('modal-trans').textContent = currentCar.trans;
+        document.getElementById('modal-loc').textContent = currentCar.location;
+        document.getElementById('car-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeCarModal(e) {
+        if (e.target === document.getElementById('car-modal')) closeCarModalDirect();
+    }
+    function closeCarModalDirect() {
+        document.getElementById('car-modal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    function saveToWishlist() {
+        if (!currentCar) return;
+        if (!wishlist.includes(currentCar.id)) wishlist.push(currentCar.id);
+        showToast('Saved to wishlist!');
+        closeCarModalDirect();
+    }
+
+    // LOGIN MODAL
+    function showLoginModal() {
+        document.getElementById('login-modal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeLoginModal(e) {
+        if (e.target === document.getElementById('login-modal')) closeLoginDirect();
+    }
+    function closeLoginDirect() {
+        document.getElementById('login-modal').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function fakeLogin() {
+        const email = document.getElementById('login-email').value;
+        if (email) { showToast(`Welcome back, ${email.split('@')[0]}!`); closeLoginDirect(); }
+        else showToast('Please enter your email');
+    }
+
+    // TOAST
+    let toastTimeout;
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // NAVBAR scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 60) navbar.classList.replace('transparent', 'scrolled');
+        else navbar.classList.replace('scrolled', 'transparent');
+    }, { passive: true });
+
+    // MOBILE MENU
+    let menuOpen = false;
+    function toggleMenu() {
+        menuOpen = !menuOpen;
+        const menu = document.getElementById('mobile-menu');
+        const icon = document.getElementById('ham-icon');
+        menu.classList.toggle('open', menuOpen);
+        icon.className = menuOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    }
+
+    // CLOSE on ESC
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            closeCarModalDirect();
+            closeLoginDirect();
+        }
+    });
+
+    // SCROLL ANIMATIONS
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    // COUNTER ANIMATION
+    function animateCount(el, target) {
+        let start = 0;
+        const duration = 1800;
+        const step = timestamp => {
+            if (!start) start = timestamp;
+            const progress = Math.min((timestamp - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = Math.floor(eased * target).toLocaleString();
+            if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    }
+
+    const countObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                animateCount(el, parseInt(el.dataset.target));
+                countObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    // HERO background parallax (subtle)
+    const heroBg = document.getElementById('hero-bg');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY < window.innerHeight) {
+            heroBg.style.transform = `translateY(${window.scrollY * 0.3}px) scale(1.05)`;
+        }
+    }, { passive: true });
+
+    // PARTICLES
+    function createParticles() {
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 25; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (Math.random() * 3 + 1) + 'px';
+            p.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+            p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            container.appendChild(p);
+        }
+    }
+
+    // INIT
+    window.addEventListener('load', () => {
+        // Hero bg zoom
+        setTimeout(() => document.getElementById('hero-bg').classList.add('loaded'), 100);
+
+        renderCards('featured-grid', cars.slice(0, 4));
+        renderCards('latest-grid', cars.slice(4, 8));
+        createParticles();
+
+        // Observe why/how/review cards
+        document.querySelectorAll('.why-card, .how-card, .review-card').forEach(el => observer.observe(el));
+
+        // Count up
+        document.querySelectorAll('.stat-num').forEach(el => countObserver.observe(el));
+    });
+
+    // Go to Top Button
+const goToTopBtn = document.getElementById('go-to-top');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {  // Show after scrolling 400px
+        goToTopBtn.classList.add('visible');
+    } else {
+        goToTopBtn.classList.remove('visible');
+    }
+}, { passive: true });
+
+goToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

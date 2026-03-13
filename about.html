@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us · UKAutoMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+      <link rel="stylesheet" href="about.css">
+</head>
+<body class="antialiased">
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="sticky top-0 z-50 sticky-nav border-b border-gray-200/60 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#0a2540] rounded-xl flex items-center justify-center text-white text-sm font-bold logo-font">UK</div>
+                <span class="logo-font text-xl sm:text-2xl font-bold text-[#0a2540]">UKAutoMarket</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Home</a>
+                <a href="borrow.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Browse Cars</a>
+                <a href="sell.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Sell Your Car</a>
+                <a href="dealer.html" class="nav-link text-gray-600 hover:text-[#0a2540]">For Dealers</a>
+                <a href="about.html" class="nav-link text-[#0a2540] font-semibold border-b-2 border-[#e63946] pb-0.5">About</a>
+                <a href="contact.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="showLoginModal()" class="hidden sm:block px-4 py-2 text-sm font-medium text-gray-600 hover:text-[#0a2540] transition">Login</button>
+                <button class="px-5 py-2.5 bg-[#0a2540] text-white text-sm font-semibold rounded-xl hover:bg-[#163a5e] transition">Register</button>
+                <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded-lg hover:bg-gray-100 transition">
+                    <span class="w-5 h-0.5 bg-gray-700"></span>
+                    <span class="w-5 h-0.5 bg-gray-700"></span>
+                    <span class="w-5 h-0.5 bg-gray-700"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden border-t border-gray-100 bg-white/95 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-2">
+            <a href="index.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Home</a>
+            <a href="borrow.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Browse Cars</a>
+            <a href="sell.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Sell Your Car</a>
+            <a href="dealer.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">For Dealers</a>
+            <a href="about.html" class="py-2 px-3 text-[#e63946] font-semibold rounded-xl bg-red-50">About</a>
+            <a href="contact.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero-section">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="hero-badge reveal mb-6"><span class="pulse-dot"></span><span>Est. 2024 · London, UK</span></div>
+                <h1 class="hero-title reveal rd1 mb-6">On a mission to make<br>car trading <span>human again</span></h1>
+                <p class="reveal rd2 text-white/65 text-lg leading-relaxed mb-10 max-w-lg">UKAutoMarket was built to replace stress with trust. Every feature, every policy — designed to give buyers and sellers total confidence.</p>
+                <div class="flex flex-wrap gap-3 reveal rd3">
+                    <div class="hero-stat">
+                        <div class="num">250k+</div>
+                        <div class="lbl"><i class="fa-solid fa-users mr-1"></i>Monthly buyers</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">4.8k</div>
+                        <div class="lbl"><i class="fa-solid fa-store mr-1"></i>Verified dealers</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">4.8 ★</div>
+                        <div class="lbl"><i class="fa-brands fa-trustpilot mr-1"></i>Trustpilot</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="num">1.2M</div>
+                        <div class="lbl"><i class="fa-solid fa-heart mr-1"></i>Happy users</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Hero image collage -->
+            <div class="hidden lg:grid grid-cols-2 gap-3 reveal rd2">
+                <div class="rounded-2xl overflow-hidden h-56"><img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&q=80&fit=crop" alt="Luxury car showroom" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"></div>
+                <div class="rounded-2xl overflow-hidden h-40 mt-8"><img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80&fit=crop" alt="Car handover" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"></div>
+                <div class="rounded-2xl overflow-hidden h-40"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600&q=80&fit=crop" alt="Sports car" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"></div>
+                <div class="rounded-2xl overflow-hidden h-56 -mt-8"><img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=80&fit=crop" alt="Car interior" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ OUR STORY ══════════════ -->
+<section class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <span class="eyebrow">Origins</span>
+                <h2 class="sec-title text-3xl sm:text-4xl mt-3 mb-6">From a kitchen table in Brixton to a national platform</h2>
+                <p class="text-gray-500 text-lg leading-relaxed">In 2024, co-founders Sarah and Marcus were frustrated with complex car marketplaces. They wanted something simpler — where private sellers list free and dealers showcase stock without hidden fees.</p>
+                <p class="text-gray-500 text-lg leading-relaxed mt-5">Starting with just 47 cars, UKAutoMarket grew through word of mouth. Today we connect millions of buyers with thousands of dealers — keeping our founding promise: <strong class="text-[#0a2540]">fair, transparent, and proudly British.</strong></p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <div class="stat-pill"><span class="sp-num">2024</span><span class="sp-lbl">Founded</span></div>
+                    <div class="stat-pill"><span class="sp-num">250k</span><span class="sp-lbl">Cars listed</span></div>
+                    <div class="stat-pill"><span class="sp-num">1.2M</span><span class="sp-lbl">Users</span></div>
+                    <div class="stat-pill"><span class="sp-num">£0</span><span class="sp-lbl">Private listing fee</span></div>
+                </div>
+            </div>
+            <!-- Real story images grid -->
+            <div class="grid grid-cols-2 gap-4 reveal rd1">
+                <div class="story-img h-64"><img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=600&q=80&fit=crop" alt="Modern office"></div>
+                <div class="story-img h-80 mt-8"><img src="https://images.unsplash.com/photo-1521791055366-0d553872952f?w=600&q=80&fit=crop" alt="Team handshake"></div>
+                <div class="story-img h-68"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80&fit=crop" alt="Team working"></div>
+                <div class="story-img h-52 mt-4"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80&fit=crop" alt="Strategy meeting"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ VALUES ══════════════ -->
+<section class="py-20" style="background:#f8fafc;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="eyebrow">What we stand for</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">The values that guide everything we do</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="val-card reveal">
+                <div class="val-icon"><i class="fa-solid fa-shield-halved text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">Trust first</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Every listing verified. Every dealer vetted. We never compromise on safety or transparency.</p>
+            </div>
+            <div class="val-card reveal rd1">
+                <div class="val-icon"><i class="fa-solid fa-people-group text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">People over profit</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Private sellers list free. We earn only when you do. Our model aligns success across our whole community.</p>
+            </div>
+            <div class="val-card reveal rd2">
+                <div class="val-icon"><i class="fa-solid fa-leaf text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">Planet conscious</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Carbon-neutral since 2025. Every delivery offsets 100% of emissions. Proud B Corp member.</p>
+            </div>
+            <div class="val-card reveal rd3">
+                <div class="val-icon"><i class="fa-solid fa-bolt text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">Radical simplicity</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">List in 2 minutes. Buy with confidence. No jargon, no hidden steps, no unpleasant surprises.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ TIMELINE ══════════════ -->
+<section class="py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <span class="eyebrow">Our journey</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">Key moments that defined us</h2>
+            <p class="text-gray-500 mt-3 max-w-xl mx-auto">From a single listing to a national marketplace — every milestone shaped who we are.</p>
+        </div>
+        <div class="tl-wrap">
+
+            <!-- Item 1 -->
+            <div class="tl-row reveal">
+                <div class="tl-left">
+                    <div class="tl-date-label">March 2024</div>
+                    <p class="text-sm text-gray-400 mt-1">The beginning</p>
+                </div>
+                <div class="tl-dot-col">
+                    <div class="tl-dot"><i class="fa-solid fa-flag text-[#e63946]"></i></div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-card">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=120&q=80&fit=crop" alt="Ford Fiesta" class="w-20 h-16 object-cover rounded-xl flex-shrink-0">
+                            <div>
+                                <div class="tl-date-label text-sm mb-1">March 2024</div>
+                                <h3 class="font-bold text-[#0a2540] text-lg mb-1">First car listed — a 2012 Ford Fiesta</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">Sarah listed her own car to test the platform. It sold in 6 hours. That day, we knew we were onto something special.</p>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#e63946] bg-red-50 px-3 py-1 rounded-full mt-2"><i class="fa-solid fa-rocket"></i> Founding moment</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="tl-row reveal rd1">
+                <div class="tl-left">
+                    <div class="tl-date-label">Dec 2024</div>
+                    <p class="text-sm text-gray-400 mt-1">First milestone</p>
+                </div>
+                <div class="tl-dot-col">
+                    <div class="tl-dot"><i class="fa-solid fa-store text-[#e63946]"></i></div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-card">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1556155092-8707de31f9c4?w=120&q=80&fit=crop" alt="Car dealership" class="w-20 h-16 object-cover rounded-xl flex-shrink-0">
+                            <div>
+                                <div class="tl-date-label text-sm mb-1">Dec 2024</div>
+                                <h3 class="font-bold text-[#0a2540] text-lg mb-1">10,000th car sold &amp; dealer programme launch</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">We on-boarded our first 50 dealerships and introduced the verified badge — now a symbol of trust nationwide.</p>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full mt-2"><i class="fa-solid fa-certificate"></i> Verified badge launched</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="tl-row reveal rd2">
+                <div class="tl-left">
+                    <div class="tl-date-label">June 2025</div>
+                    <p class="text-sm text-gray-400 mt-1">Industry first</p>
+                </div>
+                <div class="tl-dot-col">
+                    <div class="tl-dot"><i class="fa-solid fa-shield-halved text-[#e63946]"></i></div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-card">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=120&q=80&fit=crop" alt="Guarantee" class="w-20 h-16 object-cover rounded-xl flex-shrink-0">
+                            <div>
+                                <div class="tl-date-label text-sm mb-1">June 2025</div>
+                                <h3 class="font-bold text-[#0a2540] text-lg mb-1">14-day money back guarantee introduced</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">We became the first UK marketplace to offer a no-quibble return policy on every purchase — raising the bar for buyer safety.</p>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mt-2"><i class="fa-solid fa-award"></i> UK industry first</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="tl-row reveal rd3">
+                <div class="tl-left">
+                    <div class="tl-date-label">Feb 2026</div>
+                    <p class="text-sm text-gray-400 mt-1">Biggest milestone</p>
+                </div>
+                <div class="tl-dot-col">
+                    <div class="tl-dot"><i class="fa-solid fa-users text-[#e63946]"></i></div>
+                </div>
+                <div class="tl-right">
+                    <div class="tl-card">
+                        <div class="flex items-start gap-4">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=120&q=80&fit=crop" alt="Million users" class="w-20 h-16 object-cover rounded-xl flex-shrink-0">
+                            <div>
+                                <div class="tl-date-label text-sm mb-1">Feb 2026</div>
+                                <h3 class="font-bold text-[#0a2540] text-lg mb-1">1 million users &amp; B Corp certification</h3>
+                                <p class="text-gray-500 text-sm leading-relaxed">We hit the million milestone and became a certified B Corp, committing to the highest social and environmental standards.</p>
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full mt-2"><i class="fa-solid fa-earth-europe"></i> B Corp certified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ LEADERSHIP ══════════════ -->
+<section class="py-24" style="background:#f8fafc;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="eyebrow">Leadership</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">The people steering the wheel</h2>
+            <p class="text-gray-500 max-w-xl mx-auto mt-3">Click any card to learn more about the people behind UKAutoMarket.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-20">
+
+            <!-- Sarah Jenkins -->
+            <div class="flip-card h-[460px] reveal" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=480&h=300&q=85&fit=crop&crop=face" alt="Sarah Jenkins" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">Sarah Jenkins</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">Co-founder &amp; CEO</p>
+                            <p class="text-xs text-gray-400 mt-1">ex-AutoTrader · 15 yrs automotive</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="social-btn"><i class="fa-brands fa-x-twitter"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">CEO · Co-founder</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">15+ years shaping trusted automotive marketplaces. Built platforms focused on trust and transparency from the ground up.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>ex-AutoTrader senior executive</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-star text-[#e63946] mt-0.5 w-3"></i><span>Turning bold ideas into scalable businesses</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-car-side text-[#e63946] mt-0.5 w-3"></i><span>Owns 3 classic Minis — restores on weekends</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Trust is the only currency that never loses value."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marcus Webb -->
+            <div class="flip-card h-[460px] reveal rd1" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=480&h=300&q=85&fit=crop&crop=face" alt="Marcus Webb" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">Marcus Webb</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">Co-founder &amp; CPO</p>
+                            <p class="text-xs text-gray-400 mt-1">ex-Deliveroo · Product visionary</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="social-btn"><i class="fa-brands fa-x-twitter"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">CPO · Co-founder</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">Former Deliveroo product leader. Turned complex problems into beautifully simple user experiences people love.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>10+ yrs product &amp; UX at high-growth startups</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-star text-[#e63946] mt-0.5 w-3"></i><span>Rapid iteration &amp; user empathy</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-pencil text-[#e63946] mt-0.5 w-3"></i><span>Sketches wireframes faster than most send emails</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Great products feel inevitable."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aisha Patel -->
+            <div class="flip-card h-[460px] reveal rd2" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=480&h=300&q=85&fit=crop&crop=face" alt="Aisha Patel" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">Aisha Patel</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">Chief Customer Officer</p>
+                            <p class="text-xs text-gray-400 mt-1">20k+ support cases resolved</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="social-btn"><i class="fa-brands fa-x-twitter"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">Chief Customer Officer</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">Personally handled or overseen 20,000+ customer interactions, turning potential negatives into lifelong loyalty.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>12+ yrs customer success leadership</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-star text-[#e63946] mt-0.5 w-3"></i><span>Empathy-driven problem solving</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-language text-[#e63946] mt-0.5 w-3"></i><span>Speaks 4 languages fluently</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Every customer deserves to feel heard, valued, and safe."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- David O'Connor -->
+            <div class="flip-card h-[460px] reveal rd3" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=480&h=300&q=85&fit=crop&crop=face" alt="David O'Connor" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">David O'Connor</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">CTO</p>
+                            <p class="text-xs text-gray-400 mt-1">ex-Skyscanner · Scale-up expert</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="social-btn"><i class="fa-brands fa-github"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">Chief Technology Officer</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">ex-Skyscanner engineering leader. Builds bulletproof, high-scale systems handling millions of users daily.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>14+ yrs backend &amp; infrastructure at scale</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-lock text-[#e63946] mt-0.5 w-3"></i><span>Zero-downtime deployments &amp; secure arch.</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-wifi text-[#e63946] mt-0.5 w-3"></i><span>Fixed a critical bug from a beach at 3 AM</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Great tech is invisible — it just works."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Claire Donovan -->
+            <div class="flip-card h-[460px] reveal rd1" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=480&h=300&q=85&fit=crop&crop=face" alt="Claire Donovan" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">Claire Donovan</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">Head of Trust &amp; Safety</p>
+                            <p class="text-xs text-gray-400 mt-1">Certified ethical hacker</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">Head of Trust &amp; Safety</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">Designs &amp; enforces verification, fraud prevention &amp; safety protocols that protect every user on the platform.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>10+ yrs online trust &amp; moderation</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-shield text-[#e63946] mt-0.5 w-3"></i><span>Certified ethical hacker (uses for good!)</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-magnifying-glass text-[#e63946] mt-0.5 w-3"></i><span>Proactive threat detection &amp; policy innovation</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Safety isn't a feature — it's the foundation."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- James Okonkwo -->
+            <div class="flip-card h-[460px] reveal rd2" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=480&h=300&q=85&fit=crop&crop=face" alt="James Okonkwo" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">James Okonkwo</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">Director of Dealer Partnerships</p>
+                            <p class="text-xs text-gray-400 mt-1">12+ yrs B2B partnerships</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">Dealer Partnerships</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">Expanded the verified dealer network from 50 to thousands across the UK through strong relationships and quality focus.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>12+ yrs in B2B channel growth</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-handshake text-[#e63946] mt-0.5 w-3"></i><span>Win-win relationship building</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-trophy text-[#e63946] mt-0.5 w-3"></i><span>12 dealer deals closed in a single day</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Great partners create great experiences."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emily Richards -->
+            <div class="flip-card h-[460px] reveal rd3" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=480&h=300&q=85&fit=crop&crop=face" alt="Emily Richards" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">Emily Richards</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">Head of Marketing</p>
+                            <p class="text-xs text-gray-400 mt-1">10+ yrs digital &amp; performance</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="social-btn"><i class="fa-brands fa-instagram"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">Head of Marketing</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">Drives nationwide brand awareness through authentic, creative storytelling that converts and builds long-term loyalty.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>10+ yrs digital &amp; performance marketing</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-fire text-[#e63946] mt-0.5 w-3"></i><span>Viral meme → 50k website visits in 24 hrs</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-bullhorn text-[#e63946] mt-0.5 w-3"></i><span>Campaigns that convert &amp; build loyalty</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Great marketing doesn't interrupt — it invites."</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tomás Garcia -->
+            <div class="flip-card h-[460px] reveal rd4" onclick="this.classList.toggle('flipped')">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=480&h=300&q=85&fit=crop&crop=face" alt="Tomás Garcia" class="w-full h-52 object-cover object-top">
+                        <div class="p-5 text-center">
+                            <h3 class="font-bold text-lg text-[#0a2540]">Tomás Garcia</h3>
+                            <p class="text-sm font-semibold text-[#e63946] mt-1">Lead Data Scientist</p>
+                            <p class="text-xs text-gray-400 mt-1">9+ yrs ML for marketplaces</p>
+                            <div class="flex justify-center gap-2 mt-3">
+                                <span class="social-btn"><i class="fa-brands fa-linkedin-in"></i></span>
+                                <span class="social-btn"><i class="fa-brands fa-github"></i></span>
+                            </div>
+                        </div>
+                        <div class="flip-hint">Tap to flip</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p class="text-white/50 text-xs font-bold tracking-widest uppercase mb-4">Lead Data Scientist</p>
+                        <p class="text-white text-sm leading-relaxed mb-4">Leverages data science &amp; AI for smarter recommendations, price predictions &amp; fraud prevention across the platform.</p>
+                        <div class="space-y-2.5 text-xs text-white/70">
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-briefcase text-[#e63946] mt-0.5 w-3"></i><span>9+ yrs data &amp; machine learning</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-chart-line text-[#e63946] mt-0.5 w-3"></i><span>Predictive models with 92%+ accuracy</span></div>
+                            <div class="flex gap-2 items-start"><i class="fa-solid fa-code text-[#e63946] mt-0.5 w-3"></i><span>Built a price forecaster as a weekend project</span></div>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-white/10 text-white/55 text-xs italic">"Data doesn't lie — it just needs the right questions."</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ BEYOND BUSINESS ══════════════ -->
+<section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <span class="eyebrow">Beyond business</span>
+                <h2 class="sec-title text-3xl sm:text-4xl mt-3 mb-5">Driving positive change</h2>
+                <p class="text-gray-500 text-lg leading-relaxed mb-8">We believe a marketplace should give back. Through our <strong class="text-[#0a2540]">Community Wheel programme</strong>, we've donated over £250k to local charities and supported young drivers with free vehicle safety checks.</p>
+                <div class="space-y-4">
+                    <div class="impact-item">
+                        <div class="impact-icon bg-emerald-50 text-2xl">
+                            <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=80&q=80&fit=crop" alt="Green trees" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#0a2540] flex items-center gap-2"><i class="fa-solid fa-tree text-emerald-600 text-sm"></i> Carbon-neutral deliveries</h4>
+                            <p class="text-gray-500 text-sm mt-1 leading-relaxed">Since 2025, every car sold through our platform offsets 100% of delivery emissions via verified carbon credits.</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-icon bg-amber-50">
+                            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=80&q=80&fit=crop" alt="Safety workshop" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#0a2540] flex items-center gap-2"><i class="fa-solid fa-chalkboard-user text-amber-600 text-sm"></i> Free safety workshops</h4>
+                            <p class="text-gray-500 text-sm mt-1 leading-relaxed">We've trained 3,000+ new drivers in partnership with UK road safety charities — fully funded by UKAutoMarket.</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-icon bg-blue-50">
+                            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=80&q=80&fit=crop" alt="Great workplace" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#0a2540] flex items-center gap-2"><i class="fa-solid fa-medal text-blue-600 text-sm"></i> Best Workplace 2026</h4>
+                            <p class="text-gray-500 text-sm mt-1 leading-relaxed">Ranked #12 in the UK's best small companies to work for, with a 96% employee satisfaction score.</p>
+                        </div>
+                    </div>
+                    <div class="impact-item">
+                        <div class="impact-icon bg-purple-50">
+                            <img src="https://images.unsplash.com/photo-1593113630400-ea4288922559?w=80&q=80&fit=crop" alt="Charity" class="w-full h-full object-cover rounded-xl">
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[#0a2540] flex items-center gap-2"><i class="fa-solid fa-hand-holding-heart text-purple-600 text-sm"></i> Community Wheel Fund</h4>
+                            <p class="text-gray-500 text-sm mt-1 leading-relaxed">£250,000+ donated to local charities. 1% of every dealer subscription goes directly into the fund.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Right: community card + real avatars + stats -->
+            <div class="reveal rd1 space-y-5">
+                <div class="community-card">
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 bg-white/10 border border-white/20 rounded-2xl flex items-center justify-center mb-5">
+                            <i class="fa-solid fa-heart text-[#e63946] text-2xl"></i>
+                        </div>
+                        <h3 class="text-white font-bold text-3xl mb-1">1.2 million</h3>
+                        <p class="text-white/55 mb-6 text-sm">happy customers and counting</p>
+                        <div class="flex items-center gap-3">
+                            <div class="flex -space-x-2.5">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&q=80&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-white/30 object-cover" alt="">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&q=80&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-white/30 object-cover" alt="">
+                                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&h=60&q=80&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-white/30 object-cover" alt="">
+                                <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=60&h=60&q=80&fit=crop&crop=face" class="w-10 h-10 rounded-full border-2 border-white/30 object-cover" alt="">
+                                <div class="w-10 h-10 rounded-full bg-[#e63946] border-2 border-white/30 flex items-center justify-center text-white text-xs font-bold">1.2M</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 bg-white/10 border border-white/20 rounded-full px-3 py-1.5 text-white text-xs font-semibold">
+                                <i class="fa-solid fa-star text-yellow-400"></i> 4.8 avg rating
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="stat-pill flex items-center gap-3">
+                        <div class="w-10 h-10 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-leaf text-emerald-600"></i></div>
+                        <div><span class="sp-num">100%</span><span class="sp-lbl">Carbon offset</span></div>
+                    </div>
+                    <div class="stat-pill flex items-center gap-3">
+                        <div class="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-graduation-cap text-amber-600"></i></div>
+                        <div><span class="sp-num">3,000+</span><span class="sp-lbl">Drivers trained</span></div>
+                    </div>
+                    <div class="stat-pill flex items-center gap-3">
+                        <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-sterling-sign text-purple-600"></i></div>
+                        <div><span class="sp-num">£250k</span><span class="sp-lbl">Donated to charity</span></div>
+                    </div>
+                    <div class="stat-pill flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-earth-europe text-blue-600"></i></div>
+                        <div><span class="sp-num">B Corp</span><span class="sp-lbl">Certified 2026</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ OFFICES ══════════════ -->
+<section class="py-20" style="background:#f8fafc;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="eyebrow">Hub locations</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">From London to Glasgow — we're everywhere</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="office-card reveal">
+                <div style="overflow:hidden;height:160px;"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=80&fit=crop" alt="London" class="map-img"></div>
+                <div class="p-5 flex gap-4 items-start">
+                    <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-location-dot text-[#e63946]"></i></div>
+                    <div>
+                        <h3 class="font-bold text-[#0a2540] text-lg">London HQ</h3>
+                        <p class="text-gray-500 text-sm mt-1">43–45 Bowling Green Lane<br>Clerkenwell, EC1R 0QU</p>
+                        <p class="text-xs text-gray-400 mt-2 flex items-center gap-1"><i class="fa-solid fa-train text-xs"></i> Farringdon · Angel</p>
+                    </div>
+                </div>
+            </div>
+            <div class="office-card reveal rd1">
+                <div style="overflow:hidden;height:160px;"><img src="https://images.unsplash.com/photo-1594818379496-da1e345b0ded?w=600&q=80&fit=crop" alt="Glasgow" class="map-img"></div>
+                <div class="p-5 flex gap-4 items-start">
+                    <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-location-dot text-[#e63946]"></i></div>
+                    <div>
+                        <h3 class="font-bold text-[#0a2540] text-lg">Glasgow Hub</h3>
+                        <p class="text-gray-500 text-sm mt-1">45 Blythswood Square<br>Glasgow, G2 4AD</p>
+                        <p class="text-xs text-gray-400 mt-2 flex items-center gap-1"><i class="fa-solid fa-calendar text-xs"></i> By appointment only</p>
+                    </div>
+                </div>
+            </div>
+            <div class="office-card reveal rd2 sm:col-span-2 lg:col-span-1">
+                <div style="overflow:hidden;height:160px;"><img src="https://images.unsplash.com/photo-1570358934836-6802981e481e?w=600&q=80&fit=crop" alt="Cardiff" class="map-img"></div>
+                <div class="p-5 flex gap-4 items-start">
+                    <div class="w-10 h-10 bg-red-50 rounded-xl flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-location-dot text-[#e63946]"></i></div>
+                    <div>
+                        <h3 class="font-bold text-[#0a2540] text-lg">Cardiff Office</h3>
+                        <p class="text-gray-500 text-sm mt-1">Capital Quarter, Tyndall St<br>Cardiff, CF10 4BZ</p>
+                        <p class="text-xs text-gray-400 mt-2 flex items-center gap-1"><i class="fa-solid fa-laptop text-xs"></i> Remote-first team</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-gray-400 text-sm mt-10 reveal">Remote team members from Cornwall to the Highlands — we're everywhere you are.</p>
+    </div>
+</section>
+
+<!-- ══════════════ PRESS & AWARDS ══════════════ -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-12 reveal">
+            <span class="eyebrow">Recognition</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">As featured in</h2>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-14 reveal">
+            <div class="press-item"><span class="press-name" style="font-family:Georgia,serif;font-style:italic;font-size:1.35rem;">The Times</span></div>
+            <div class="press-item"><span class="press-name" style="font-family:'Poppins',sans-serif;font-weight:800;letter-spacing:-.02em;">Autocar</span></div>
+            <div class="press-item"><span class="press-name" style="font-family:'Courier New',monospace;font-weight:700;letter-spacing:.12em;font-size:1.1rem;">WIRED</span></div>
+            <div class="press-item"><span class="press-name" style="font-family:'Poppins',sans-serif;font-weight:900;font-size:1.5rem;">BBC</span></div>
+            <div class="press-item sm:col-span-1 col-span-2"><span class="press-name" style="font-family:'Inter',sans-serif;font-weight:300;letter-spacing:.06em;font-size:1.1rem;">TechCrunch</span></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 reveal">
+            <div class="award-card">
+                <div class="award-icon bg-yellow-50"><i class="fa-solid fa-trophy text-yellow-500 text-xl"></i></div>
+                <p class="text-xs font-semibold text-[#0a2540] leading-tight">UK Start-up Awards 2025</p>
+            </div>
+            <div class="award-card">
+                <div class="award-icon bg-yellow-50"><i class="fa-solid fa-star text-yellow-400 text-xl"></i></div>
+                <p class="text-xs font-semibold text-[#0a2540] leading-tight">Feefo Platinum 2026</p>
+            </div>
+            <div class="award-card">
+                <div class="award-icon bg-blue-50"><i class="fa-solid fa-chart-line text-blue-500 text-xl"></i></div>
+                <p class="text-xs font-semibold text-[#0a2540] leading-tight">Deloitte Fast 50</p>
+            </div>
+            <div class="award-card">
+                <div class="award-icon bg-slate-50"><i class="fa-solid fa-shield-halved text-slate-600 text-xl"></i></div>
+                <p class="text-xs font-semibold text-[#0a2540] leading-tight">Cyber Essentials Plus</p>
+            </div>
+            <div class="award-card">
+                <div class="award-icon bg-emerald-50"><i class="fa-solid fa-earth-europe text-emerald-600 text-xl"></i></div>
+                <p class="text-xs font-semibold text-[#0a2540] leading-tight">BCorp Certified</p>
+            </div>
+            <div class="award-card">
+                <div class="award-icon" style="background:#e6f9f2;"><i class="fa-brands fa-trustpilot text-xl" style="color:#00b67a;"></i></div>
+                <p class="text-xs font-semibold text-[#0a2540] leading-tight">Trustpilot 4.8 ★</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section class="cta-section py-24">
+    <div class="cta-dots"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+        <span class="inline-block bg-[#e63946]/20 border border-[#e63946]/30 text-[#ff8a8f] text-xs font-bold tracking-widest uppercase px-5 py-2 rounded-full mb-6">Join us</span>
+        <h2 class="text-white font-bold mb-5 text-4xl sm:text-5xl leading-tight" style="font-family:'Poppins',sans-serif;">Be part of something bigger</h2>
+        <p class="text-white/60 text-lg max-w-xl mx-auto mb-12 leading-relaxed">Whether you're buying, selling, or simply exploring — you're always welcome here.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="window.location.href='borrow.html'" class="btn-cta inline-flex items-center gap-3"><i class="fa-solid fa-magnifying-glass"></i> Browse 250k+ cars</button>
+            <button onclick="window.location.href='sell.html'" class="btn-outline-w inline-flex items-center gap-3"><i class="fa-solid fa-tag"></i> List your car free</button>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <!-- Modern logo – matches navbar style (red UK + white AutoMarket) -->
+<a href="./index.html" style="text-decoration:none;">
+    <img src="logo.jpg" 
+         alt="UKAutoMarket" 
+         style="height:54px; width:auto; margin-bottom:16px;">
+</a>          
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <span style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.5rem; color:var(--red); letter-spacing:-0.5px; line-height:1;">UK</span>
+                        <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.35rem; color:white; letter-spacing:-0.4px; line-height:1;">AutoMarket</span>
+                    </div>
+                </a>
+                
+                <p style="color:rgba(255,255,255,0.75); margin:0 0 20px 0; font-size:0.95rem; line-height:1.6;">
+                    Britain's most trusted car marketplace.<br>Connecting buyers and sellers with confidence since 2018.
+                </p>
+
+                <div class="footer-social">
+                    <a class="social-btn" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="borrow.html">Browse Cars</a></li>
+                    <li><a href="sell.html">Sell Your Car</a></li>
+                    <li><a href="dealer.html">For Dealers</a></li>
+                    <li><a href="#">Finance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="borrow.html">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Support</div>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Help Centre</a></li>
+                    <li><a href="contact.html">Safety Tips</a></li>
+                    <li><a href="contact.html">Report a Listing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Location</div>
+                <ul class="footer-links">
+                    <li><a href="#">England</a></li>
+                    <li><a href="#">Scotland</a></li>
+                    <li><a href="#">Wales</a></li>
+                    <li><a href="#">N. Ireland</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="footer-bottom-left">© 2026 UKAutoMarket Ltd. All rights reserved. Registered in England & Wales.</span>
+            <div class="footer-bottom-right">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Modern Slavery</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div onclick="if(event.target.id==='login-backdrop') hideLoginModal()" id="login-backdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] items-center justify-center p-4">
+    <div class="modal-anim bg-white w-full max-w-md rounded-3xl p-8 sm:p-10 shadow-2xl">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-bold text-[#0a2540]" style="font-family:'Poppins',sans-serif;">Welcome back</h3>
+            <button onclick="hideLoginModal()" class="w-9 h-9 bg-gray-100 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <input type="email" placeholder="Email" id="login-email" class="form-input mb-4">
+        <input type="password" placeholder="Password" id="login-pass" class="form-input">
+        <div class="flex justify-between text-xs mt-4">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-[#e63946]"><span class="text-gray-500">Remember me</span></label>
+            <a href="#" class="text-[#e63946] font-semibold hover:underline">Forgot password?</a>
+        </div>
+        <button onclick="fakeLogin()" class="mt-7 w-full py-4 bg-[#0a2540] hover:bg-[#163a5e] text-white rounded-2xl font-semibold transition">Log in</button>
+    </div>
+</div>
+<!-- Go to Top Button -->
+<button id="go-to-top" title="Back to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+    function toggleMobileMenu(){ document.getElementById('mobile-menu').classList.toggle('open'); }
+    function showLoginModal(){ const e=document.getElementById('login-backdrop'); e.classList.remove('hidden'); e.classList.add('flex'); }
+    function hideLoginModal(){ const e=document.getElementById('login-backdrop'); e.classList.add('hidden'); e.classList.remove('flex'); }
+    function fakeLogin(){ const em=document.getElementById('login-email').value; if(em){alert(`✅ Logged in as ${em}\n\nWelcome back!`);hideLoginModal();}else alert('Please enter your email (demo)'); }
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') hideLoginModal(); });
+
+    // Scroll reveal
+    const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visible'); obs.unobserve(en.target); } });
+    },{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // Hero immediate
+    document.querySelectorAll('.hero-section .reveal').forEach((el,i)=>{ setTimeout(()=>el.classList.add('visible'),60+i*80); });
+
+        // Go to Top Button
+const goToTopBtn = document.getElementById('go-to-top');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {  // Show after scrolling 400px
+        goToTopBtn.classList.add('visible');
+    } else {
+        goToTopBtn.classList.remove('visible');
+    }
+}, { passive: true });
+
+goToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+</script>
+</body>
+</html>

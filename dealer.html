@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UKAutoMarket for Dealers – grow your business with 250k+ monthly buyers. Verified dealer program, bulk upload, and performance tools.">
+    <title>For Dealers · UKAutoMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root { --primary:#0a2540; --accent:#e63946; --accent-light:rgba(230,57,70,0.09); }
+        *{ box-sizing:border-box; }
+        body { font-family:'Inter',system-ui,sans-serif; background:#fff; overflow-x:hidden; color:#1e293b; }
+        .logo-font { font-family:'Poppins',sans-serif; }
+
+        /* ── NAV ── */
+        .sticky-nav { backdrop-filter:blur(16px) saturate(180%); background:rgba(255,255,255,0.92); }
+        .nav-link { position:relative; }
+        .nav-link::after { content:''; position:absolute; width:0; height:2px; bottom:-2px; left:0; background:var(--accent); transition:width .25s ease; }
+        .nav-link:hover::after { width:100%; }
+        #mobile-menu { display:none; }
+        #mobile-menu.open { display:block; }
+
+        /* ── HERO (matching contact.html exactly) ── */
+        .hero-section { background:linear-gradient(135deg,#0a2540 0%,#163a5e 52%,#1a4a7a 100%); position:relative; overflow:hidden; }
+        .hero-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 60% at 72% 38%,rgba(230,57,70,0.20) 0%,transparent 70%),radial-gradient(ellipse 40% 50% at 8% 82%,rgba(255,255,255,0.04) 0%,transparent 60%); pointer-events:none; }
+        .hero-grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px); background-size:48px 48px; pointer-events:none; }
+        .orb { position:absolute; border-radius:50%; pointer-events:none; animation:floatOrb 9s ease-in-out infinite; }
+        .orb-1 { width:340px; height:340px; background:radial-gradient(circle,rgba(230,57,70,0.13),transparent 70%); top:-80px; right:-60px; }
+        .orb-2 { width:220px; height:220px; background:radial-gradient(circle,rgba(22,58,94,0.4),transparent 70%); bottom:10px; left:-50px; animation-delay:-4s; animation-duration:12s; }
+        @keyframes floatOrb { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(18px,-28px) scale(1.07)} }
+        .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(230,57,70,0.15); border:1px solid rgba(230,57,70,0.35); color:#ff8a8f; border-radius:999px; padding:6px 18px; font-size:.75rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
+        .hero-title { font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(2.4rem,5.5vw,4.2rem); line-height:1.1; color:#fff; }
+        .hero-title span { color:var(--accent); }
+        .hero-stat { background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.13); border-radius:1.25rem; padding:1.1rem 1.5rem; backdrop-filter:blur(8px); transition:all .35s ease; }
+        .hero-stat:hover { background:rgba(255,255,255,0.13); transform:translateY(-4px); }
+        .hero-stat .num { font-family:'Poppins',sans-serif; font-size:1.65rem; font-weight:700; color:#fff; }
+        .hero-stat .lbl { font-size:.72rem; color:rgba(255,255,255,0.52); margin-top:2px; }
+        .pulse-dot { width:10px; height:10px; background:#22c55e; border-radius:50%; position:relative; display:inline-block; flex-shrink:0; }
+        .pulse-dot::after { content:''; position:absolute; inset:-4px; border-radius:50%; border:2px solid #22c55e; animation:pulseRing 1.6s ease-out infinite; }
+        @keyframes pulseRing { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(2.3);opacity:0} }
+
+        /* Trust badges in hero */
+        .trust-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:999px; padding:8px 16px; color:rgba(255,255,255,0.75); font-size:.8rem; font-weight:500; transition:all .3s; }
+        .trust-badge:hover { background:rgba(255,255,255,0.12); color:#fff; }
+        .trust-badge i { color:#34d399; }
+
+        /* ── REVEAL ── */
+        .reveal { opacity:0; transform:translateY(30px); transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1); }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .rd1{transition-delay:.08s;} .rd2{transition-delay:.16s;} .rd3{transition-delay:.24s;} .rd4{transition-delay:.32s;} .rd5{transition-delay:.4s;}
+
+        /* ── SHARED ── */
+        .eyebrow { font-size:.7rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+        .sec-title { font-family:'Poppins',sans-serif; font-weight:700; color:var(--primary); line-height:1.15; }
+
+        /* ── STAT COUNTERS ── */
+        .stat-block { background:#fff; border:1.5px solid #f0f4f8; border-radius:1.5rem; padding:2rem 1.5rem; text-align:center; transition:all .4s cubic-bezier(.34,1.56,.64,1); position:relative; overflow:hidden; }
+        .stat-block::before { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),#ff8a8f); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
+        .stat-block:hover::before { transform:scaleX(1); }
+        .stat-block:hover { border-color:rgba(230,57,70,0.2); box-shadow:0 20px 50px rgba(10,37,64,0.1); transform:translateY(-6px); }
+        .stat-icon { width:52px; height:52px; border-radius:1rem; margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; background:var(--accent-light); }
+        .stat-num { font-family:'Poppins',sans-serif; font-size:2.5rem; font-weight:700; color:var(--primary); }
+        .stat-lbl { font-size:.85rem; color:#64748b; margin-top:4px; }
+
+        /* ── FEATURE CARDS ── */
+        .feat-card { background:#fff; border:1.5px solid #f0f4f8; border-radius:1.5rem; padding:2.25rem; transition:all .4s cubic-bezier(.34,1.56,.64,1); position:relative; overflow:hidden; }
+        .feat-card::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(230,57,70,0.05),transparent); opacity:0; transition:opacity .4s; }
+        .feat-card:hover { border-color:rgba(230,57,70,0.25); box-shadow:0 24px 56px rgba(10,37,64,0.1); transform:translateY(-8px); }
+        .feat-card:hover::after { opacity:1; }
+        .feat-icon { width:64px; height:64px; border-radius:1.1rem; display:flex; align-items:center; justify-content:center; background:var(--accent-light); margin-bottom:1.5rem; transition:all .35s ease; }
+        .feat-card:hover .feat-icon { background:var(--accent); transform:scale(1.1) rotate(-6deg); }
+        .feat-card:hover .feat-icon i { color:#fff !important; }
+        .feat-list { margin-top:1.25rem; space-y:8px; }
+        .feat-list li { display:flex; align-items:center; gap:10px; font-size:.875rem; color:#475569; padding:4px 0; }
+        .feat-list li i { color:#22c55e; font-size:.8rem; flex-shrink:0; }
+
+        /* ── PRICING ── */
+        .price-card { background:#fff; border:1.5px solid #e8edf3; border-radius:1.75rem; padding:2.25rem; position:relative; transition:all .4s cubic-bezier(.34,1.56,.64,1); }
+        .price-card:hover { transform:translateY(-6px); box-shadow:0 24px 60px rgba(10,37,64,0.1); }
+        .price-card.popular { border:2px solid var(--accent); box-shadow:0 8px 40px rgba(230,57,70,0.12); }
+        .popular-badge { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,var(--accent),#c62a35); color:#fff; padding:5px 20px; border-radius:999px; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; box-shadow:0 4px 12px rgba(230,57,70,0.4); }
+        .price-feature { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid #f1f5f9; }
+        .price-feature:last-child { border-bottom:none; }
+        .price-feature i { color:#22c55e; margin-top:2px; flex-shrink:0; }
+        .price-feature .fa-xmark { color:#cbd5e1; }
+        .btn-primary-dark { width:100%; padding:1rem; background:linear-gradient(135deg,var(--primary),#163a5e); color:#fff; border:none; border-radius:1.1rem; font-weight:700; font-size:1rem; cursor:pointer; transition:all .3s ease; position:relative; overflow:hidden; }
+        .btn-primary-dark::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--accent),#c62a35); opacity:0; transition:opacity .3s; }
+        .btn-primary-dark:hover::before { opacity:1; }
+        .btn-primary-dark:hover { transform:translateY(-2px); box-shadow:0 12px 32px rgba(10,37,64,0.35); }
+        .btn-primary-dark span { position:relative; z-index:1; }
+        .btn-accent { width:100%; padding:1rem; background:var(--accent); color:#fff; border:none; border-radius:1.1rem; font-weight:700; font-size:1rem; cursor:pointer; transition:all .3s ease; }
+        .btn-accent:hover { background:#c62a35; transform:translateY(-2px); box-shadow:0 12px 32px rgba(230,57,70,0.4); }
+
+        /* ── FORM ── */
+        .form-card { background:#fff; border:1.5px solid #f0f4f8; border-radius:2rem; padding:2.5rem; box-shadow:0 20px 60px rgba(10,37,64,0.08); }
+        .form-label { display:block; font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#64748b; margin-bottom:.45rem; }
+        .form-input { width:100%; border:1.5px solid #e2e8f0; border-radius:1rem; padding:.9rem 1.25rem; font-size:.95rem; color:#1e293b; background:#f8fafc; transition:all .25s ease; outline:none; font-family:'Inter',sans-serif; }
+        .form-input:focus { border-color:var(--accent); background:#fff; box-shadow:0 0 0 4px rgba(230,57,70,0.08); }
+        .form-input:hover:not(:focus) { border-color:#94a3b8; background:#fff; }
+        .form-input.filled { border-color:#22c55e; background:#f0fdf4; }
+        .input-icon-wrap { position:relative; }
+        .input-icon-wrap .input-icon { position:absolute; left:1.1rem; top:50%; transform:translateY(-50%); color:#94a3b8; font-size:.9rem; pointer-events:none; transition:color .25s; }
+        .input-icon-wrap .form-input { padding-left:2.75rem; }
+        .input-icon-wrap .form-input:focus ~ .input-icon,
+        .input-icon-wrap .form-input:focus + .input-icon { color:var(--accent); }
+
+        /* Plan radio cards */
+        .plan-radio { position:relative; cursor:pointer; }
+        .plan-radio input { position:absolute; opacity:0; width:0; height:0; }
+        .plan-radio-inner { border:1.5px solid #e2e8f0; border-radius:1.1rem; padding:1rem 1.25rem; background:#f8fafc; transition:all .25s ease; display:flex; align-items:center; gap:.875rem; }
+        .plan-radio:hover .plan-radio-inner { border-color:#94a3b8; background:#fff; }
+        .plan-radio input:checked ~ .plan-radio-inner { border-color:var(--accent); background:rgba(230,57,70,0.05); box-shadow:0 0 0 3px rgba(230,57,70,0.1); }
+        .plan-radio-dot { width:18px; height:18px; border-radius:50%; border:2px solid #cbd5e1; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all .25s; }
+        .plan-radio input:checked ~ .plan-radio-inner .plan-radio-dot { border-color:var(--accent); background:var(--accent); }
+        .plan-radio input:checked ~ .plan-radio-inner .plan-radio-dot::after { content:''; width:6px; height:6px; border-radius:50%; background:#fff; display:block; }
+
+        /* Upload area */
+        .upload-area { border:2px dashed #e2e8f0; border-radius:1.25rem; padding:2rem; text-align:center; cursor:pointer; transition:all .3s ease; background:#f8fafc; }
+        .upload-area:hover { border-color:var(--accent); background:rgba(230,57,70,0.03); }
+        .upload-area.dragging { border-color:var(--accent); background:rgba(230,57,70,0.05); transform:scale(1.01); }
+        .upload-icon { width:56px; height:56px; border-radius:1rem; background:var(--accent-light); margin:0 auto 1rem; display:flex; align-items:center; justify-content:center; transition:all .3s; }
+        .upload-area:hover .upload-icon { background:var(--accent); }
+        .upload-area:hover .upload-icon i { color:#fff !important; }
+
+        /* Progress steps */
+        .step-bar { display:flex; align-items:center; justify-content:center; gap:0; margin-bottom:2.5rem; }
+        .step { display:flex; flex-direction:column; align-items:center; gap:6px; flex:1; position:relative; }
+        .step-circle { width:36px; height:36px; border-radius:50%; border:2px solid #e2e8f0; display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; color:#94a3b8; background:#fff; z-index:1; transition:all .3s; }
+        .step.active .step-circle { border-color:var(--accent); color:var(--accent); background:rgba(230,57,70,0.08); }
+        .step.done .step-circle { border-color:#22c55e; background:#22c55e; color:#fff; }
+        .step-label { font-size:.65rem; font-weight:600; color:#94a3b8; text-transform:uppercase; letter-spacing:.06em; text-align:center; }
+        .step.active .step-label { color:var(--accent); }
+        .step.done .step-label { color:#22c55e; }
+        .step-line { flex:1; height:2px; background:#e2e8f0; margin:0 -2px; margin-bottom:20px; transition:background .3s; }
+        .step-line.done { background:#22c55e; }
+
+        /* Checkbox */
+        .custom-check { display:flex; align-items:flex-start; gap:.75rem; cursor:pointer; }
+        .custom-check input { display:none; }
+        .check-box { width:20px; height:20px; border-radius:6px; border:2px solid #e2e8f0; flex-shrink:0; margin-top:2px; display:flex; align-items:center; justify-content:center; transition:all .25s; }
+        .custom-check input:checked ~ .check-box { background:var(--accent); border-color:var(--accent); }
+        .custom-check input:checked ~ .check-box::after { content:'\f00c'; font-family:'Font Awesome 6 Free'; font-weight:900; color:#fff; font-size:.65rem; }
+
+        /* Form success state */
+        .form-success { display:none; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:3rem; text-align:center; }
+        .success-circle { width:80px; height:80px; background:linear-gradient(135deg,#22c55e,#16a34a); border-radius:50%; display:flex; align-items:center; justify-content:center; animation:popIn .5s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
+
+        /* ── TESTIMONIALS ── */
+        .testi-card { background:#fff; border:1.5px solid #f0f4f8; border-radius:1.5rem; padding:2rem; transition:all .35s ease; position:relative; }
+        .testi-card::before { content:'\201C'; position:absolute; top:1.25rem; right:1.5rem; font-size:4rem; line-height:1; color:#f1f5f9; font-family:Georgia,serif; pointer-events:none; }
+        .testi-card:hover { border-color:rgba(230,57,70,0.2); box-shadow:0 16px 44px rgba(10,37,64,0.08); transform:translateY(-5px); }
+        .stars { color:#f59e0b; letter-spacing:2px; }
+        .avatar-img { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid #f0f4f8; }
+
+        /* ── HOW IT WORKS ── */
+        .step-card { background:#fff; border:1.5px solid #f0f4f8; border-radius:1.5rem; padding:2rem 1.75rem; text-align:center; transition:all .4s cubic-bezier(.34,1.56,.64,1); position:relative; }
+        .step-card:hover { border-color:rgba(230,57,70,0.2); box-shadow:0 20px 50px rgba(10,37,64,0.08); transform:translateY(-6px); }
+        .step-num { width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#c62a35); color:#fff; font-family:'Poppins',sans-serif; font-weight:700; font-size:1.15rem; display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; box-shadow:0 6px 20px rgba(230,57,70,0.35); transition:all .35s ease; }
+        .step-card:hover .step-num { transform:scale(1.1) rotate(-5deg); }
+        .connector { display:none; }
+        @media(min-width:768px){ .connector { display:block; } }
+
+        /* ── CTA ── */
+        .cta-section { background:linear-gradient(135deg,#0a2540,#163a5e); position:relative; overflow:hidden; }
+        .cta-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.055) 1px,transparent 1px); background-size:24px 24px; pointer-events:none; }
+        .cta-section::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 80% at 80% 50%,rgba(230,57,70,0.2),transparent 65%); pointer-events:none; }
+
+        /* ── MODAL ── */
+        .modal-anim { animation:modalPop .3s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes modalPop { from{opacity:0;transform:scale(.92) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+        @media(max-width:640px) {
+            .hero-stat { padding:.85rem 1.1rem; }
+            .hero-stat .num { font-size:1.35rem; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="sticky top-0 z-50 sticky-nav border-b border-gray-200/60 shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#0a2540] rounded-xl flex items-center justify-center text-white text-sm font-bold logo-font">UK</div>
+                <span class="logo-font text-xl sm:text-2xl font-bold text-[#0a2540]">UKAutoMarket</span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Home</a>
+                <a href="borrow.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Browse Cars</a>
+                <a href="sell.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Sell Your Car</a>
+                <a href="dealer.html" class="nav-link text-[#0a2540] font-semibold border-b-2 border-[#e63946] pb-0.5">For Dealers</a>
+                <a href="about.html" class="nav-link text-gray-600 hover:text-[#0a2540]">About</a>
+                <a href="contact.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="showLoginModal()" class="hidden sm:block px-4 py-2 text-sm font-medium text-gray-600 hover:text-[#0a2540] transition">Login</button>
+                <button onclick="document.getElementById('dealer-signup').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 bg-[#e63946] text-white text-sm font-semibold rounded-xl hover:bg-[#c62a35] transition shadow-sm">Start free trial</button>
+                <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded-lg hover:bg-gray-100 transition">
+                    <span class="w-5 h-0.5 bg-gray-700 transition-all"></span>
+                    <span class="w-5 h-0.5 bg-gray-700 transition-all"></span>
+                    <span class="w-5 h-0.5 bg-gray-700 transition-all"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden border-t border-gray-100 bg-white/95 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-2">
+            <a href="index.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Home</a>
+            <a href="borrow.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Browse Cars</a>
+            <a href="sell.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Sell Your Car</a>
+            <a href="dealer.html" class="py-2 px-3 text-[#e63946] font-semibold rounded-xl bg-red-50">For Dealers</a>
+            <a href="about.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">About</a>
+            <a href="contact.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero-section">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 relative z-10">
+        <div class="max-w-3xl">
+            <div class="hero-badge reveal mb-6">
+                <span class="pulse-dot"></span>
+                <span>Dealer Programme · 4,800+ Active Dealers</span>
+            </div>
+            <h1 class="hero-title reveal rd1 mb-6">
+                Grow your dealership<br>with <span>UKAutoMarket</span>
+            </h1>
+            <p class="reveal rd2 text-white/65 text-lg leading-relaxed mb-10 max-w-xl">
+                Join 4,800+ verified dealers reaching 250,000+ buyers every month. No setup fees, no long-term contracts — just results.
+            </p>
+            <div class="flex flex-wrap gap-3 mb-10 reveal rd3">
+                <div class="hero-stat">
+                    <div class="num">4.8k</div>
+                    <div class="lbl"><i class="fa-solid fa-store mr-1"></i>Active dealers</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">250k+</div>
+                    <div class="lbl"><i class="fa-solid fa-users mr-1"></i>Monthly buyers</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">12.5k</div>
+                    <div class="lbl"><i class="fa-solid fa-car-side mr-1"></i>Cars sold/month</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">4.8 ★</div>
+                    <div class="lbl"><i class="fa-brands fa-trustpilot mr-1"></i>Trustpilot</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-3 reveal rd4">
+                <button onclick="document.getElementById('dealer-signup').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-2.5 bg-[#e63946] hover:bg-[#c62a35] text-white font-bold px-8 py-4 rounded-xl transition shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform">
+                    <i class="fa-solid fa-rocket"></i> Start 30-day free trial
+                </button>
+                <button onclick="alert('Request a demo – our team will contact you within 1 hour.')" class="inline-flex items-center gap-2.5 bg-white/10 hover:bg-white/18 border border-white/25 text-white font-semibold px-8 py-4 rounded-xl transition backdrop-blur-sm">
+                    <i class="fa-regular fa-circle-play"></i> Request demo
+                </button>
+            </div>
+            <!-- Trust row -->
+            <div class="flex flex-wrap gap-3 mt-8 reveal rd5">
+                <span class="trust-badge"><i class="fa-solid fa-circle-check"></i> No long-term contract</span>
+                <span class="trust-badge"><i class="fa-solid fa-circle-check"></i> 14-day buyer money-back</span>
+                <span class="trust-badge"><i class="fa-solid fa-circle-check"></i> Dedicated account manager</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ STATS STRIP ══════════════ -->
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="stat-block reveal">
+                <div class="stat-icon"><i class="fa-solid fa-store text-[#e63946] text-xl"></i></div>
+                <div class="stat-num counter" data-target="4800">0</div>
+                <div class="stat-lbl">Verified dealers</div>
+            </div>
+            <div class="stat-block reveal rd1">
+                <div class="stat-icon"><i class="fa-solid fa-users text-[#e63946] text-xl"></i></div>
+                <div class="stat-num counter" data-target="250000" data-suffix="k+">0</div>
+                <div class="stat-lbl">Monthly buyers</div>
+            </div>
+            <div class="stat-block reveal rd2">
+                <div class="stat-icon"><i class="fa-solid fa-car-side text-[#e63946] text-xl"></i></div>
+                <div class="stat-num counter" data-target="12500" data-suffix="k">0</div>
+                <div class="stat-lbl">Cars sold / month</div>
+            </div>
+            <div class="stat-block reveal rd3">
+                <div class="stat-icon"><i class="fa-brands fa-trustpilot text-[#e63946] text-xl"></i></div>
+                <div class="stat-num">4.8 ★</div>
+                <div class="stat-lbl">Trustpilot score</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ DEALER ADVANTAGE ══════════════ -->
+<section class="py-20" style="background:#f8fafc;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="eyebrow">Dealer Advantage</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">Built specifically for UK dealerships</h2>
+            <p class="text-gray-500 mt-3 max-w-xl mx-auto">Everything you need to list more, sell faster, and grow your business — in one place.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <div class="feat-card reveal">
+                <div class="feat-icon"><i class="fa-solid fa-upload text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-xl mb-2">Bulk upload &amp; stock sync</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Add 100+ cars in minutes via CSV or our REST API. Real-time inventory sync with your DMS.</p>
+                <ul class="feat-list mt-4 space-y-2">
+                    <li><i class="fa-solid fa-check"></i> CSV &amp; API import</li>
+                    <li><i class="fa-solid fa-check"></i> Live stock sync</li>
+                    <li><i class="fa-solid fa-check"></i> Auto photo enhancement</li>
+                    <li><i class="fa-solid fa-check"></i> VRM plate lookup</li>
+                </ul>
+            </div>
+
+            <div class="feat-card reveal rd1">
+                <div class="feat-icon"><i class="fa-solid fa-chart-line text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-xl mb-2">Performance analytics</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Track views, leads, and conversions per listing. Know exactly what's working — and what's not.</p>
+                <ul class="feat-list mt-4 space-y-2">
+                    <li><i class="fa-solid fa-check"></i> Lead source tracking</li>
+                    <li><i class="fa-solid fa-check"></i> Conversion funnels</li>
+                    <li><i class="fa-solid fa-check"></i> Price intelligence</li>
+                    <li><i class="fa-solid fa-check"></i> Exportable reports</li>
+                </ul>
+            </div>
+
+            <div class="feat-card reveal rd2">
+                <div class="feat-icon"><i class="fa-solid fa-magnifying-glass-chart text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-xl mb-2">Priority placement</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Featured listings, verified badge, and top spots in search — seen first by 250k+ monthly shoppers.</p>
+                <ul class="feat-list mt-4 space-y-2">
+                    <li><i class="fa-solid fa-check"></i> Verified dealer badge</li>
+                    <li><i class="fa-solid fa-check"></i> Search result boosts</li>
+                    <li><i class="fa-solid fa-check"></i> Featured homepage slots</li>
+                    <li><i class="fa-solid fa-check"></i> Email campaign inclusion</li>
+                </ul>
+            </div>
+
+            <div class="feat-card reveal rd1">
+                <div class="feat-icon"><i class="fa-solid fa-headset text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-xl mb-2">Dedicated account manager</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Every Pro dealer gets a named account manager available by phone, email, and live chat.</p>
+                <ul class="feat-list mt-4 space-y-2">
+                    <li><i class="fa-solid fa-check"></i> Named point of contact</li>
+                    <li><i class="fa-solid fa-check"></i> Monthly performance review</li>
+                    <li><i class="fa-solid fa-check"></i> Onboarding &amp; training</li>
+                </ul>
+            </div>
+
+            <div class="feat-card reveal rd2">
+                <div class="feat-icon"><i class="fa-solid fa-shield-halved text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-xl mb-2">Trust &amp; buyer protection</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Our 14-day money-back guarantee and vehicle history checks build buyer confidence — and close deals faster.</p>
+                <ul class="feat-list mt-4 space-y-2">
+                    <li><i class="fa-solid fa-check"></i> 14-day returns programme</li>
+                    <li><i class="fa-solid fa-check"></i> HPI check integration</li>
+                    <li><i class="fa-solid fa-check"></i> Buyer identity verification</li>
+                </ul>
+            </div>
+
+            <div class="feat-card reveal rd3">
+                <div class="feat-icon"><i class="fa-solid fa-mobile-screen-button text-[#e63946] text-2xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-xl mb-2">Mobile dealer app</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Manage listings, respond to leads, and track performance from anywhere — iOS and Android.</p>
+                <ul class="feat-list mt-4 space-y-2">
+                    <li><i class="fa-solid fa-check"></i> iOS &amp; Android app</li>
+                    <li><i class="fa-solid fa-check"></i> Push lead notifications</li>
+                    <li><i class="fa-solid fa-check"></i> In-app messaging</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="eyebrow">Simple process</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">Up and running in 4 steps</h2>
+            <p class="text-gray-500 mt-3 max-w-lg mx-auto">From sign-up to your first sale — our onboarding takes less than a day.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+            <!-- connectors -->
+            <div class="connector absolute top-8 left-[calc(12.5%+26px)] right-[calc(12.5%+26px)] h-0.5 bg-gradient-to-r from-[#e63946]/20 via-[#e63946]/50 to-[#e63946]/20 lg:block hidden"></div>
+
+            <div class="step-card reveal">
+                <div class="step-num">1</div>
+                <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-file-signature text-[#e63946] text-xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">Apply online</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Fill in your dealership details. Takes under 5 minutes. No credit card needed.</p>
+            </div>
+            <div class="step-card reveal rd1">
+                <div class="step-num">2</div>
+                <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-badge-check text-blue-600 text-xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">Get verified</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">We verify your business registration. Usually approved within 2 hours.</p>
+            </div>
+            <div class="step-card reveal rd2">
+                <div class="step-num">3</div>
+                <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-upload text-emerald-600 text-xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">Upload your stock</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Import your entire inventory via CSV, API, or our intuitive stock manager.</p>
+            </div>
+            <div class="step-card reveal rd3">
+                <div class="step-num">4</div>
+                <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-sack-dollar text-purple-600 text-xl"></i></div>
+                <h3 class="font-bold text-[#0a2540] text-lg mb-2">Start selling</h3>
+                <p class="text-gray-500 text-sm leading-relaxed">Your listings go live instantly to 250,000+ active buyers. Watch leads arrive.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ PRICING ══════════════ -->
+<section class="py-20" style="background:#f8fafc;">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+            <span class="eyebrow">Simple pricing</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">Plans for every dealer</h2>
+            <p class="text-gray-500 mt-3">All plans include a 30-day free trial. No setup fees. Cancel anytime.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+
+            <!-- Essential -->
+            <div class="price-card reveal">
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-gray-500 mb-4">
+                    <i class="fa-solid fa-seedling text-emerald-500"></i> Essential
+                </div>
+                <div class="flex items-end gap-2 mb-2">
+                    <span class="text-5xl font-bold text-[#0a2540]" style="font-family:'Poppins',sans-serif;">£99</span>
+                    <span class="text-gray-400 text-sm mb-2">/month</span>
+                </div>
+                <p class="text-gray-500 text-sm mb-6">Perfect for independent lots &amp; small dealers.</p>
+                <div class="space-y-1 mb-8">
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Up to <strong>30</strong> active listings</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Basic analytics dashboard</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Standard support (email)</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Verified dealer badge</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">CSV stock import</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-xmark text-sm"></i><span class="text-sm text-gray-400">Priority placement</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-xmark text-sm"></i><span class="text-sm text-gray-400">Dedicated account manager</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-xmark text-sm"></i><span class="text-sm text-gray-400">API access</span></div>
+                </div>
+                <button onclick="showDealerSignup('essential')" class="btn-primary-dark"><span class="flex items-center justify-center gap-2"><i class="fa-solid fa-arrow-right"></i> Choose Essential</span></button>
+            </div>
+
+            <!-- Pro -->
+            <div class="price-card popular reveal rd1">
+                <div class="popular-badge"><i class="fa-solid fa-fire mr-1"></i> Most popular</div>
+                <div class="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#e63946] mb-4 mt-4">
+                    <i class="fa-solid fa-rocket"></i> Pro
+                </div>
+                <div class="flex items-end gap-2 mb-2">
+                    <span class="text-5xl font-bold text-[#0a2540]" style="font-family:'Poppins',sans-serif;">£249</span>
+                    <span class="text-gray-400 text-sm mb-2">/month</span>
+                </div>
+                <p class="text-gray-500 text-sm mb-6">For high-volume dealers who want maximum reach.</p>
+                <div class="space-y-1 mb-8">
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700"><strong>Unlimited</strong> active listings</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Advanced insights &amp; exports</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Priority &amp; live chat support</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Verified dealer badge</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">CSV + full API access</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Priority search placement</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Dedicated account manager</span></div>
+                    <div class="price-feature"><i class="fa-solid fa-check text-sm"></i><span class="text-sm text-gray-700">Featured homepage slots</span></div>
+                </div>
+                <button onclick="showDealerSignup('pro')" class="btn-accent flex items-center justify-center gap-2"><i class="fa-solid fa-rocket"></i> Choose Pro – Best value</button>
+            </div>
+        </div>
+        <p class="text-center text-gray-400 text-sm mt-10 reveal">Need an enterprise plan for 10+ locations? <a href="contact.html" class="text-[#e63946] font-semibold hover:underline">Contact our team →</a></p>
+    </div>
+</section>
+
+<!-- ══════════════ SIGN-UP FORM ══════════════ -->
+<section id="dealer-signup" class="py-20 bg-white scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+            <!-- Left: form -->
+            <div class="reveal">
+                <span class="eyebrow">Get started</span>
+                <h2 class="sec-title text-3xl sm:text-4xl mt-3 mb-2">Become a verified dealer</h2>
+                <p class="text-gray-500 mb-8 leading-relaxed">Join 4,800+ UK dealerships. Your 30-day free trial starts the moment you're verified — no card required.</p>
+
+                <!-- Step progress -->
+                <div class="step-bar">
+                    <div class="step done">
+                        <div class="step-circle"><i class="fa-solid fa-check text-xs"></i></div>
+                        <div class="step-label">Details</div>
+                    </div>
+                    <div class="step-line done"></div>
+                    <div class="step active">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Plan</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Verify</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Go live</div>
+                    </div>
+                </div>
+
+                <div class="form-card">
+                    <form id="dealerForm" onsubmit="submitDealerForm(event)" class="space-y-6" novalidate>
+
+                        <!-- Dealership name -->
+                        <div>
+                            <label class="form-label">Dealership name <span class="text-[#e63946]">*</span></label>
+                            <div class="input-icon-wrap">
+                                <input type="text" required placeholder="e.g. Manchester Motor Group" class="form-input pr-4">
+                                <i class="fa-solid fa-building-user input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Email + Phone -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="form-label">Business email <span class="text-[#e63946]">*</span></label>
+                                <div class="input-icon-wrap">
+                                    <input type="email" required placeholder="sales@yourdealer.co.uk" class="form-input">
+                                    <i class="fa-solid fa-envelope input-icon"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label">Phone number <span class="text-[#e63946]">*</span></label>
+                                <div class="input-icon-wrap">
+                                    <input type="tel" required placeholder="+44 161 123 4567" class="form-input">
+                                    <i class="fa-solid fa-phone input-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div>
+                            <label class="form-label">Dealership address <span class="text-[#e63946]">*</span></label>
+                            <div class="input-icon-wrap">
+                                <input type="text" required placeholder="Street, City, Postcode" class="form-input">
+                                <i class="fa-solid fa-location-dot input-icon"></i>
+                            </div>
+                        </div>
+
+                        <!-- Website + Company No -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="form-label">Website <span class="text-gray-400 font-normal normal-case text-xs">(optional)</span></label>
+                                <div class="input-icon-wrap">
+                                    <input type="url" placeholder="https://yourdealer.co.uk" class="form-input">
+                                    <i class="fa-solid fa-globe input-icon"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label">Companies House No. <span class="text-gray-400 font-normal normal-case text-xs">(optional)</span></label>
+                                <div class="input-icon-wrap">
+                                    <input type="text" placeholder="e.g. 12345678" class="form-input">
+                                    <i class="fa-solid fa-registered input-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stock size -->
+                        <div>
+                            <label class="form-label">Approximate stock size</label>
+                            <div class="input-icon-wrap">
+                                <select class="form-input cursor-pointer appearance-none">
+                                    <option value="">Select stock range…</option>
+                                    <option>1–10 cars</option>
+                                    <option>11–30 cars</option>
+                                    <option>31–100 cars</option>
+                                    <option>100+ cars</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down input-icon" style="left:auto;right:1.1rem;pointer-events:none;"></i>
+                            </div>
+                        </div>
+
+                        <!-- Logo upload -->
+                        <div>
+                            <label class="form-label">Dealership logo <span class="text-gray-400 font-normal normal-case text-xs">(optional)</span></label>
+                            <div id="uploadZone" onclick="document.getElementById('dealerLogo').click()" class="upload-area" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+                                <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up text-[#e63946] text-2xl"></i></div>
+                                <p class="font-semibold text-[#0a2540] text-sm">Click to upload or drag &amp; drop</p>
+                                <p class="text-gray-400 text-xs mt-1">PNG, JPG, SVG up to 5 MB</p>
+                                <input type="file" id="dealerLogo" accept="image/*" class="hidden" onchange="updateLogoPreview(this)">
+                            </div>
+                            <div id="logoPreview" class="hidden items-center gap-3 mt-3 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 text-sm">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                <span id="logoFileName" class="font-medium text-emerald-800"></span>
+                                <button type="button" onclick="clearLogo()" class="ml-auto text-xs text-gray-400 hover:text-red-500 transition"><i class="fa-solid fa-xmark"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Plan selection -->
+                        <div>
+                            <label class="form-label">Choose your plan <span class="text-[#e63946]">*</span></label>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <label class="plan-radio">
+                                    <input type="radio" name="plan" value="essential" checked>
+                                    <div class="plan-radio-inner">
+                                        <div class="plan-radio-dot"></div>
+                                        <div>
+                                            <div class="font-bold text-[#0a2540] text-sm">Essential</div>
+                                            <div class="text-xs text-gray-500">£99 / month · Up to 30 listings</div>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="plan-radio">
+                                    <input type="radio" name="plan" value="pro">
+                                    <div class="plan-radio-inner">
+                                        <div class="plan-radio-dot"></div>
+                                        <div>
+                                            <div class="font-bold text-[#0a2540] text-sm flex items-center gap-1.5">Pro <span class="text-[.6rem] font-bold bg-[#e63946] text-white px-1.5 py-0.5 rounded-full">POPULAR</span></div>
+                                            <div class="text-xs text-gray-500">£249 / month · Unlimited listings</div>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Terms -->
+                        <label class="custom-check">
+                            <input type="checkbox" id="dealerTerms" required>
+                            <div class="check-box"></div>
+                            <span class="text-sm text-gray-600 leading-relaxed">I agree to the <a href="#" class="text-[#0a2540] font-semibold underline hover:text-[#e63946] transition">Dealer Terms</a> and confirm my business is a registered UK motor dealership.</span>
+                        </label>
+
+                        <!-- Submit -->
+                        <button type="submit" class="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-[#0a2540] to-[#163a5e] hover:from-[#e63946] hover:to-[#c62a35] text-white font-bold text-lg py-5 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform">
+                            <i class="fa-solid fa-badge-check"></i>
+                            <span>Start 30-day free trial</span>
+                        </button>
+                        <p class="text-xs text-gray-400 text-center">No credit card required &nbsp;·&nbsp; Cancel anytime &nbsp;·&nbsp; Already a member? <button type="button" onclick="showLoginModal()" class="text-[#e63946] underline font-medium">Log in</button></p>
+                    </form>
+
+                    <!-- Success state -->
+                    <div id="formSuccess" class="form-success">
+                        <div class="success-circle"><i class="fa-solid fa-check text-white text-2xl"></i></div>
+                        <h3 class="text-2xl font-bold text-[#0a2540]" style="font-family:'Poppins',sans-serif;">Application submitted!</h3>
+                        <p class="text-gray-500 max-w-xs text-center">We'll verify your business and send your login details within 2 hours.</p>
+                        <div class="flex items-center gap-2 bg-emerald-50 border border-emerald-100 rounded-xl px-5 py-3 text-sm text-emerald-800 font-medium">
+                            <i class="fa-solid fa-envelope text-emerald-600"></i> Check your inbox for next steps
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Social proof + benefits -->
+            <div class="space-y-6 reveal rd1">
+                <!-- Real dealer image -->
+                <div class="rounded-2xl overflow-hidden shadow-lg border border-gray-100 h-56">
+                    <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80&fit=crop" alt="Car dealership showroom" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+                </div>
+
+                <!-- Dealer testimonial -->
+                <div class="testi-card">
+                    <div class="stars text-sm mb-3">★★★★★</div>
+                    <p class="text-gray-700 text-sm leading-relaxed italic">"Our stock turnover doubled within two months of joining UKAutoMarket. The verified badge builds instant trust with buyers — and the dashboard analytics are genuinely useful."</p>
+                    <div class="flex items-center gap-3 mt-5">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&q=80&fit=crop&crop=face" class="avatar-img" alt="Simon Reid">
+                        <div>
+                            <div class="font-bold text-sm text-[#0a2540]">Simon Reid</div>
+                            <div class="text-xs text-gray-400">Director, CarCraft UK · Manchester</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Why join checklist -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-6">
+                    <h4 class="font-bold text-[#0a2540] mb-4 flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Why 4,800+ dealers choose us</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3 text-sm text-gray-600">
+                            <div class="w-8 h-8 bg-emerald-50 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-clock text-emerald-600 text-xs"></i></div>
+                            <span>Average verification time: <strong class="text-[#0a2540]">under 2 hours</strong></span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600">
+                            <div class="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-arrow-trend-up text-blue-600 text-xs"></i></div>
+                            <span>Dealers see <strong class="text-[#0a2540]">2× more leads</strong> within 30 days</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600">
+                            <div class="w-8 h-8 bg-purple-50 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-phone text-purple-600 text-xs"></i></div>
+                            <span>UK-based support team, <strong class="text-[#0a2540]">7 days a week</strong></span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600">
+                            <div class="w-8 h-8 bg-amber-50 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-rotate-left text-amber-600 text-xs"></i></div>
+                            <span>Cancel anytime during the <strong class="text-[#0a2540]">30-day free trial</strong></span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-gray-600">
+                            <div class="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-credit-card text-[#e63946] text-xs"></i></div>
+                            <span><strong class="text-[#0a2540]">No credit card</strong> required to start</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logos of dealers -->
+                <div class="bg-white border border-gray-100 rounded-2xl p-5">
+                    <p class="text-xs text-gray-400 uppercase font-semibold tracking-widest mb-4 text-center">Trusted by dealers across the UK</p>
+                    <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-3">
+                        <span class="text-gray-400 font-bold text-sm hover:text-gray-600 transition cursor-pointer">CarCraft UK</span>
+                        <span class="text-gray-300">·</span>
+                        <span class="text-gray-400 font-bold text-sm hover:text-gray-600 transition cursor-pointer">Midlands Auto</span>
+                        <span class="text-gray-300">·</span>
+                        <span class="text-gray-400 font-bold text-sm hover:text-gray-600 transition cursor-pointer">Belfast Cars</span>
+                        <span class="text-gray-300">·</span>
+                        <span class="text-gray-400 font-bold text-sm hover:text-gray-600 transition cursor-pointer">DriveScotland</span>
+                        <span class="text-gray-300">·</span>
+                        <span class="text-gray-400 font-bold text-sm hover:text-gray-600 transition cursor-pointer">WelshWheels</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section class="py-20" style="background:#f8fafc;">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14 reveal">
+            <span class="eyebrow">Dealer success</span>
+            <h2 class="sec-title text-3xl sm:text-4xl mt-3">Trusted by 4,800+ dealerships</h2>
+            <p class="text-gray-500 mt-3 max-w-xl mx-auto">Real dealers, real results — from independents to national groups.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <div class="testi-card reveal">
+                <div class="stars text-sm mb-3">★★★★★</div>
+                <p class="text-gray-700 text-sm leading-relaxed italic mb-5">"Our stock turnover doubled within two months. The verified badge builds instant trust — buyers contact us with far more confidence."</p>
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&q=80&fit=crop&crop=face" class="avatar-img" alt="Simon Reid">
+                    <div>
+                        <div class="font-bold text-sm text-[#0a2540]">Simon Reid</div>
+                        <div class="text-xs text-gray-400">Director · CarCraft UK, Manchester</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card reveal rd1">
+                <div class="stars text-sm mb-3">★★★★★</div>
+                <p class="text-gray-700 text-sm leading-relaxed italic mb-5">"Bulk upload saves us hours every week, and the lead quality is genuinely better than any other platform we've used. Best decision we made."</p>
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&q=80&fit=crop&crop=face" class="avatar-img" alt="Anita Desai">
+                    <div>
+                        <div class="font-bold text-sm text-[#0a2540]">Anita Desai</div>
+                        <div class="text-xs text-gray-400">MD · Midlands Auto, Birmingham</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card reveal rd2">
+                <div class="stars text-sm mb-3">★★★★★</div>
+                <p class="text-gray-700 text-sm leading-relaxed italic mb-5">"The dealer dashboard shows exactly what's working. My account manager responds within the hour — it genuinely feels like a partnership."</p>
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&q=80&fit=crop&crop=face" class="avatar-img" alt="Tom Gallagher">
+                    <div>
+                        <div class="font-bold text-sm text-[#0a2540]">Tom Gallagher</div>
+                        <div class="text-xs text-gray-400">Owner · Belfast Car Supermarket</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ══════════════ CTA ══════════════ -->
+<section class="cta-section py-24">
+    <div class="cta-dots"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal">
+        <span class="inline-block bg-[#e63946]/20 border border-[#e63946]/30 text-[#ff8a8f] text-xs font-bold tracking-widest uppercase px-5 py-2 rounded-full mb-6">Ready to grow?</span>
+        <h2 class="text-white font-bold mb-5" style="font-family:'Poppins',sans-serif;font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;">Join 4,800+ dealers<br>selling smarter</h2>
+        <p class="text-white/60 text-lg max-w-xl mx-auto mb-12 leading-relaxed">Start your free 30-day trial today. No setup fees, no contracts, no credit card required.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="document.getElementById('dealer-signup').scrollIntoView({behavior:'smooth'})" class="inline-flex items-center gap-3 bg-[#e63946] hover:bg-[#c62a35] text-white font-bold px-10 py-5 rounded-xl transition shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform">
+                <i class="fa-solid fa-rocket"></i> Start free trial
+            </button>
+            <button onclick="alert('Demo request – our team will contact you within 1 hour.')" class="inline-flex items-center gap-3 border border-white/28 text-white bg-white/06 hover:bg-white/14 font-semibold px-10 py-5 rounded-xl transition backdrop-blur-sm">
+                <i class="fa-regular fa-circle-play"></i> Request a demo
+            </button>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <!-- Modern logo – matches navbar style (red UK + white AutoMarket) -->
+<a href="./index.html" style="text-decoration:none;">
+    <img src="logo.jpg" 
+         alt="UKAutoMarket" 
+         style="height:54px; width:auto; margin-bottom:16px;">
+</a>          
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <span style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.5rem; color:var(--red); letter-spacing:-0.5px; line-height:1;">UK</span>
+                        <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.35rem; color:white; letter-spacing:-0.4px; line-height:1;">AutoMarket</span>
+                    </div>
+                </a>
+                
+                <p style="color:rgba(255,255,255,0.75); margin:0 0 20px 0; font-size:0.95rem; line-height:1.6;">
+                    Britain's most trusted car marketplace.<br>Connecting buyers and sellers with confidence since 2018.
+                </p>
+
+                <div class="footer-social">
+                    <a class="social-btn" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="borrow.html">Browse Cars</a></li>
+                    <li><a href="sell.html">Sell Your Car</a></li>
+                    <li><a href="dealer.html">For Dealers</a></li>
+                    <li><a href="#">Finance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="borrow.html">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Support</div>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Help Centre</a></li>
+                    <li><a href="contact.html">Safety Tips</a></li>
+                    <li><a href="contact.html">Report a Listing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Location</div>
+                <ul class="footer-links">
+                    <li><a href="#">England</a></li>
+                    <li><a href="#">Scotland</a></li>
+                    <li><a href="#">Wales</a></li>
+                    <li><a href="#">N. Ireland</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="footer-bottom-left">© 2026 UKAutoMarket Ltd. All rights reserved. Registered in England & Wales.</span>
+            <div class="footer-bottom-right">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Modern Slavery</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div onclick="if(event.target.id==='login-backdrop') hideLoginModal()" id="login-backdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] items-center justify-center p-4">
+    <div class="modal-anim bg-white w-full max-w-md rounded-3xl p-8 sm:p-10 shadow-2xl">
+        <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-bold text-[#0a2540]" style="font-family:'Poppins',sans-serif;">Welcome back</h3>
+            <button onclick="hideLoginModal()" class="w-9 h-9 bg-gray-100 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div style="position:relative;margin-bottom:1rem;">
+            <input type="email" placeholder="Email" id="login-email" style="width:100%;border:1.5px solid #e2e8f0;border-radius:1rem;padding:.9rem 1.25rem .9rem 2.75rem;font-size:.95rem;outline:none;background:#f8fafc;transition:all .25s;" onfocus="this.style.borderColor='#e63946';this.style.background='#fff'" onblur="this.style.borderColor='#e2e8f0';this.style.background='#f8fafc'">
+            <i class="fa-solid fa-envelope" style="position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:.85rem;pointer-events:none;"></i>
+        </div>
+        <div style="position:relative;">
+            <input type="password" placeholder="Password" id="login-pass" style="width:100%;border:1.5px solid #e2e8f0;border-radius:1rem;padding:.9rem 1.25rem .9rem 2.75rem;font-size:.95rem;outline:none;background:#f8fafc;transition:all .25s;" onfocus="this.style.borderColor='#e63946';this.style.background='#fff'" onblur="this.style.borderColor='#e2e8f0';this.style.background='#f8fafc'">
+            <i class="fa-solid fa-lock" style="position:absolute;left:1.1rem;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:.85rem;pointer-events:none;"></i>
+        </div>
+        <div class="flex justify-between text-xs mt-4">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-[#e63946]"><span class="text-gray-500">Remember me</span></label>
+            <a href="#" class="text-[#e63946] font-semibold hover:underline">Forgot password?</a>
+        </div>
+        <button onclick="fakeLogin()" class="mt-7 w-full py-4 bg-[#0a2540] hover:bg-[#163a5e] text-white rounded-2xl font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Log in
+        </button>
+    </div>
+</div>
+<!-- Go to Top Button -->
+<button id="go-to-top" title="Back to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+    /* ── Nav ── */
+    function toggleMobileMenu(){ document.getElementById('mobile-menu').classList.toggle('open'); }
+
+    /* ── Modal ── */
+    function showLoginModal(){ const e=document.getElementById('login-backdrop'); e.classList.remove('hidden'); e.classList.add('flex'); }
+    function hideLoginModal(){ const e=document.getElementById('login-backdrop'); e.classList.add('hidden'); e.classList.remove('flex'); }
+    function fakeLogin(){ const em=document.getElementById('login-email').value; if(em){alert(`✅ Logged in as ${em}\n\nWelcome back, dealer!`);hideLoginModal();}else alert('Please enter your email (demo)'); }
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') hideLoginModal(); });
+
+    /* ── Dealer form submit ── */
+    function submitDealerForm(e){
+        e.preventDefault();
+        const form = document.getElementById('dealerForm');
+        form.style.display = 'none';
+        const success = document.getElementById('formSuccess');
+        success.style.display = 'flex';
+    }
+
+    /* ── Plan selector scroll ── */
+    function showDealerSignup(plan){
+        document.getElementById('dealer-signup').scrollIntoView({behavior:'smooth'});
+        setTimeout(()=>{
+            const radio = document.querySelector(`input[value="${plan}"]`);
+            if(radio) radio.checked = true;
+        }, 600);
+    }
+
+    /* ── Logo upload ── */
+    function updateLogoPreview(input){
+        if(input.files.length > 0){
+            document.getElementById('logoFileName').textContent = input.files[0].name;
+            document.getElementById('logoPreview').classList.remove('hidden');
+            document.getElementById('logoPreview').classList.add('flex');
+        }
+    }
+    function clearLogo(){
+        document.getElementById('dealerLogo').value = '';
+        document.getElementById('logoPreview').classList.add('hidden');
+        document.getElementById('logoPreview').classList.remove('flex');
+    }
+    function handleDragOver(e){ e.preventDefault(); document.getElementById('uploadZone').classList.add('dragging'); }
+    function handleDragLeave(){ document.getElementById('uploadZone').classList.remove('dragging'); }
+    function handleDrop(e){
+        e.preventDefault();
+        document.getElementById('uploadZone').classList.remove('dragging');
+        const files = e.dataTransfer.files;
+        if(files.length > 0){
+            document.getElementById('logoFileName').textContent = files[0].name;
+            document.getElementById('logoPreview').classList.remove('hidden');
+            document.getElementById('logoPreview').classList.add('flex');
+        }
+    }
+
+    /* ── Scroll reveal ── */
+    const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('visible'); obs.unobserve(en.target); } });
+    },{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    /* ── Hero immediate reveal ── */
+    document.querySelectorAll('.hero-section .reveal').forEach((el,i)=>{ setTimeout(()=>el.classList.add('visible'), 60+i*80); });
+
+    /* ── Counter animation ── */
+    function animateCounter(el, target, display){
+        const duration = 2000;
+        let start = null;
+        const step = (ts) => {
+            if(!start) start = ts;
+            const progress = Math.min((ts - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const val = Math.floor(eased * target);
+            if(display === '250k+') el.textContent = (val/1000).toFixed(0) + 'k+';
+            else if(display === '12.5k') el.textContent = (val/1000).toFixed(1) + 'k';
+            else el.textContent = val.toLocaleString();
+            if(progress < 1) requestAnimationFrame(step);
+            else {
+                if(display === '250k+') el.textContent = '250k+';
+                else if(display === '12.5k') el.textContent = '12.5k';
+                else el.textContent = target.toLocaleString();
+            }
+        };
+        requestAnimationFrame(step);
+    }
+    const counterObs = new IntersectionObserver((entries)=>{
+        entries.forEach(en=>{
+            if(en.isIntersecting){
+                const el = en.target;
+                const target = parseInt(el.dataset.target);
+                const suffix = el.dataset.suffix || '';
+                if(target === 250000) animateCounter(el, 250000, '250k+');
+                else if(target === 12500) animateCounter(el, 12500, '12.5k');
+                else animateCounter(el, target, '');
+                counterObs.unobserve(el);
+            }
+        });
+    },{threshold:0.5});
+    document.querySelectorAll('.counter').forEach(el=>counterObs.observe(el));
+
+    /* ── Form input live validation colour ── */
+    document.querySelectorAll('.form-input').forEach(input => {
+        input.addEventListener('blur', function(){
+            if(this.value.trim() && this.checkValidity()){
+                this.classList.add('filled');
+            } else {
+                this.classList.remove('filled');
+            }
+        });
+        input.addEventListener('focus', function(){
+            this.classList.remove('filled');
+        });
+    });
+
+        // Go to Top Button
+const goToTopBtn = document.getElementById('go-to-top');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {  // Show after scrolling 400px
+        goToTopBtn.classList.add('visible');
+    } else {
+        goToTopBtn.classList.remove('visible');
+    }
+}, { passive: true });
+
+goToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+</script>
+</body>
+</html>

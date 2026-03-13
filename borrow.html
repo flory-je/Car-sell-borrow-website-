@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse thousands of cars across the UK – filter by make, model, price, and more.">
+    <title>Browse Cars · UKAutoMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --primary: #0a2540;
+            --accent: #e63946;
+            --accent-dark: #c62a35;
+            --accent-light: rgba(230,57,70,0.09);
+        }
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #f4f6fa; overflow-x: hidden; }
+        .logo-font { font-family: 'Poppins', sans-serif; }
+
+        /* NAV */
+        .sticky-nav { backdrop-filter: blur(16px) saturate(180%); background: rgba(255,255,255,0.88); }
+        .nav-link { position: relative; }
+        .nav-link:after { content:''; position:absolute; width:0; height:2px; bottom:-2px; left:0; background:var(--accent); transition:width .25s ease; }
+        .nav-link:hover:after { width:100%; }
+
+        /* HERO */
+        .hero-section {
+            background: linear-gradient(135deg, #0a2540 0%, #163a5e 50%, #1a4a7a 100%);
+            position: relative; overflow: hidden;
+        }
+        .hero-section::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 70% 40%, rgba(230,57,70,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,255,255,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 48px 48px; pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(230,57,70,0.15); border: 1px solid rgba(230,57,70,0.35);
+            color: #ff8a8f; border-radius: 999px; padding: 6px 18px;
+            font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+        }
+        .hero-title {
+            font-family: 'Poppins', sans-serif; font-weight: 700;
+            font-size: clamp(2.2rem, 5.5vw, 4.2rem); line-height: 1.1; color: #fff;
+        }
+        .hero-title span { color: var(--accent); }
+        .hero-stat {
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 1.25rem; padding: 1.1rem 1.6rem; backdrop-filter: blur(8px);
+            transition: all 0.35s ease; flex: 1; min-width: 110px;
+        }
+        .hero-stat:hover { background: rgba(255,255,255,0.13); transform: translateY(-3px); }
+        .hero-stat .num { font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; }
+        .hero-stat .lbl { font-size: 0.72rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+        .orb { position: absolute; border-radius: 50%; pointer-events: none; animation: floatOrb 8s ease-in-out infinite; }
+        .orb-1 { width:340px; height:340px; background:radial-gradient(circle, rgba(230,57,70,0.12), transparent 70%); top:-80px; right:-60px; animation-duration:9s; }
+        .orb-2 { width:210px; height:210px; background:radial-gradient(circle, rgba(22,58,94,0.4), transparent 70%); bottom:10px; left:-50px; animation-duration:11s; animation-delay:-3s; }
+        .orb-3 { width:140px; height:140px; background:radial-gradient(circle, rgba(255,255,255,0.04), transparent 70%); top:50%; right:20%; animation-duration:7s; animation-delay:-1.5s; }
+        @keyframes floatOrb { 0%,100% { transform:translate(0,0) scale(1); } 50% { transform:translate(20px,-30px) scale(1.07); } }
+        .pulse-dot { width:10px; height:10px; background:#22c55e; border-radius:50%; display:inline-block; position:relative; flex-shrink:0; }
+        .pulse-dot::after { content:''; position:absolute; inset:-4px; border-radius:50%; border:2px solid #22c55e; opacity:0; animation:pulseRing 1.5s ease-out infinite; }
+        @keyframes pulseRing { 0% { opacity:.8; transform:scale(.9); } 100% { opacity:0; transform:scale(2.2); } }
+
+        /* HERO SEARCH */
+        .hero-search {
+            background: rgba(255,255,255,0.10); border: 1.5px solid rgba(255,255,255,0.20);
+            border-radius: 1rem; padding: 0.85rem 1.2rem; color: #fff; font-size: 0.95rem;
+            width: 100%; outline: none; transition: all 0.3s; backdrop-filter: blur(8px);
+        }
+        .hero-search::placeholder { color: rgba(255,255,255,0.45); }
+        .hero-search:focus { border-color: rgba(230,57,70,0.6); background: rgba(255,255,255,0.14); box-shadow: 0 0 0 4px rgba(230,57,70,0.12); }
+
+        /* QUICK PILLS */
+        .qpill {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+            color: rgba(255,255,255,0.8); border-radius: 999px; padding: 6px 16px;
+            font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+        }
+        .qpill:hover, .qpill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+        /* REVEAL */
+        .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .reveal-delay-1 { transition-delay:.1s; } .reveal-delay-2 { transition-delay:.2s; }
+        .reveal-delay-3 { transition-delay:.3s; } .reveal-delay-4 { transition-delay:.4s; }
+
+        /* FEATURE STRIP */
+        .feat-strip { background:#fff; border-bottom: 1px solid rgba(0,0,0,0.06); }
+        .feat-item { display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; padding: 1rem 0; }
+        .feat-icon { width:44px; height:44px; border-radius:1rem; display:flex; align-items:center; justify-content:center; font-size:1.15rem; }
+
+        /* FILTER SIDEBAR */
+        .filter-sidebar {
+            background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 1.75rem;
+            padding: 1.75rem; position: sticky; top: 80px; transition: box-shadow 0.3s;
+        }
+        .filter-sidebar:hover { box-shadow: 0 16px 40px rgba(10,37,64,0.09); }
+        .filter-sidebar details > summary { list-style: none; }
+        .filter-sidebar details summary::-webkit-details-marker { display: none; }
+        .fsec { border-bottom: 1px solid #f1f5f9; padding-bottom: 0.9rem; margin-bottom: 0.9rem; }
+        .fsec:last-of-type { border-bottom: none; margin-bottom: 0; }
+        .fsum { display:flex; justify-content:space-between; align-items:center; cursor:pointer; padding:.35rem 0; font-weight:600; font-size:.85rem; color:#1e293b; }
+        .fchev { transition:transform .25s; font-size:.65rem; color:#94a3b8; }
+        details[open] .fchev { transform:rotate(180deg); }
+        .flabel { display:flex; align-items:center; gap:.55rem; font-size:.82rem; color:#475569; cursor:pointer; padding:.18rem 0; transition:color .2s; }
+        .flabel:hover { color:var(--primary); }
+        .flabel input { accent-color:var(--accent); width:14px; height:14px; cursor:pointer; }
+        .fcount { margin-left:auto; font-size:.72rem; color:#94a3b8; }
+        .finput { width:100%; border:1.5px solid #e2e8f0; border-radius:.85rem; padding:.6rem .9rem; font-size:.82rem; color:#1e293b; background:#f8fafc; outline:none; transition:border-color .25s, box-shadow .25s; }
+        .finput:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(230,57,70,.08); background:#fff; }
+        .btn-apply { width:100%; background:linear-gradient(135deg,#0a2540,#163a5e); color:#fff; border:none; border-radius:1rem; padding:.82rem; font-weight:600; font-size:.88rem; cursor:pointer; transition:all .3s; position:relative; overflow:hidden; margin-top:1.1rem; }
+        .btn-apply::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,var(--accent),#c62a35); opacity:0; transition:opacity .3s; }
+        .btn-apply:hover { transform:translateY(-2px); box-shadow:0 12px 30px rgba(10,37,64,.28); }
+        .btn-apply:hover::before { opacity:1; }
+        .btn-apply span { position:relative; z-index:1; }
+        .btn-reset { width:100%; background:transparent; border:1.5px solid #e2e8f0; border-radius:1rem; padding:.75rem; font-weight:500; font-size:.85rem; cursor:pointer; color:#64748b; transition:all .2s; margin-top:.5rem; }
+        .btn-reset:hover { border-color:var(--accent); color:var(--accent); background:rgba(230,57,70,.04); }
+
+        /* SORT BAR */
+        .sort-bar { background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:1.25rem; padding:.9rem 1.4rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; box-shadow:0 2px 8px rgba(10,37,64,.04); }
+        .view-tog button { width:34px; height:34px; border-radius:.55rem; border:none; cursor:pointer; font-size:.85rem; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+        .view-tog .av { background:var(--primary); color:#fff; }
+        .view-tog button:not(.av) { background:#f1f5f9; color:#64748b; }
+        .view-tog button:not(.av):hover { background:#e2e8f0; }
+        .sort-sel { border:1.5px solid #e2e8f0; background:#f8fafc; border-radius:.75rem; padding:.45rem .9rem; font-size:.82rem; font-weight:500; color:#1e293b; outline:none; cursor:pointer; transition:border-color .2s; }
+        .sort-sel:focus { border-color:var(--accent); }
+
+        /* ACTIVE TAG */
+        .ftag { display:inline-flex; align-items:center; gap:5px; background:rgba(230,57,70,0.08); border:1px solid rgba(230,57,70,0.22); color:var(--accent-dark); padding:3px 11px; border-radius:999px; font-size:.76rem; font-weight:600; cursor:pointer; transition:all .2s; }
+        .ftag:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+        /* CAR CARD */
+        .car-card { background:#fff; border:1px solid rgba(0,0,0,0.06); border-radius:1.5rem; overflow:hidden; cursor:pointer; transition:all .3s cubic-bezier(.22,1,.36,1); position:relative; }
+        .car-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--accent),#ff8a8f); transform:scaleX(0); transform-origin:left; transition:transform .35s; z-index:2; }
+        .car-card:hover::before { transform:scaleX(1); }
+        .car-card:hover { transform:translateY(-8px); box-shadow:0 30px 50px -12px rgba(10,37,64,.15), 0 0 0 1px rgba(230,57,70,.05); }
+        .car-img { width:100%; height:195px; object-fit:cover; display:block; transition:transform .5s ease; }
+        .car-card:hover .car-img { transform:scale(1.04); }
+        .img-wrap { overflow:hidden; position:relative; }
+        .badge-yr { position:absolute; top:10px; right:10px; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); border-radius:.7rem; padding:3px 11px; font-size:.73rem; font-weight:700; color:var(--primary); z-index:1; }
+        .badge-fl { position:absolute; top:10px; left:10px; border-radius:.7rem; padding:3px 9px; font-size:.7rem; font-weight:700; z-index:1; }
+        .f-Petrol { background:rgba(251,191,36,.2); color:#92400e; }
+        .f-Diesel { background:rgba(100,116,139,.15); color:#334155; }
+        .f-Hybrid { background:rgba(34,197,94,.15); color:#166534; }
+        .f-Electric { background:rgba(59,130,246,.15); color:#1e3a8a; }
+        .wish-btn { position:absolute; bottom:10px; right:10px; width:32px; height:32px; background:rgba(255,255,255,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.82rem; cursor:pointer; border:none; transition:all .2s; z-index:2; box-shadow:0 2px 8px rgba(0,0,0,.1); color:#94a3b8; }
+        .wish-btn:hover { background:var(--accent); color:#fff; transform:scale(1.12); }
+        .wish-btn.wact { background:var(--accent); color:#fff; }
+        .cbody { padding:1rem 1.2rem 1.2rem; }
+        .ctitle { font-weight:700; font-size:.95rem; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .cloc { font-size:.73rem; color:#94a3b8; display:flex; align-items:center; gap:3px; margin-top:2px; }
+        .cprice { font-family:'Poppins',sans-serif; font-size:1.5rem; font-weight:700; color:var(--accent); }
+        .cpricemo { font-size:.7rem; color:#94a3b8; font-weight:400; }
+        .cmeta { display:flex; gap:.65rem; margin-top:.8rem; flex-wrap:wrap; }
+        .cmeta-item { display:flex; align-items:center; gap:4px; font-size:.73rem; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; border-radius:.55rem; padding:2px 9px; }
+        .cmeta-item i { font-size:.6rem; color:#94a3b8; }
+        .btn-view { width:100%; background:transparent; border:1.5px solid #e2e8f0; border-radius:.82rem; padding:.58rem; font-size:.8rem; font-weight:600; color:var(--primary); cursor:pointer; transition:all .25s; margin-top:.85rem; display:flex; align-items:center; justify-content:center; gap:5px; }
+        .btn-view:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+        /* LIST VIEW */
+        .list-card { display:flex; flex-direction:row; border-radius:1.2rem; }
+        .list-card .img-wrap { width:210px; flex-shrink:0; }
+        .list-card .car-img { height:100%; }
+        .list-card .cbody { flex:1; display:flex; flex-direction:column; justify-content:space-between; padding:1.2rem 1.4rem; }
+        #browse-grid.lm { grid-template-columns:1fr !important; gap:.85rem; }
+
+        /* PAGINATION */
+        .pg-btn { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:50%; background:#fff; border:1.5px solid #e2e8f0; font-size:.82rem; font-weight:600; cursor:pointer; transition:all .2s; color:#475569; }
+        .pg-btn:hover { border-color:var(--accent); color:var(--accent); }
+        .pg-btn.ap { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+        /* MODAL */
+        .modal-inner { animation:modalPop .3s cubic-bezier(.34,1.56,.64,1); }
+        @keyframes modalPop { from { opacity:0; transform:scale(.94) translateY(20px); } to { opacity:1; transform:scale(1) translateY(0); } }
+
+        /* MOBILE DRAWER */
+        #filter-drawer { display:none; position:fixed; inset:0; z-index:9000; }
+        #filter-drawer.open { display:flex; }
+        .dbg { position:absolute; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(3px); }
+        .dpanel { position:absolute; left:0; top:0; bottom:0; width:min(360px,92vw); background:#fff; padding:1.5rem; overflow-y:auto; animation:slideIn .3s ease; }
+        @keyframes slideIn { from { transform:translateX(-100%); } to { transform:translateX(0); } }
+
+        /* CTA */
+        .cta-card { background:linear-gradient(135deg,#0a2540,#163a5e); border-radius:2rem; position:relative; overflow:hidden; }
+        .cta-card::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size:24px 24px; }
+        .cta-card::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 60% 70% at 80% 50%, rgba(230,57,70,0.18), transparent 65%); pointer-events:none; }
+
+        @media(max-width:768px) {
+            .hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+            .hero-stat { min-width:unset; }
+            #mobile-menu { display:none; }
+            #mobile-menu.open { display:block; }
+        }
+        @media(max-width:520px) {
+            .list-card { flex-direction:column; }
+            .list-card .img-wrap { width:100%; }
+            .list-card .car-img { height:180px; }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900">
+
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 border-b border-gray-200/50 shadow-sm sticky-nav">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-[#0a2540] rounded-xl flex items-center justify-center text-white font-bold logo-font text-xs">UK</div>
+                <span class="logo-font text-xl font-bold text-[#0a2540]">UKAutoMarket</span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="index.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Home</a>
+                <a href="borrow.html" class="nav-link text-[#0a2540] font-bold">Browse Cars</a>
+                <a href="sell.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Sell Your Car</a>
+                <a href="dealer.html" class="nav-link text-gray-600 hover:text-[#0a2540]">For Dealers</a>
+                <a href="about.html" class="nav-link text-gray-600 hover:text-[#0a2540]">About</a>
+                <a href="contact.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="showLoginModal()" class="hidden sm:block px-4 py-2 text-sm font-medium text-gray-600 hover:text-[#0a2540] transition-colors">Login</button>
+                <button class="px-5 py-2 bg-[#0a2540] text-white rounded-xl text-sm font-semibold hover:bg-[#163a5e] transition-colors">Register</button>
+                <button onclick="toggleMob()" class="md:hidden w-9 h-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-600">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden border-t border-gray-100 py-3 space-y-1">
+            <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-50">Home</a>
+            <a href="borrow.html" class="block px-3 py-2.5 rounded-xl text-sm font-bold text-[#0a2540] bg-gray-50">Browse Cars</a>
+            <a href="sell.html" class="block px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-50">Sell Your Car</a>
+            <a href="dealer.html" class="block px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-50">For Dealers</a>
+            <a href="about.html" class="block px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-50">About</a>
+            <a href="contact.html" class="block px-3 py-2.5 rounded-xl text-sm text-gray-600 hover:bg-gray-50">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section py-20 md:py-28">
+    <div class="hero-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="hero-badge reveal mb-6"><span class="pulse-dot"></span><span>247 cars live now &nbsp;·&nbsp; Updated daily</span></div>
+        <h1 class="hero-title reveal reveal-delay-1 mb-5 max-w-3xl">Browse <span>thousands of cars</span><br>across the UK</h1>
+        <p class="reveal reveal-delay-2 text-white/60 text-lg mb-8 max-w-xl">Filter by make, model, price, fuel type and more. Find your perfect car today.</p>
+        <!-- Search -->
+        <div class="reveal reveal-delay-3 max-w-2xl flex gap-3 mb-8">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-white/40 text-sm"></i>
+                <input type="text" id="hero-search" placeholder="Search by make, model or keyword…" class="hero-search pl-10" oninput="heroSearch(this.value)">
+            </div>
+            <button onclick="applyFilters()" class="px-6 py-3 bg-[#e63946] hover:bg-[#c62a35] text-white rounded-xl font-semibold text-sm transition-colors flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-search"></i> Search
+            </button>
+        </div>
+        <!-- Quick Pills -->
+        <div class="reveal reveal-delay-4 flex gap-3 mb-10 overflow-x-auto pb-1 flex-wrap">
+            <span onclick="quickFilter('body','SUV')" class="qpill" id="qp-suv"><i class="fa-solid fa-truck-monster text-xs"></i> SUVs</span>
+            <span onclick="quickFilter('body','Hatchback')" class="qpill" id="qp-hatch"><i class="fa-solid fa-car text-xs"></i> Hatchbacks</span>
+            <span onclick="quickFilter('body','Saloon')" class="qpill" id="qp-sal"><i class="fa-solid fa-car-side text-xs"></i> Saloons</span>
+            <span onclick="quickFilter('fuel','Electric')" class="qpill" id="qp-ev"><i class="fa-solid fa-charging-station text-xs"></i> Electric</span>
+            <span onclick="quickFilter('fuel','Hybrid')" class="qpill" id="qp-hyb"><i class="fa-solid fa-leaf text-xs"></i> Hybrid</span>
+            <span onclick="quickFilter('body','Coupe')" class="qpill" id="qp-coupe"><i class="fa-solid fa-star text-xs"></i> Coupes</span>
+        </div>
+        <!-- Stats -->
+        <div class="hero-stats flex gap-4 reveal flex-wrap">
+            <div class="hero-stat"><div class="num">247</div><div class="lbl">Cars available</div></div>
+            <div class="hero-stat"><div class="num">48</div><div class="lbl">New today</div></div>
+            <div class="hero-stat"><div class="num">£0</div><div class="lbl">Listing fee</div></div>
+            <div class="hero-stat"><div class="num">4.8<span style="font-size:1rem">★</span></div><div class="lbl">Avg rating</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE STRIP -->
+<div class="feat-strip">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-4 py-5">
+        <div class="feat-item reveal"><div class="feat-icon bg-blue-50 text-blue-600"><i class="fa-solid fa-shield-halved"></i></div><span class="text-xs font-semibold text-gray-700">Verified Sellers</span></div>
+        <div class="feat-item reveal reveal-delay-1"><div class="feat-icon bg-green-50 text-green-600"><i class="fa-solid fa-circle-check"></i></div><span class="text-xs font-semibold text-gray-700">Free to Browse</span></div>
+        <div class="feat-item reveal reveal-delay-2"><div class="feat-icon bg-amber-50 text-amber-600"><i class="fa-solid fa-bolt"></i></div><span class="text-xs font-semibold text-gray-700">Instant Enquiry</span></div>
+        <div class="feat-item reveal reveal-delay-3"><div class="feat-icon bg-red-50 text-red-600"><i class="fa-solid fa-heart"></i></div><span class="text-xs font-semibold text-gray-700">Save to Wishlist</span></div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-10">
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 reveal">
+        <div>
+            <h2 class="text-2xl font-bold text-[#0a2540]" id="results-heading">All Cars</h2>
+            <p class="text-gray-400 text-sm mt-0.5" id="result-count">24 cars available</p>
+        </div>
+        <div class="flex gap-2 flex-wrap items-center" id="active-tags"><span class="text-xs text-gray-400 italic">No filters active</span></div>
+    </div>
+    <!-- Mobile Filter Button -->
+    <button onclick="openDrawer()" class="lg:hidden w-full mb-5 flex items-center justify-center gap-2 py-3 border-2 border-dashed border-gray-200 rounded-2xl text-sm font-semibold text-gray-600 hover:border-[#0a2540] hover:text-[#0a2540] transition-all">
+        <i class="fa-solid fa-sliders text-[#e63946]"></i> Filters &amp; Sort
+    </button>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <!-- SIDEBAR -->
+        <aside class="hidden lg:block lg:col-span-1">
+            <div class="filter-sidebar">
+                <div class="flex items-center gap-2 mb-5">
+                    <div class="w-8 h-8 rounded-xl flex items-center justify-center" style="background:var(--accent-light)">
+                        <i class="fa-solid fa-sliders text-[#e63946] text-sm"></i>
+                    </div>
+                    <h3 class="font-bold text-[#0a2540] text-sm">Filter by</h3>
+                </div>
+                <!-- Make -->
+                <div class="fsec">
+                    <details open>
+                        <summary class="fsum"><span><i class="fa-solid fa-car-side text-gray-400 mr-1.5 text-xs"></i>Make</span><i class="fa-solid fa-chevron-down fchev"></i></summary>
+                        <div class="mt-3 space-y-1.5">
+                            <label class="flabel"><input type="checkbox" id="mk-BMW" value="BMW"> BMW <span class="fcount">42</span></label>
+                            <label class="flabel"><input type="checkbox" id="mk-Audi" value="Audi"> Audi <span class="fcount">38</span></label>
+                            <label class="flabel"><input type="checkbox" id="mk-Mercedes" value="Mercedes"> Mercedes <span class="fcount">31</span></label>
+                            <label class="flabel"><input type="checkbox" id="mk-Ford" value="Ford"> Ford <span class="fcount">27</span></label>
+                            <label class="flabel"><input type="checkbox" id="mk-Toyota" value="Toyota"> Toyota <span class="fcount">23</span></label>
+                            <label class="flabel"><input type="checkbox" id="mk-Volkswagen" value="Volkswagen"> Volkswagen <span class="fcount">35</span></label>
+                        </div>
+                    </details>
+                </div>
+                <!-- Price -->
+                <div class="fsec">
+                    <details open>
+                        <summary class="fsum"><span><i class="fa-solid fa-sterling-sign text-gray-400 mr-1.5 text-xs"></i>Price (£)</span><i class="fa-solid fa-chevron-down fchev"></i></summary>
+                        <div class="mt-3 flex gap-2">
+                            <input type="number" placeholder="Min" id="price-min" class="finput w-1/2" value="0">
+                            <input type="number" placeholder="Max" id="price-max" class="finput w-1/2" value="100000">
+                        </div>
+                    </details>
+                </div>
+                <!-- Mileage -->
+                <div class="fsec">
+                    <details open>
+                        <summary class="fsum"><span><i class="fa-solid fa-gauge text-gray-400 mr-1.5 text-xs"></i>Mileage</span><i class="fa-solid fa-chevron-down fchev"></i></summary>
+                        <div class="mt-3 space-y-1.5">
+                            <label class="flabel"><input type="radio" name="mileage" value="20000"> Up to 20,000 mi</label>
+                            <label class="flabel"><input type="radio" name="mileage" value="40000"> 20k – 40,000 mi</label>
+                            <label class="flabel"><input type="radio" name="mileage" value="60000"> 40k – 60,000 mi</label>
+                            <label class="flabel"><input type="radio" name="mileage" value="any" checked> Any mileage</label>
+                        </div>
+                    </details>
+                </div>
+                <!-- Fuel -->
+                <div class="fsec">
+                    <details open>
+                        <summary class="fsum"><span><i class="fa-solid fa-gas-pump text-gray-400 mr-1.5 text-xs"></i>Fuel Type</span><i class="fa-solid fa-chevron-down fchev"></i></summary>
+                        <div class="mt-3 space-y-1.5">
+                            <label class="flabel"><input type="checkbox" id="fuel-Petrol" value="Petrol"><i class="fa-solid fa-circle text-amber-400 text-xs"></i> Petrol</label>
+                            <label class="flabel"><input type="checkbox" id="fuel-Diesel" value="Diesel"><i class="fa-solid fa-circle text-slate-400 text-xs"></i> Diesel</label>
+                            <label class="flabel"><input type="checkbox" id="fuel-Hybrid" value="Hybrid"><i class="fa-solid fa-circle text-green-400 text-xs"></i> Hybrid</label>
+                            <label class="flabel"><input type="checkbox" id="fuel-Electric" value="Electric"><i class="fa-solid fa-circle text-blue-400 text-xs"></i> Electric</label>
+                        </div>
+                    </details>
+                </div>
+                <!-- Transmission -->
+                <div class="fsec">
+                    <details open>
+                        <summary class="fsum"><span><i class="fa-solid fa-gears text-gray-400 mr-1.5 text-xs"></i>Transmission</span><i class="fa-solid fa-chevron-down fchev"></i></summary>
+                        <div class="mt-3 space-y-1.5">
+                            <label class="flabel"><input type="checkbox" id="tr-Automatic" value="Automatic"> Automatic</label>
+                            <label class="flabel"><input type="checkbox" id="tr-Manual" value="Manual"> Manual</label>
+                        </div>
+                    </details>
+                </div>
+                <!-- Body -->
+                <div class="fsec">
+                    <details>
+                        <summary class="fsum"><span><i class="fa-solid fa-car text-gray-400 mr-1.5 text-xs"></i>Body Type</span><i class="fa-solid fa-chevron-down fchev"></i></summary>
+                        <div class="mt-3 space-y-1.5">
+                            <label class="flabel"><input type="checkbox" id="body-Hatchback" value="Hatchback"> Hatchback</label>
+                            <label class="flabel"><input type="checkbox" id="body-Saloon" value="Saloon"> Saloon</label>
+                            <label class="flabel"><input type="checkbox" id="body-SUV" value="SUV"> SUV</label>
+                            <label class="flabel"><input type="checkbox" id="body-Coupe" value="Coupe"> Coupé</label>
+                        </div>
+                    </details>
+                </div>
+                <!-- Location -->
+                <div class="fsec">
+                    <details>
+                        <summary class="fsum"><span><i class="fa-solid fa-location-dot text-gray-400 mr-1.5 text-xs"></i>Location</span><i class="fa-solid fa-chevron-down fchev"></i></summary>
+                        <div class="mt-3">
+                            <input type="text" placeholder="City or postcode" class="finput w-full" id="location-input">
+                        </div>
+                    </details>
+                </div>
+                <button onclick="applyFilters()" class="btn-apply"><span><i class="fa-solid fa-check mr-2"></i>Apply Filters</span></button>
+                <button onclick="resetFilters()" class="btn-reset"><i class="fa-solid fa-rotate-left mr-2"></i>Reset all</button>
+            </div>
+        </aside>
+
+        <!-- RESULTS -->
+        <div class="lg:col-span-3">
+            <!-- Sort bar -->
+            <div class="sort-bar mb-6 reveal">
+                <div class="text-sm">
+                    <span id="showing-count" class="font-semibold text-[#0a2540]">Showing 1–6</span>
+                    <span class="text-gray-400"> of </span>
+                    <span id="total-display" class="font-semibold text-[#0a2540]">24</span>
+                    <span class="text-gray-400"> cars</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="view-tog flex gap-1" id="view-toggle">
+                        <button onclick="setView('grid')" class="av" title="Grid"><i class="fa-solid fa-grip text-xs"></i></button>
+                        <button onclick="setView('list')" title="List"><i class="fa-solid fa-list text-xs"></i></button>
+                    </div>
+                    <select id="sort-select" class="sort-sel" onchange="handleSort(this.value)">
+                        <option value="default">Most recent</option>
+                        <option value="priceAsc">Price: Low → High</option>
+                        <option value="priceDesc">Price: High → Low</option>
+                        <option value="mileageAsc">Mileage: Low first</option>
+                        <option value="yearDesc">Newest first</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Grid -->
+            <div id="browse-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            <!-- Pagination -->
+            <div class="flex justify-center items-center gap-2 mt-12" id="pagination-container"></div>
+        </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="cta-card mt-20 p-10 md:p-14 text-center reveal">
+        <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 bg-[#e63946] text-white rounded-full px-5 py-1.5 text-xs font-bold uppercase tracking-widest mb-5">
+                <i class="fa-solid fa-tag"></i> Sell your car free
+            </div>
+            <h2 class="logo-font text-3xl md:text-4xl font-bold text-white mb-4">Have a car to sell?</h2>
+            <p class="text-white/60 text-lg mb-8 max-w-md mx-auto">List it for free and reach over 250,000 verified buyers across the UK.</p>
+            <a href="sell.html" class="inline-flex items-center gap-3 px-8 py-4 bg-white text-[#0a2540] rounded-2xl font-bold text-sm hover:bg-gray-50 transition-all hover:shadow-xl hover:-translate-y-1">
+                <i class="fa-solid fa-rocket text-[#e63946]"></i> List my car for free
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <!-- Modern logo – matches navbar style (red UK + white AutoMarket) -->
+<a href="./index.html" style="text-decoration:none;">
+    <img src="logo.jpg" 
+         alt="UKAutoMarket" 
+         style="height:54px; width:auto; margin-bottom:16px;">
+</a>          
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <span style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.5rem; color:var(--red); letter-spacing:-0.5px; line-height:1;">UK</span>
+                        <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.35rem; color:white; letter-spacing:-0.4px; line-height:1;">AutoMarket</span>
+                    </div>
+                </a>
+                
+                <p style="color:rgba(255,255,255,0.75); margin:0 0 20px 0; font-size:0.95rem; line-height:1.6;">
+                    Britain's most trusted car marketplace.<br>Connecting buyers and sellers with confidence since 2018.
+                </p>
+
+                <div class="footer-social">
+                    <a class="social-btn" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="borrow.html">Browse Cars</a></li>
+                    <li><a href="sell.html">Sell Your Car</a></li>
+                    <li><a href="dealer.html">For Dealers</a></li>
+                    <li><a href="#">Finance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="borrow.html">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Support</div>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Help Centre</a></li>
+                    <li><a href="contact.html">Safety Tips</a></li>
+                    <li><a href="contact.html">Report a Listing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Location</div>
+                <ul class="footer-links">
+                    <li><a href="#">England</a></li>
+                    <li><a href="#">Scotland</a></li>
+                    <li><a href="#">Wales</a></li>
+                    <li><a href="#">N. Ireland</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="footer-bottom-left">© 2026 UKAutoMarket Ltd. All rights reserved. Registered in England & Wales.</span>
+            <div class="footer-bottom-right">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Modern Slavery</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- MOBILE DRAWER -->
+<div id="filter-drawer">
+    <div class="dbg" onclick="closeDrawer()"></div>
+    <div class="dpanel">
+        <div class="flex items-center justify-between mb-5">
+            <h3 class="font-bold text-[#0a2540]"><i class="fa-solid fa-sliders text-[#e63946] mr-2"></i>Filters</h3>
+            <button onclick="closeDrawer()" class="w-8 h-8 flex items-center justify-center rounded-xl bg-gray-100 text-gray-500 hover:bg-gray-200"><i class="fa-solid fa-xmark text-sm"></i></button>
+        </div>
+        <div class="fsec"><p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Make</p><div class="space-y-1.5"><label class="flabel"><input type="checkbox" class="mk-mob" value="BMW"> BMW</label><label class="flabel"><input type="checkbox" class="mk-mob" value="Audi"> Audi</label><label class="flabel"><input type="checkbox" class="mk-mob" value="Mercedes"> Mercedes</label><label class="flabel"><input type="checkbox" class="mk-mob" value="Ford"> Ford</label><label class="flabel"><input type="checkbox" class="mk-mob" value="Toyota"> Toyota</label><label class="flabel"><input type="checkbox" class="mk-mob" value="Volkswagen"> Volkswagen</label></div></div>
+        <div class="fsec"><p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Price (£)</p><div class="flex gap-2"><input type="number" placeholder="Min" id="mob-price-min" class="finput w-1/2" value="0"><input type="number" placeholder="Max" id="mob-price-max" class="finput w-1/2" value="100000"></div></div>
+        <div class="fsec"><p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Fuel</p><div class="space-y-1.5"><label class="flabel"><input type="checkbox" class="fuel-mob" value="Petrol"> Petrol</label><label class="flabel"><input type="checkbox" class="fuel-mob" value="Diesel"> Diesel</label><label class="flabel"><input type="checkbox" class="fuel-mob" value="Hybrid"> Hybrid</label><label class="flabel"><input type="checkbox" class="fuel-mob" value="Electric"> Electric</label></div></div>
+        <div class="fsec"><p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Transmission</p><div class="space-y-1.5"><label class="flabel"><input type="checkbox" class="tr-mob" value="Automatic"> Automatic</label><label class="flabel"><input type="checkbox" class="tr-mob" value="Manual"> Manual</label></div></div>
+        <button onclick="applyMobFilters()" class="btn-apply"><span>Apply Filters</span></button>
+        <button onclick="resetFilters();closeDrawer();" class="btn-reset">Reset all</button>
+    </div>
+</div>
+
+<!-- CAR DETAIL MODAL -->
+<div onclick="if(event.target.id==='modal-backdrop')closeModal()" id="modal-backdrop" class="hidden fixed inset-0 bg-black/70 z-[9999] items-center justify-center p-4">
+    <div class="modal-inner bg-white max-w-5xl w-full rounded-3xl overflow-hidden max-h-[92vh] overflow-y-auto">
+        <div class="flex flex-col md:flex-row">
+            <div class="md:w-5/12 bg-gray-900 relative min-h-[260px]">
+                <div id="modal-image" class="absolute inset-0 bg-cover bg-center"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 bg-black/60 hover:bg-black text-white rounded-xl flex items-center justify-center text-sm transition-colors z-10"><i class="fa-solid fa-xmark"></i></button>
+                <div id="modal-fuel-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-xl text-xs font-bold z-10"></div>
+            </div>
+            <div class="flex-1 p-8 md:p-10">
+                <div class="flex items-start justify-between gap-3 mb-1">
+                    <div id="modal-title" class="text-2xl font-bold text-[#0a2540]"></div>
+                    <div id="modal-year" class="text-sm font-semibold bg-gray-100 px-3 py-1 rounded-xl text-gray-600 shrink-0"></div>
+                </div>
+                <div id="modal-price" class="text-4xl font-bold text-[#e63946] mt-1 logo-font"></div>
+                <div class="text-xs text-gray-400 mt-0.5 mb-6" id="modal-mo"></div>
+                <div class="grid grid-cols-3 gap-4 py-5 border-y border-gray-100">
+                    <div class="text-center"><i class="fa-solid fa-gauge text-[#e63946] mb-1"></i><div class="text-xs text-gray-400">Mileage</div><div id="modal-mileage" class="font-semibold text-sm text-[#0a2540] mt-0.5"></div></div>
+                    <div class="text-center"><i class="fa-solid fa-gas-pump text-[#e63946] mb-1"></i><div class="text-xs text-gray-400">Fuel</div><div id="modal-fuel" class="font-semibold text-sm text-[#0a2540] mt-0.5"></div></div>
+                    <div class="text-center"><i class="fa-solid fa-gears text-[#e63946] mb-1"></i><div class="text-xs text-gray-400">Gearbox</div><div id="modal-trans" class="font-semibold text-sm text-[#0a2540] mt-0.5"></div></div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 mt-5">
+                    <div class="bg-gray-50 rounded-xl p-3"><div class="text-xs text-gray-400 mb-0.5"><i class="fa-solid fa-location-dot mr-1 text-[#e63946]"></i>Location</div><div id="modal-location" class="font-semibold text-sm text-[#0a2540]"></div></div>
+                    <div class="bg-gray-50 rounded-xl p-3"><div class="text-xs text-gray-400 mb-0.5"><i class="fa-solid fa-car mr-1 text-[#e63946]"></i>Body</div><div id="modal-body" class="font-semibold text-sm text-[#0a2540]"></div></div>
+                </div>
+                <p class="mt-5 text-sm text-gray-500 leading-relaxed">Beautifully maintained example with full service history, two careful owners, and HPI clear. Ready to drive away today.</p>
+                <div class="flex gap-3 mt-7">
+                    <button onclick="contactSeller()" class="flex-1 py-3.5 bg-[#0a2540] hover:bg-[#163a5e] text-white font-semibold rounded-2xl text-sm transition-colors flex items-center justify-center gap-2"><i class="fa-solid fa-comment-dots"></i> Contact Seller</button>
+                    <button onclick="addToWishlistFromModal()" id="modal-wish-btn" class="px-5 py-3.5 border-2 border-gray-200 hover:border-[#e63946] rounded-2xl text-sm font-semibold text-gray-600 hover:text-[#e63946] transition-all flex items-center gap-2"><i class="fa-solid fa-heart"></i> Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div onclick="if(event.target.id==='login-backdrop')hideLoginModal()" id="login-backdrop" class="hidden fixed inset-0 bg-black/70 z-[9999] items-center justify-center p-4">
+    <div class="modal-inner bg-white w-full max-w-md rounded-3xl p-8">
+        <div class="flex items-center justify-between mb-6"><h3 class="text-xl font-bold text-[#0a2540]">Welcome back</h3><button onclick="hideLoginModal()" class="w-8 h-8 flex items-center justify-center rounded-xl bg-gray-100 text-gray-500 hover:bg-gray-200 text-sm"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="relative mb-4"><i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i><input type="email" placeholder="Email address" id="login-email" class="w-full border border-gray-200 rounded-2xl pl-10 pr-4 py-3.5 text-sm focus:border-[#e63946] outline-none transition-all"></div>
+        <div class="relative mb-4"><i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i><input type="password" placeholder="Password" id="login-pass" class="w-full border border-gray-200 rounded-2xl pl-10 pr-4 py-3.5 text-sm focus:border-[#e63946] outline-none transition-all"></div>
+        <div class="flex justify-between text-xs mb-6"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-[#e63946]"> Remember me</label><a href="#" class="text-[#e63946] hover:underline">Forgot password?</a></div>
+        <button onclick="fakeLogin()" class="w-full py-3.5 bg-[#0a2540] hover:bg-[#163a5e] text-white rounded-2xl font-semibold text-sm transition-colors flex items-center justify-center gap-2"><i class="fa-solid fa-right-to-bracket"></i> Log in</button>
+        <p class="text-center text-xs text-gray-400 mt-5">Don't have an account? <a href="#" class="text-[#0a2540] font-semibold hover:underline">Register free</a></p>
+    </div>
+</div>
+<!-- Go to Top Button -->
+<button id="go-to-top" title="Back to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script>
+const cars = [
+    {id:1,make:"BMW",model:"320i M Sport",year:2023,price:28950,mileage:12400,fuel:"Petrol",trans:"Automatic",location:"London",body:"Saloon",image:"https://www.bmw-special-sales.com/content/dam/bmw/marketBMWCOM/bmw-special-sales_com/common/protection/7-protection/bmw-css-7-series-protection-ms-new-standard.jpg"},
+    {id:2,make:"Audi",model:"A4 40 TFSI",year:2022,price:26500,mileage:18300,fuel:"Petrol",trans:"Automatic",location:"Manchester",body:"Saloon",image:"https://www.europeanprestige.co.uk/blobs/stock/331/images/ed9cf631-4310-4a47-a279-c1b94a855a63/hi4a0613.jpg?width=2000&height=1333"},
+    {id:3,make:"Mercedes",model:"C200 AMG Line",year:2024,price:34990,mileage:3200,fuel:"Petrol",trans:"Automatic",location:"Birmingham",body:"Saloon",image:"https://paultan.org/image/2025/09/Mercedes-Benz-C200-AMG-Line-Malaysia-W206-official-Sep-2025-1-e1757487647284.jpg"},
+    {id:4,make:"Ford",model:"Mustang 5.0 V8",year:2021,price:42950,mileage:9800,fuel:"Petrol",trans:"Manual",location:"Leeds",body:"Coupe",image:"https://iris.carsalesportal.co.za/cdn/lazarus-motor-group/posts/202411/New-Ford-Mustang-GT-Redefines-Driving-Freedom-with-Immersive-Digital-Cockpit-Advanced-5-0L-V8-Engine-and-Bold-Style-1.jpg"},
+    {id:5,make:"Toyota",model:"Yaris Hybrid",year:2023,price:18950,mileage:6700,fuel:"Hybrid",trans:"Automatic",location:"Bristol",body:"Hatchback",image:"https://global.toyota/pages/news/images/2020/08/31/0001/001.jpg"},
+    {id:6,make:"Volkswagen",model:"Golf GTI",year:2022,price:24950,mileage:15600,fuel:"Petrol",trans:"Manual",location:"Glasgow",body:"Hatchback",image:"https://images.hgmsites.net/lrg/2025-volkswagen-jetta-autobahn-manual-angular-front-exterior-view_100959788_l.webp"},
+    {id:7,make:"BMW",model:"X5 xDrive40i",year:2024,price:68900,mileage:4500,fuel:"Petrol",trans:"Automatic",location:"Edinburgh",body:"SUV",image:"https://cdn.motor1.com/images/mgl/vXen4/s1/2019-bmw-x5-xdrive40i.webp"},
+    {id:8,make:"Audi",model:"Q5 Sportback",year:2023,price:52800,mileage:7100,fuel:"Diesel",trans:"Automatic",location:"Liverpool",body:"SUV",image:"https://www.europeanprestige.co.uk/blobs/stock/331/images/ed9cf631-4310-4a47-a279-c1b94a855a63/hi4a0613.jpg?width=2000&height=1333"},
+    {id:9,make:"Mercedes",model:"EQA 250",year:2024,price:41500,mileage:2100,fuel:"Electric",trans:"Automatic",location:"Oxford",body:"SUV",image:"https://paultan.org/image/2025/09/Mercedes-Benz-C200-AMG-Line-Malaysia-W206-official-Sep-2025-1-e1757487647284.jpg"},
+    {id:10,make:"Ford",model:"Fiesta ST",year:2020,price:16750,mileage:28500,fuel:"Petrol",trans:"Manual",location:"Cardiff",body:"Hatchback",image:"https://iris.carsalesportal.co.za/cdn/lazarus-motor-group/posts/202411/New-Ford-Mustang-GT-Redefines-Driving-Freedom-with-Immersive-Digital-Cockpit-Advanced-5-0L-V8-Engine-and-Bold-Style-1.jpg"},
+    {id:11,make:"Toyota",model:"RAV4 PHEV",year:2023,price:44950,mileage:5600,fuel:"Hybrid",trans:"Automatic",location:"Southampton",body:"SUV",image:"https://global.toyota/pages/news/images/2020/08/31/0001/001.jpg"},
+    {id:12,make:"Volkswagen",model:"ID.3 Pro",year:2023,price:33500,mileage:8300,fuel:"Electric",trans:"Automatic",location:"Belfast",body:"Hatchback",image:"https://cdn.motor1.com/images/mgl/vXen4/s1/2019-bmw-x5-xdrive40i.webp"},
+    {id:13,make:"BMW",model:"M3 Competition",year:2023,price:87500,mileage:6200,fuel:"Petrol",trans:"Automatic",location:"London",body:"Saloon",image:"https://www.bmw-special-sales.com/content/dam/bmw/marketBMWCOM/bmw-special-sales_com/common/protection/7-protection/bmw-css-7-series-protection-ms-new-standard.jpg"},
+    {id:14,make:"Audi",model:"e-tron GT",year:2024,price:94200,mileage:1800,fuel:"Electric",trans:"Automatic",location:"Manchester",body:"Saloon",image:"https://www.europeanprestige.co.uk/blobs/stock/331/images/ed9cf631-4310-4a47-a279-c1b94a855a63/hi4a0613.jpg?width=2000&height=1333"},
+    {id:15,make:"Mercedes",model:"GLE 400d",year:2022,price:61800,mileage:14000,fuel:"Diesel",trans:"Automatic",location:"Birmingham",body:"SUV",image:"https://paultan.org/image/2025/09/Mercedes-Benz-C200-AMG-Line-Malaysia-W206-official-Sep-2025-1-e1757487647284.jpg"},
+    {id:16,make:"Ford",model:"Puma ST",year:2023,price:29500,mileage:9200,fuel:"Petrol",trans:"Manual",location:"Leeds",body:"SUV",image:"https://iris.carsalesportal.co.za/cdn/lazarus-motor-group/posts/202411/New-Ford-Mustang-GT-Redefines-Driving-Freedom-with-Immersive-Digital-Cockpit-Advanced-5-0L-V8-Engine-and-Bold-Style-1.jpg"},
+    {id:17,make:"Toyota",model:"GR86",year:2023,price:32900,mileage:4100,fuel:"Petrol",trans:"Manual",location:"Bristol",body:"Coupe",image:"https://global.toyota/pages/news/images/2020/08/31/0001/001.jpg"},
+    {id:18,make:"Volkswagen",model:"Tiguan R-Line",year:2022,price:38400,mileage:11200,fuel:"Diesel",trans:"Automatic",location:"Glasgow",body:"SUV",image:"https://images.hgmsites.net/lrg/2025-volkswagen-jetta-autobahn-manual-angular-front-exterior-view_100959788_l.webp"},
+    {id:19,make:"BMW",model:"iX3",year:2024,price:55900,mileage:3400,fuel:"Electric",trans:"Automatic",location:"Edinburgh",body:"SUV",image:"https://www.bmw-special-sales.com/content/dam/bmw/marketBMWCOM/bmw-special-sales_com/common/protection/7-protection/bmw-css-7-series-protection-ms-new-standard.jpg"},
+    {id:20,make:"Audi",model:"TT Roadster",year:2021,price:31200,mileage:22000,fuel:"Petrol",trans:"Automatic",location:"Liverpool",body:"Coupe",image:"https://www.europeanprestige.co.uk/blobs/stock/331/images/ed9cf631-4310-4a47-a279-c1b94a855a63/hi4a0613.jpg?width=2000&height=1333"},
+    {id:21,make:"Mercedes",model:"A200 AMG",year:2023,price:29800,mileage:8700,fuel:"Petrol",trans:"Automatic",location:"Oxford",body:"Hatchback",image:"https://paultan.org/image/2025/09/Mercedes-Benz-C200-AMG-Line-Malaysia-W206-official-Sep-2025-1-e1757487647284.jpg"},
+    {id:22,make:"Ford",model:"Kuga PHEV",year:2024,price:36500,mileage:4300,fuel:"Hybrid",trans:"Automatic",location:"Cardiff",body:"SUV",image:"https://iris.carsalesportal.co.za/cdn/lazarus-motor-group/posts/202411/New-Ford-Mustang-GT-Redefines-Driving-Freedom-with-Immersive-Digital-Cockpit-Advanced-5-0L-V8-Engine-and-Bold-Style-1.jpg"},
+    {id:23,make:"Toyota",model:"bZ4X",year:2024,price:44800,mileage:2900,fuel:"Electric",trans:"Automatic",location:"Southampton",body:"SUV",image:"https://global.toyota/pages/news/images/2020/08/31/0001/001.jpg"},
+    {id:24,make:"Volkswagen",model:"Polo GTI",year:2023,price:22450,mileage:7800,fuel:"Petrol",trans:"Automatic",location:"Belfast",body:"Hatchback",image:"https://images.hgmsites.net/lrg/2025-volkswagen-jetta-autobahn-manual-angular-front-exterior-view_100959788_l.webp"}
+];
+
+let wishlist=[],currentCar=null,filteredCars=[...cars],currentPage=1,currentView='grid';
+const PER=6;
+let qfs={body:null,fuel:null},heroQ='';
+
+function renderCars(){
+    const g=document.getElementById('browse-grid');
+    const s=(currentPage-1)*PER, e=s+PER, pg=filteredCars.slice(s,e);
+    g.innerHTML='';
+    if(currentView==='list') g.classList.add('lm'); else g.classList.remove('lm');
+    if(!pg.length){
+        g.innerHTML=`<div class="col-span-full text-center py-20 bg-white rounded-3xl border border-gray-100"><div class="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-car-side text-3xl text-gray-300"></i></div><p class="text-lg font-semibold text-gray-400 mb-2">No cars match your filters</p><button onclick="resetFilters()" class="text-sm text-[#e63946] hover:underline font-medium">Clear all filters</button></div>`;
+    } else {
+        pg.forEach((c,i)=>{
+            const lc=currentView==='list'?'list-card':'';
+            const iw=wishlist.includes(c.id);
+            g.innerHTML+=`<div onclick="showDetail(${c.id})" class="car-card ${lc}"><div class="img-wrap"><img src="${c.image}" class="car-img" alt="${c.make} ${c.model}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=600'"><span class="badge-yr">${c.year}</span><span class="badge-fl f-${c.fuel}">${c.fuel}</span><button onclick="event.stopPropagation();toggleWish(${c.id})" class="wish-btn${iw?' wact':''}" id="wish-${c.id}"><i class="fa-${iw?'solid':'regular'} fa-heart"></i></button></div><div class="cbody"><div class="flex justify-between items-start gap-2"><div style="overflow:hidden"><div class="ctitle">${c.make} ${c.model}</div><div class="cloc"><i class="fa-solid fa-location-dot text-[#e63946]"></i>${c.location}</div></div><div class="text-right shrink-0"><div class="cprice">£${c.price.toLocaleString()}</div><div class="cpricemo">~£${Math.round(c.price/48).toLocaleString()}/mo</div></div></div><div class="cmeta"><div class="cmeta-item"><i class="fa-solid fa-gauge"></i>${c.mileage.toLocaleString()} mi</div><div class="cmeta-item"><i class="fa-solid fa-gears"></i>${c.trans}</div><div class="cmeta-item"><i class="fa-solid fa-car"></i>${c.body}</div></div><button class="btn-view"><i class="fa-solid fa-eye text-xs"></i>View Details</button></div></div>`;
+        });
+    }
+    document.getElementById('total-display').innerText=filteredCars.length;
+    document.getElementById('result-count').innerText=filteredCars.length+' cars available';
+    document.getElementById('showing-count').innerText=`Showing ${Math.min(s+1,filteredCars.length)}–${Math.min(e,filteredCars.length)}`;
+    renderPg(); updateTags();
+    g.querySelectorAll('.car-card').forEach((el,i)=>{
+        el.style.opacity='0'; el.style.transform='translateY(18px)';
+        setTimeout(()=>{ el.style.transition='opacity .4s ease,transform .4s ease'; el.style.opacity='1'; el.style.transform='translateY(0)'; },i*55);
+    });
+}
+
+function renderPg(){
+    const t=Math.ceil(filteredCars.length/PER), pg=document.getElementById('pagination-container');
+    if(t<=1){pg.innerHTML='';return;}
+    let h=`<button class="pg-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled style="opacity:.4;pointer-events:none"':''}><i class="fa-solid fa-chevron-left text-xs"></i></button>`;
+    for(let i=1;i<=t;i++){
+        if(i===1||i===t||(i>=currentPage-1&&i<=currentPage+1)) h+=`<button class="pg-btn${i===currentPage?' ap':''}" onclick="goPage(${i})">${i}</button>`;
+        else if(i===currentPage-2||i===currentPage+2) h+=`<span class="text-gray-400 px-1">…</span>`;
+    }
+    h+=`<button class="pg-btn" onclick="goPage(${currentPage+1})" ${currentPage===t?'disabled style="opacity:.4;pointer-events:none"':''}><i class="fa-solid fa-chevron-right text-xs"></i></button>`;
+    pg.innerHTML=h;
+}
+
+function goPage(n){const t=Math.ceil(filteredCars.length/PER);if(n<1||n>t)return;currentPage=n;renderCars();document.querySelector('.lg\\:col-span-3')?.scrollIntoView({behavior:'smooth',block:'start'});}
+
+function applyFilters(){
+    const mk=[...document.querySelectorAll('[id^="mk-"]:checked')].map(e=>e.value);
+    const fu=[...document.querySelectorAll('[id^="fuel-"]:checked')].map(e=>e.value);
+    const tr=[...document.querySelectorAll('[id^="tr-"]:checked')].map(e=>e.value);
+    const bo=[...document.querySelectorAll('[id^="body-"]:checked')].map(e=>e.value);
+    const mn=parseInt(document.getElementById('price-min')?.value)||0;
+    const mx=parseInt(document.getElementById('price-max')?.value)||9999999;
+    const mi=document.querySelector('input[name="mileage"]:checked')?.value;
+    const lc=document.getElementById('location-input')?.value?.toLowerCase()||'';
+    const q=heroQ.toLowerCase();
+    filteredCars=cars.filter(c=>{
+        if(mk.length&&!mk.includes(c.make))return false;
+        if(fu.length&&!fu.includes(c.fuel))return false;
+        if(tr.length&&!tr.includes(c.trans))return false;
+        if(bo.length&&!bo.includes(c.body))return false;
+        if(c.price<mn||c.price>mx)return false;
+        if(mi&&mi!=='any'&&c.mileage>parseInt(mi))return false;
+        if(lc&&!c.location.toLowerCase().includes(lc))return false;
+        if(q&&!(c.make+' '+c.model).toLowerCase().includes(q))return false;
+        if(qfs.body&&c.body!==qfs.body)return false;
+        if(qfs.fuel&&c.fuel!==qfs.fuel)return false;
+        return true;
+    });
+    currentPage=1; renderCars();
+}
+
+function applyMobFilters(){
+    const mk=[...document.querySelectorAll('.mk-mob:checked')].map(e=>e.value);
+    const fu=[...document.querySelectorAll('.fuel-mob:checked')].map(e=>e.value);
+    const tr=[...document.querySelectorAll('.tr-mob:checked')].map(e=>e.value);
+    const mn=parseInt(document.getElementById('mob-price-min')?.value)||0;
+    const mx=parseInt(document.getElementById('mob-price-max')?.value)||9999999;
+    filteredCars=cars.filter(c=>{
+        if(mk.length&&!mk.includes(c.make))return false;
+        if(fu.length&&!fu.includes(c.fuel))return false;
+        if(tr.length&&!tr.includes(c.trans))return false;
+        if(c.price<mn||c.price>mx)return false;
+        return true;
+    });
+    currentPage=1; renderCars(); closeDrawer();
+}
+
+function resetFilters(){
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb=>cb.checked=false);
+    document.querySelectorAll('.mk-mob,.fuel-mob,.tr-mob').forEach(cb=>cb.checked=false);
+    const dr=document.querySelector('input[name="mileage"][value="any"]'); if(dr) dr.checked=true;
+    ['price-min','mob-price-min'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=0;});
+    ['price-max','mob-price-max'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=100000;});
+    const li=document.getElementById('location-input'); if(li) li.value='';
+    const hs=document.getElementById('hero-search'); if(hs) hs.value='';
+    heroQ=''; qfs={body:null,fuel:null};
+    document.querySelectorAll('.qpill').forEach(p=>p.classList.remove('active'));
+    filteredCars=[...cars]; currentPage=1; renderCars();
+}
+
+function heroSearch(v){heroQ=v;applyFilters();}
+
+function quickFilter(type,val){
+    if(qfs[type]===val){qfs[type]=null;}else{qfs[type]=val;}
+    document.querySelectorAll('.qpill').forEach(p=>{
+        const t=p.textContent.trim();
+        const bodyVals=['SUVs','Hatchbacks','Saloons','Coupes'];
+        const fuelVals=['Electric','Hybrid'];
+        if(type==='body'){if(bodyVals.some(v=>t.includes(v))) p.classList.remove('active');}
+        else{if(fuelVals.some(v=>t.includes(v))) p.classList.remove('active');}
+        if(t.includes(val)&&qfs[type]===val) p.classList.add('active');
+    });
+    applyFilters();
+}
+
+function updateTags(){
+    const el=document.getElementById('active-tags');
+    const mk=[...document.querySelectorAll('[id^="mk-"]:checked')].map(e=>e.value);
+    const fu=[...document.querySelectorAll('[id^="fuel-"]:checked')].map(e=>e.value);
+    const tr=[...document.querySelectorAll('[id^="tr-"]:checked')].map(e=>e.value);
+    const all=[...mk,...fu,...tr];
+    if(qfs.body) all.push(qfs.body);
+    if(qfs.fuel) all.push(qfs.fuel);
+    if(heroQ) all.push(`"${heroQ}"`);
+    if(!all.length){el.innerHTML='<span class="text-xs text-gray-400 italic">No filters active</span>';return;}
+    el.innerHTML=all.map(t=>`<span class="ftag" onclick="removeTag('${t}')">${t} <i class="fa-solid fa-xmark text-xs"></i></span>`).join('');
+}
+
+function removeTag(val){
+    document.querySelectorAll(`input[value="${val}"]`).forEach(e=>e.checked=false);
+    const clean=val.replace(/"/g,'');
+    if(heroQ.includes(clean)){heroQ='';const hs=document.getElementById('hero-search');if(hs)hs.value='';}
+    if(qfs.body===val){qfs.body=null;}
+    if(qfs.fuel===val){qfs.fuel=null;}
+    document.querySelectorAll('.qpill').forEach(p=>{if(p.textContent.trim().includes(val))p.classList.remove('active');});
+    applyFilters();
+}
+
+function handleSort(v){
+    if(v==='priceAsc') filteredCars.sort((a,b)=>a.price-b.price);
+    else if(v==='priceDesc') filteredCars.sort((a,b)=>b.price-a.price);
+    else if(v==='mileageAsc') filteredCars.sort((a,b)=>a.mileage-b.mileage);
+    else if(v==='yearDesc') filteredCars.sort((a,b)=>b.year-a.year);
+    else filteredCars.sort((a,b)=>b.id-a.id);
+    currentPage=1; renderCars();
+}
+
+function setView(v){
+    currentView=v;
+    const btns=document.querySelectorAll('#view-toggle button');
+    btns.forEach(b=>b.classList.remove('av'));
+    btns[v==='grid'?0:1].classList.add('av');
+    renderCars();
+}
+
+function toggleWish(id){
+    wishlist=wishlist.includes(id)?wishlist.filter(w=>w!==id):[...wishlist,id];
+    const btn=document.getElementById(`wish-${id}`);
+    if(btn){const a=wishlist.includes(id);btn.classList.toggle('wact',a);btn.innerHTML=`<i class="fa-${a?'solid':'regular'} fa-heart"></i>`;}
+}
+
+function showDetail(id){
+    currentCar=cars.find(c=>c.id===id);if(!currentCar)return;
+    document.getElementById('modal-image').style.backgroundImage=`url('${currentCar.image}')`;
+    document.getElementById('modal-title').innerText=`${currentCar.make} ${currentCar.model}`;
+    document.getElementById('modal-year').innerText=currentCar.year;
+    document.getElementById('modal-price').innerText=`£${currentCar.price.toLocaleString()}`;
+    document.getElementById('modal-mo').innerText=`~£${Math.round(currentCar.price/48).toLocaleString()}/month`;
+    document.getElementById('modal-mileage').innerText=currentCar.mileage.toLocaleString()+' mi';
+    document.getElementById('modal-fuel').innerText=currentCar.fuel;
+    document.getElementById('modal-trans').innerText=currentCar.trans;
+    document.getElementById('modal-location').innerText=currentCar.location;
+    document.getElementById('modal-body').innerText=currentCar.body;
+    const fb=document.getElementById('modal-fuel-badge');
+    const cls={Petrol:'bg-amber-100 text-amber-800',Diesel:'bg-slate-100 text-slate-700',Hybrid:'bg-green-100 text-green-800',Electric:'bg-blue-100 text-blue-800'};
+    fb.className=`absolute bottom-4 left-4 px-3 py-1 rounded-xl text-xs font-bold z-10 ${cls[currentCar.fuel]||''}`;
+    fb.innerText=currentCar.fuel;
+    const bd=document.getElementById('modal-backdrop');
+    bd.classList.remove('hidden'); bd.classList.add('flex');
+}
+function closeModal(){const m=document.getElementById('modal-backdrop');m.classList.add('hidden');m.classList.remove('flex');}
+function addToWishlistFromModal(){if(currentCar)toggleWish(currentCar.id);}
+function contactSeller(){alert('✅ Message sent to seller!\n\nThey will respond within 1 hour.');closeModal();}
+
+function showLoginModal(){const m=document.getElementById('login-backdrop');m.classList.remove('hidden');m.classList.add('flex');}
+function hideLoginModal(){const m=document.getElementById('login-backdrop');m.classList.add('hidden');m.classList.remove('flex');}
+function fakeLogin(){const e=document.getElementById('login-email')?.value;if(e){alert(`✅ Logged in as ${e}`);hideLoginModal();}else alert('Please enter your email');}
+
+function toggleMob(){document.getElementById('mobile-menu').classList.toggle('open');}
+function openDrawer(){document.getElementById('filter-drawer').classList.add('open');document.body.style.overflow='hidden';}
+function closeDrawer(){document.getElementById('filter-drawer').classList.remove('open');document.body.style.overflow='';}
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Hero immediate
+document.querySelectorAll('.hero-section .reveal').forEach((el,i)=>setTimeout(()=>el.classList.add('visible'),80+i*100));
+
+document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+        if(!document.getElementById('modal-backdrop').classList.contains('hidden'))closeModal();
+        else if(!document.getElementById('login-backdrop').classList.contains('hidden'))hideLoginModal();
+        else if(document.getElementById('filter-drawer').classList.contains('open'))closeDrawer();
+    }
+});
+
+window.onload=function(){
+    renderCars();
+    setTimeout(()=>document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el)),200);
+};
+
+    // Go to Top Button
+const goToTopBtn = document.getElementById('go-to-top');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {  // Show after scrolling 400px
+        goToTopBtn.classList.add('visible');
+    } else {
+        goToTopBtn.classList.remove('visible');
+    }
+}, { passive: true });
+
+goToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+</script>
+</body>
+</html>

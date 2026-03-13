@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact UKAutoMarket – get support, speak to our team, or find our offices. We're here to help 7 days a week.">
+    <title>Contact Us · UKAutoMarket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --primary: #0a2540;
+            --accent: #e63946;
+            --accent-light: rgba(230,57,70,0.10);
+            --glass: rgba(255,255,255,0.7);
+        }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #f4f6fa; overflow-x: hidden; }
+        .logo-font { font-family: 'Poppins', sans-serif; }
+
+        /* ── NAV ── */
+        .sticky-nav { backdrop-filter: blur(16px) saturate(180%); background: rgba(255,255,255,0.88); }
+        .nav-link { position: relative; }
+        .nav-link:after { content:''; position:absolute; width:0; height:2px; bottom:-2px; left:0; background:var(--accent); transition:width .25s ease; }
+        .nav-link:hover:after { width:100%; }
+
+        /* ── HERO ── */
+        .hero-section {
+            background: linear-gradient(135deg, #0a2540 0%, #163a5e 50%, #1a4a7a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 60% at 70% 40%, rgba(230,57,70,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,255,255,0.05) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(230,57,70,0.15);
+            border: 1px solid rgba(230,57,70,0.35);
+            color: #ff8a8f;
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            color: #ffffff;
+        }
+        .hero-title span { color: var(--accent); }
+        .hero-stat {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 1.25rem;
+            padding: 1.25rem 1.75rem;
+            backdrop-filter: blur(8px);
+            transition: all 0.35s ease;
+        }
+        .hero-stat:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+        .hero-stat .num { font-family: 'Poppins', sans-serif; font-size: 1.75rem; font-weight: 700; color: #fff; }
+        .hero-stat .lbl { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+        /* floating orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatOrb 8s ease-in-out infinite;
+        }
+        .orb-1 { width:320px; height:320px; background:radial-gradient(circle, rgba(230,57,70,0.12), transparent 70%); top:-80px; right:-60px; animation-duration: 9s; }
+        .orb-2 { width:200px; height:200px; background:radial-gradient(circle, rgba(22,58,94,0.4), transparent 70%); bottom:20px; left:-40px; animation-duration: 11s; animation-delay: -3s; }
+        @keyframes floatOrb {
+            0%,100% { transform: translate(0,0) scale(1); }
+            50% { transform: translate(20px,-30px) scale(1.07); }
+        }
+
+        /* scroll-in animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ── CONTACT CARDS ── */
+        .ccard {
+            background: #ffffff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 1.75rem;
+            padding: 2rem 1.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .ccard::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #ff8a8f);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .ccard:hover::before { transform: scaleX(1); }
+        .ccard:hover { transform: translateY(-10px); box-shadow: 0 28px 50px -12px rgba(10,37,64,0.18), 0 0 0 1px rgba(230,57,70,0.08); }
+        .ccard-icon {
+            width: 3.5rem; height: 3.5rem;
+            background: var(--accent-light);
+            border-radius: 1rem;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            transition: all 0.35s ease;
+        }
+        .ccard:hover .ccard-icon { background: var(--accent); transform: scale(1.1) rotate(-5deg); }
+        .ccard:hover .ccard-icon .emoji { filter: brightness(10); }
+
+        /* ── FORM SECTION ── */
+        .form-section { background: #e2b2b2; }
+        .form-label { font-size: 0.8rem; font-weight: 600; color: #64748b; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.4rem; display: block; }
+        .form-input {
+            width: 100%;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 0.9rem 1.25rem;
+            font-size: 0.95rem;
+            color: #1e293b;
+            background: #f8fafc;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+        .form-input:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px rgba(230,57,70,0.08); }
+        .form-input:hover:not(:focus) { border-color: #94a3b8; background: #fff; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0a2540, #163a5e);
+            color: #fff;
+            border: none;
+            border-radius: 1.25rem;
+            padding: 1rem 2.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent), #c62a35);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -8px rgba(10,37,64,0.4); }
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary:active { transform: translateY(0); }
+        .btn-primary span { position: relative; z-index: 1; }
+
+        /* ── MAP CARD ── */
+        .map-wrapper { border-radius: 1.5rem; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,0.1); border: 1px solid rgba(0,0,0,0.06); }
+        .office-card {
+            background: #f8fafc;
+            border-radius: 1.25rem;
+            padding: 1.25rem 1.5rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .office-card:hover { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.08); transform: translateY(-3px); }
+
+        /* ── FAQ ── */
+        .faq-item {
+            background: #fff;
+            border-radius: 1.25rem;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .faq-item:hover { border-color: rgba(230,57,70,0.3); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+        .faq-item[open] { border-color: rgba(230,57,70,0.4); box-shadow: 0 8px 30px rgba(230,57,70,0.08); }
+        .faq-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            list-style: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #0a2540;
+            user-select: none;
+        }
+        .faq-summary::-webkit-details-marker { display: none; }
+        .faq-icon {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            color: #64748b;
+        }
+        .faq-item[open] .faq-icon { background: var(--accent); color: #fff; transform: rotate(45deg); }
+        .faq-body { padding: 0 1.5rem 1.25rem; color: #64748b; font-size: 0.95rem; line-height: 1.7; border-top: 1px solid #f1f5f9; padding-top: 1rem; }
+
+        /* ── CTA ── */
+        .cta-section {
+            background: linear-gradient(135deg, #0a2540, #163a5e);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(230,57,70,0.2), transparent 65%);
+            pointer-events: none;
+        }
+        .cta-dots {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+        .btn-cta {
+            background: #e63946;
+            color: #fff;
+            border-radius: 1.25rem;
+            padding: 1rem 2.75rem;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(230,57,70,0.4);
+        }
+        .btn-cta:hover { background: #c62a35; transform: translateY(-3px); box-shadow: 0 16px 36px rgba(230,57,70,0.5); }
+
+        /* ── PULSE INDICATOR ── */
+        .pulse-dot {
+            width: 10px; height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            position: relative;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid #22c55e;
+            animation: pulseRing 1.5s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        /* ── MOBILE NAV ── */
+        #mobile-menu { display: none; }
+        #mobile-menu.open { display: block; }
+
+        /* ── MODAL ── */
+        .modal-anim { animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.92) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ── FOOTER ── */
+        footer a:hover { color: #fff; }
+
+        /* ── SUCCESS STATE ── */
+        .form-success {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 3rem;
+            text-align: center;
+        }
+        .checkmark-circle {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes popIn { from { transform: scale(0); } to { transform: scale(1); } }
+
+        @media (max-width: 640px) {
+            .hero-stats { flex-direction: column; gap: 0.75rem; }
+            .hero-stat { width: 100%; }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-900">
+
+    <!-- ══════════════ NAVBAR ══════════════ -->
+    <nav class="sticky top-0 z-50 sticky-nav border-b border-gray-200/60 shadow-sm">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-18">
+                <a href="index.html" class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-[#0a2540] rounded-xl flex items-center justify-center text-white text-sm font-bold logo-font">UK</div>
+                    <span class="logo-font text-xl sm:text-2xl font-bold text-[#0a2540]">UKAutoMarket</span>
+                </a>
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="index.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Home</a>
+                    <a href="borrow.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Browse Cars</a>
+                    <a href="sell.html" class="nav-link text-gray-600 hover:text-[#0a2540]">Sell Your Car</a>
+                    <a href="dealer.html" class="nav-link text-gray-600 hover:text-[#0a2540]">For Dealers</a>
+                    <a href="about.html" class="nav-link text-gray-600 hover:text-[#0a2540]">About</a>
+                    <a href="contact.html" class="nav-link text-[#0a2540] font-semibold border-b-2 border-[#e63946] pb-0.5">Contact</a>
+                </div>
+                <div class="flex items-center gap-x-3 sm:gap-x-4">
+                    <button onclick="showLoginModal()" class="hidden sm:block px-4 py-2 text-sm font-medium text-gray-600 hover:text-[#0a2540] transition">Login</button>
+                    <button class="px-5 py-2.5 bg-[#0a2540] text-white text-sm font-semibold rounded-xl hover:bg-[#163a5e] transition shadow-sm">Register</button>
+                    <button id="hamburger" onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 flex flex-col justify-center items-center gap-1.5 rounded-lg hover:bg-gray-100 transition">
+                        <span class="w-5 h-0.5 bg-gray-700 transition-all duration-300"></span>
+                        <span class="w-5 h-0.5 bg-gray-700 transition-all duration-300"></span>
+                        <span class="w-5 h-0.5 bg-gray-700 transition-all duration-300"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden border-t border-gray-100 bg-white/95 backdrop-blur-xl">
+            <div class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-3">
+                <a href="index.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 hover:text-[#0a2540] transition">Home</a>
+                <a href="borrow.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 hover:text-[#0a2540] transition">Browse Cars</a>
+                <a href="sell.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 hover:text-[#0a2540] transition">Sell Your Car</a>
+                <a href="dealer.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 hover:text-[#0a2540] transition">For Dealers</a>
+                <a href="about.html" class="py-2 px-3 text-gray-700 font-medium rounded-xl hover:bg-gray-50 hover:text-[#0a2540] transition">About</a>
+                <a href="contact.html" class="py-2 px-3 text-[#e63946] font-semibold rounded-xl bg-red-50">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- ══════════════ HERO ══════════════ -->
+        <section class="hero-section">
+            <div class="hero-grid"></div>
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="max-w-7xl mx-auto px-6 py-20 md:py-28 relative z-10">
+                <div class="max-w-3xl">
+                    <div class="hero-badge reveal mb-6">
+                        <span class="pulse-dot"></span>
+                        <span>Support Team Online</span>
+                    </div>
+                    <h1 class="hero-title reveal reveal-delay-1 mb-6">
+                        We're here<br>whenever <span>you need us</span>
+                    </h1>
+                    <p class="reveal reveal-delay-2 text-lg text-white/65 max-w-xl leading-relaxed mb-10">
+                        Whether it's a question about a listing, account support, or a partnership enquiry — our expert team responds in under 2 hours.
+                    </p>
+                    <div class="hero-stats flex flex-wrap gap-4 reveal reveal-delay-3">
+                        <div class="hero-stat">
+                            <div class="num">1h 24m</div>
+                            <div class="lbl">Avg. response time</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="num">98.7%</div>
+                            <div class="lbl">Satisfaction rate</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="num">7 days</div>
+                            <div class="lbl">Support availability</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ CONTACT CARDS ══════════════ -->
+        <section class="py-14 bg-[#f4f6fa]">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="ccard reveal">
+                    <div class="ccard-icon"><span class="emoji">📞</span></div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-[#0a2540]">Call us</h3>
+                        <p class="text-[#0a2540] font-medium mt-1">020 7946 0000</p>
+                        <p class="text-xs text-gray-400 mt-2 leading-relaxed">Mon–Fri 8am–8pm · Sat 9am–5pm</p>
+                        <a href="tel:02079460000" class="inline-block mt-3 text-xs font-semibold text-[#e63946] hover:underline">Call now →</a>
+                    </div>
+                </div>
+                <div class="ccard reveal reveal-delay-1">
+                    <div class="ccard-icon"><span class="emoji">✉️</span></div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-[#0a2540]">Email us</h3>
+                        <p class="text-[#0a2540] font-medium mt-1">hello@ukautomarket.co.uk</p>
+                        <p class="text-xs text-gray-400 mt-2 leading-relaxed">We reply within 2 hours</p>
+                        <a href="mailto:hello@ukautomarket.co.uk" class="inline-block mt-3 text-xs font-semibold text-[#e63946] hover:underline">Send email →</a>
+                    </div>
+                </div>
+                <div class="ccard reveal reveal-delay-2 sm:col-span-2 lg:col-span-1">
+                    <div class="ccard-icon"><span class="emoji">💬</span></div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-[#0a2540]">Live chat</h3>
+                        <p class="text-[#0a2540] font-medium mt-1 flex items-center gap-2"><span class="pulse-dot" style="width:8px;height:8px;"></span> Available 24/7</p>
+                        <p class="text-xs text-gray-400 mt-2 leading-relaxed">Real humans, not bots</p>
+                        <button class="inline-block mt-3 text-xs font-semibold text-[#e63946] hover:underline">Start chat →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ FORM + MAP ══════════════ -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 xl:gap-24 items-start">
+
+                <!-- LEFT: Form -->
+                <div class="reveal">
+                    <span class="text-xs uppercase tracking-widest font-semibold text-[#e63946]">Send a message</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#0a2540] mt-3 mb-2" style="font-family:'Poppins',sans-serif;">Get in touch</h2>
+                    <p class="text-gray-500 mb-10 leading-relaxed">We usually respond within 1–2 hours during business hours. Fill in the form and we'll get straight back to you.</p>
+
+                    <form id="contactForm" onsubmit="submitContact(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="form-label">First name</label>
+                                <input type="text" placeholder="John" required class="form-input">
+                            </div>
+                            <div>
+                                <label class="form-label">Last name</label>
+                                <input type="text" placeholder="Smith" required class="form-input">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">Email address</label>
+                            <input type="email" placeholder="john@example.com" required class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">Phone (optional)</label>
+                            <input type="tel" placeholder="+44 7700 900000" class="form-input">
+                        </div>
+                        <div>
+                            <label class="form-label">I am a…</label>
+                            <select class="form-input cursor-pointer">
+                                <option>Private buyer</option>
+                                <option>Private seller</option>
+                                <option>Dealer / Trade</option>
+                                <option>Partnership enquiry</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">Your message</label>
+                            <textarea placeholder="How can we help you today?" rows="5" required class="form-input resize-none"></textarea>
+                        </div>
+                        <label class="flex items-start gap-3 cursor-pointer group">
+                            <input type="checkbox" id="newsletter" class="mt-1 accent-[#e63946] w-4 h-4">
+                            <span class="text-sm text-gray-500 group-hover:text-gray-700 transition leading-relaxed">I'd like to receive occasional updates and tips (you can unsubscribe anytime)</span>
+                        </label>
+                        <button type="submit" class="btn-primary w-full sm:w-auto flex items-center gap-3 justify-center">
+                            <span>Send message</span>
+                            <i class="fa-regular fa-paper-plane"></i>
+                        </button>
+                    </form>
+
+                    <!-- Success state -->
+                    <div id="formSuccess" class="form-success">
+                        <div class="checkmark-circle">
+                            <i class="fa-solid fa-check text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-[#0a2540]" style="font-family:'Poppins',sans-serif;">Message sent!</h3>
+                        <p class="text-gray-500">Thanks for reaching out. A member of our team will reply within 2 hours.</p>
+                        <button onclick="resetForm()" class="mt-2 text-sm text-[#e63946] font-semibold hover:underline">Send another message</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Map + offices -->
+                <div class="reveal reveal-delay-1">
+                    <div class="map-wrapper mb-8">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!2d2483.0!3d51.5154!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604c8b5b8b5b9%3A0x9c4e1b6c6e6b6e6b!2sPiccadilly%20Circus%2C%20London!5e0!3m2!1sen!2suk!4v1730000000000"
+                            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div class="office-card">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-lg">📍</span>
+                                <h3 class="font-semibold text-[#0a2540]">London (HQ)</h3>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">1 Piccadilly Circus<br>London, W1J 0DA</p>
+                            <p class="text-xs text-gray-400 mt-2">Nearest tube: Piccadilly Circus</p>
+                        </div>
+                        <div class="office-card">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-lg">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span>
+                                <h3 class="font-semibold text-[#0a2540]">Glasgow</h3>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">45 Blythswood Square<br>Glasgow, G2 4AD</p>
+                            <p class="text-xs text-gray-400 mt-2">By appointment only</p>
+                        </div>
+                        <div class="office-card">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-lg">🏴󠁧󠁢󠁷󠁬󠁳󠁿</span>
+                                <h3 class="font-semibold text-[#0a2540]">Cardiff</h3>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">Capital Quarter, Tyndall St<br>Cardiff, CF10 4BZ</p>
+                        </div>
+                        <div class="office-card">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-lg">📧</span>
+                                <h3 class="font-semibold text-[#0a2540]">Email & Phone</h3>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">hello@ukautomarket.co.uk<br>020 7946 0000</p>
+                        </div>
+                    </div>
+
+                    <!-- Response time pill -->
+                    <div class="flex items-center gap-4 bg-emerald-50 border border-emerald-100 p-5 rounded-2xl">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-regular fa-clock text-xl text-emerald-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-emerald-800 text-sm">Average response time: 1h 24m</p>
+                            <p class="text-xs text-emerald-600 mt-0.5">Based on last 500 enquiries · <span class="font-semibold">98.7% satisfaction</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ FAQ ══════════════ -->
+        <section class="py-20 bg-[#f4f6fa]">
+            <div class="max-w-3xl mx-auto px-6">
+                <div class="text-center mb-14 reveal">
+                    <span class="text-xs uppercase tracking-widest font-semibold text-[#e63946]">FAQ</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-[#0a2540] mt-3" style="font-family:'Poppins',sans-serif;">Frequently asked questions</h2>
+                    <p class="text-gray-500 mt-3">Quick answers to the questions we hear most.</p>
+                </div>
+                <div class="space-y-3 reveal">
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            How do I contact a seller?
+                            <span class="faq-icon"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </summary>
+                        <div class="faq-body">On any car listing, click "Contact seller" to send a direct message or request the seller's phone number. All conversations are kept secure within the platform.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            What is your 14-day money back guarantee?
+                            <span class="faq-icon"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </summary>
+                        <div class="faq-body">If you buy a car from a participating dealer and change your mind within 14 days, you can return it for a full refund (subject to terms).</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            Is it really free to list as a private seller?
+                            <span class="faq-icon"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </summary>
+                        <div class="faq-body">Yes, absolutely. Private sellers pay nothing to list. You only pay a small success fee when your car sells — or choose a free listing with fewer premium features.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            How do I become a verified dealer?
+                            <span class="faq-icon"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </summary>
+                        <div class="faq-body">Visit our <a href="dealer.html" class="text-[#e63946] underline">For Dealers</a> page and fill out the application. We'll verify your business and activate your account within 24 hours.</div>
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-summary">
+                            What should I do if I spot a suspicious listing?
+                            <span class="faq-icon"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </summary>
+                        <div class="faq-body">Use the "Report" button on the listing page or email trust@ukautomarket.co.uk immediately. Our Trust & Safety team investigates within 2 hours.</div>
+                    </details>
+                </div>
+                <div class="text-center mt-10 text-gray-500 text-sm reveal">
+                    Still need help?
+                    <button onclick="document.getElementById('contactForm').scrollIntoView({behavior:'smooth'})" class="text-[#e63946] font-semibold hover:underline ml-1">Send us a message →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ CTA ══════════════ -->
+        <section class="cta-section py-20">
+            <div class="cta-dots"></div>
+            <div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 border border-white/20 mb-6 text-3xl">
+                    <i class="fa-regular fa-compass text-white"></i>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4" style="font-family:'Poppins',sans-serif;">Visit our Help Centre</h2>
+                <p class="text-white/60 max-w-xl mx-auto mb-10 leading-relaxed">Find instant answers, step-by-step guides, and troubleshooting articles — available 24/7 without waiting for a reply.</p>
+                <button onclick="alert('Knowledge base would open here')" class="btn-cta inline-flex items-center gap-3">
+                    Browse help articles <i class="fa-regular fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <!-- Modern logo – matches navbar style (red UK + white AutoMarket) -->
+<a href="./index.html" style="text-decoration:none;">
+    <img src="logo.jpg" 
+         alt="UKAutoMarket" 
+         style="height:54px; width:auto; margin-bottom:16px;">
+</a>          
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                        <span style="font-family:'Outfit',sans-serif; font-weight:900; font-size:1.5rem; color:var(--red); letter-spacing:-0.5px; line-height:1;">UK</span>
+                        <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.35rem; color:white; letter-spacing:-0.4px; line-height:1;">AutoMarket</span>
+                    </div>
+                </a>
+                
+                <p style="color:rgba(255,255,255,0.75); margin:0 0 20px 0; font-size:0.95rem; line-height:1.6;">
+                    Britain's most trusted car marketplace.<br>Connecting buyers and sellers with confidence since 2018.
+                </p>
+
+                <div class="footer-social">
+                    <a class="social-btn" href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a class="social-btn" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Platform</div>
+                <ul class="footer-links">
+                    <li><a href="borrow.html">Browse Cars</a></li>
+                    <li><a href="sell.html">Sell Your Car</a></li>
+                    <li><a href="dealer.html">For Dealers</a></li>
+                    <li><a href="#">Finance</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Company</div>
+                <ul class="footer-links">
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="borrow.html">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Support</div>
+                <ul class="footer-links">
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="contact.html">Help Centre</a></li>
+                    <li><a href="contact.html">Safety Tips</a></li>
+                    <li><a href="contact.html">Report a Listing</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="footer-col-title">Location</div>
+                <ul class="footer-links">
+                    <li><a href="#">England</a></li>
+                    <li><a href="#">Scotland</a></li>
+                    <li><a href="#">Wales</a></li>
+                    <li><a href="#">N. Ireland</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span class="footer-bottom-left">© 2026 UKAutoMarket Ltd. All rights reserved. Registered in England & Wales.</span>
+            <div class="footer-bottom-right">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Modern Slavery</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    <!-- ══════════════ LOGIN MODAL ══════════════ -->
+    <div onclick="if(event.target.id==='login-backdrop') hideLoginModal()" id="login-backdrop" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] flex items-center justify-center p-4">
+        <div class="modal-anim bg-white w-full max-w-md rounded-3xl p-8 sm:p-10 shadow-2xl">
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-bold text-[#0a2540]" style="font-family:'Poppins',sans-serif;">Welcome back</h3>
+                <button onclick="hideLoginModal()" class="w-9 h-9 bg-gray-100 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-200 transition"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="email" placeholder="Email" id="login-email" class="form-input mb-4">
+            <input type="password" placeholder="Password" id="login-pass" class="form-input">
+            <div class="flex justify-between text-xs mt-4">
+                <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="accent-[#e63946]"> <span class="text-gray-500">Remember me</span></label>
+                <a href="#" class="text-[#e63946] font-semibold hover:underline">Forgot password?</a>
+            </div>
+            <button onclick="fakeLogin()" class="btn-primary w-full mt-7 justify-center"><span>Log in</span></button>
+        </div>
+    </div>
+<!-- Go to Top Button -->
+<button id="go-to-top" title="Back to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+    <script>
+        // ── Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('open');
+        }
+
+        // ── Modal
+        function showLoginModal() {
+            const el = document.getElementById('login-backdrop');
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function hideLoginModal() {
+            const el = document.getElementById('login-backdrop');
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+        function fakeLogin() {
+            const email = document.getElementById('login-email').value;
+            if (email) { alert(`✅ Logged in as ${email}\n\nWelcome back!`); hideLoginModal(); }
+            else alert('Please enter your email (demo)');
+        }
+
+        // ── Form submit
+        function submitContact(e) {
+            e.preventDefault();
+            document.getElementById('contactForm').style.display = 'none';
+            const success = document.getElementById('formSuccess');
+            success.style.display = 'flex';
+        }
+        function resetForm() {
+            document.getElementById('contactForm').reset();
+            document.getElementById('contactForm').style.display = 'block';
+            document.getElementById('formSuccess').style.display = 'none';
+        }
+
+        // ── Escape key
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') hideLoginModal();
+        });
+
+        // ── Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        reveals.forEach(el => observer.observe(el));
+
+        // ── Immediately show hero elements
+        document.querySelectorAll('.hero-section .reveal').forEach(el => {
+            setTimeout(() => el.classList.add('visible'), 100);
+        });
+      // Go to Top Button
+const goToTopBtn = document.getElementById('go-to-top');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {  // Show after scrolling 400px
+        goToTopBtn.classList.add('visible');
+    } else {
+        goToTopBtn.classList.remove('visible');
+    }
+}, { passive: true });
+
+goToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+    </script>
+</body>
+</html>
